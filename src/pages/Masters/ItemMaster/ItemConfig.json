@@ -1,0 +1,59 @@
+{
+  "strings": {
+    "searchPlaceholder": "Search by Item Code or Description...",
+    "syncBtn": "Sync Repository",
+    "syncSuccess": "Synchronized with Global Item Registry",
+    "deleteDialog": {
+      "title": "Purge Item Master?",
+      "descriptionTemplate": "This will remove {itemcode} and all associated historical data. This cannot be undone.",
+      "cancelBtn": "Retain Item",
+      "confirmBtn": "Confirm Deletion"
+    },
+    "table": {
+      "id": "ID",
+      "code": "Item Code",
+      "description": "Description",
+      "batch": "Batch Number",
+      "ean_barcode": "EAN Barcode",
+      "sap_barcode": "SAP Barcode",
+      "location": "Location",
+      "open_quantity": "Open Quantity",
+      "current": "Current Stock",
+      "manage": "Manage",
+      "groupUom": "Group / UOM",
+      "status": "Status"
+    },
+    "dialog": {
+      "create": "Register New Item",
+      "edit": "Update Item Master",
+      "coreInfo": "Core Identification",
+      "logistics": "Inventory & Logistics",
+      "attributes": "Location & Device Mapping",
+      "layers": "Structural Layers",
+      "itemCode": "Item Code",
+      "description": "Description",
+      "batchNumber": "Batch Number",
+      "ean_barcode": "EAN Barcode",
+      "sap_barcode": "SAP Barcode",
+      "open_quantity": "Open Quantity",
+      "status": "Active Status",
+      "location": "Mapping Zone",
+      "floor": "Mapping Floor",
+      "device": "Mapping Device",
+      "mappingType": "Bin Mapping Type",
+      "mappingSingle": "Single Bin",
+      "mappingMultiple": "Multiple Bin",
+      "selectBin": "Select Target Bin",
+      "cancel": "Cancel",
+      "submitCreate": "Create Item",
+      "submitEdit": "Update Item"
+    },
+
+    "noItems": "No items registered in database",
+    "totalCatalog": "Total items:",
+    "pagination": {
+      "prev": "Prev",
+      "next": "Next"
+    }
+  }
+}
