@@ -26,7 +26,7 @@ import { useReactToPrint } from "react-to-print";
 import { toast } from "sonner";
 import { PrintSheetComponent } from "./PrintSheetComponent";
 
-const SAP_BASE_URL = "https://greatpurpletree86.conveyor.cloud/api/v1";
+const SAP_BASE_URL = "http://wms.giri.in:8083/api/v1";
 
 // ─── Local Searchable Dropdown Component ────────────────────────────────────
 interface SearchableDropdownProps {

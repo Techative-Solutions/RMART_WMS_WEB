@@ -43,7 +43,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-const SAP_BASE_URL = "https://greatpurpletree86.conveyor.cloud/api/v1";
+const SAP_BASE_URL = "http://wms.giri.in:8083/api/v1";
 const PAGE_SIZE = 10;
 
 interface PackageTypeItem {

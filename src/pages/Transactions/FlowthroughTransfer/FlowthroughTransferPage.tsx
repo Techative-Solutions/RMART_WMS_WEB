@@ -57,7 +57,7 @@ export default function FlowthroughTransferPage() {
     setLoadingPicklist(true);
     try {
       const res = await api.get(
-        "https://greatpurpletree86.conveyor.cloud/api/GRNBasedST/GetFlowThrough",
+        "http://wms.giri.in:8083/api/GRNBasedST/GetFlowThrough",
       );
       if (res.data && res.data.grpo) {
         const mappedData = res.data.grpo.map((g: any) => ({

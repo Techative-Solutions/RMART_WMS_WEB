@@ -394,7 +394,7 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
         );
       } catch (e) {
         res = await axios.get(
-          "https://greatpurpletree86.conveyor.cloud/api/v1/packaging/get_all_packagings",
+          "http://wms.giri.in:8083/api/v1/packaging/get_all_packagings",
           { params: { is_paginate: false, page: 1, size: 2000 } },
         );
       }

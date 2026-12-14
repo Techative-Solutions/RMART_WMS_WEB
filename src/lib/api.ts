@@ -5,7 +5,7 @@ import axios from "axios";
 const api = axios.create({
   baseURL:
     import.meta.env.VITE_API_URL ||
-    "https://greatpurpletree86.conveyor.cloud//",
+    "http://wms.giri.in:8083/",
 });
 
 // Variables for handling concurrent token refreshes

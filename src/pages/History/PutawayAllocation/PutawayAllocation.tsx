@@ -65,7 +65,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
       };
 
       const response = await axios.post(
-        "https://greatpurpletree86.conveyor.cloud/api/v1/users/get_history_details",
+        "http://wms.giri.in:8083/api/v1/users/get_history_details",
         payload,
       );
 
