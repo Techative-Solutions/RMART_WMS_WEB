@@ -39,7 +39,7 @@ export const handleFetchDispatchHistory =
       }
 
       const response = await api.get(
-        `http://115.244.101.29:9096/api/${API_ENDPOINTS.TRANSACTIONS.DISPATCH.GET_HISTORY}`,
+        `https://greatpurpletree86.conveyor.cloud/api/${API_ENDPOINTS.TRANSACTIONS.DISPATCH.GET_HISTORY}`,
         {
           timeout: 300000, // 5 minutes timeout for large datasets
         },

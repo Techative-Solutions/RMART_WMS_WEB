@@ -51,6 +51,38 @@ export const handleFetchAllItems = (params?: FetchParams) => async (dispatch: Ap
   }
 };
 
+export const handleFetchItemDetailsByCode = (itemCode: string) => async (dispatch: AppDispatch) => {
+  try {
+    dispatch(itemLoadStart());
+    const response = await api.get<{ status: boolean; data: any; message?: string }>(
+      `api/Item/details?itemCode=${encodeURIComponent(itemCode)}`
+    );
+    if (response.data.status && response.data.data) {
+      const item = response.data.data;
+      const mappedItem = {
+        ...item,
+        item_code: item.item_code || item.ITEM_CODE || itemCode,
+        item_description: item.item_description || item.ITEM_DESCRIPTION || "",
+        ean_barcode: item.ean_barcode || item.EAN_BARCODE || "",
+        batch_number: item.batch_number || item.BATCH_NUMBER || "",
+        open_quantity: item.open_quantity ?? item.OPEN_QUANTITY ?? 0,
+        current_quantity: item.current_quantity ?? item.CURRENT_QUANTITY ?? 0,
+        warehouse_id: item.warehouse_id || item.WAREHOUSE_ID || 1,
+        active: item.active || item.ACTIVE || "Y",
+        location: item.location || item.locations || [],
+      };
+      dispatch(itemDetailSuccess(mappedItem));
+      return mappedItem;
+    } else {
+      dispatch(itemLoadFailure(response.data.message || "Failed to fetch item details"));
+      return null;
+    }
+  } catch (err: any) {
+    dispatch(itemLoadFailure(err.message || "Error fetching item details"));
+    return null;
+  }
+};
+
 export const handleFetchItemById = (itemId: number) => async (dispatch: AppDispatch) => {
   try {
     const response = await api.get<{ status: boolean; data: any; message?: string }>(`${API_ENDPOINTS.MASTERS.ITEMS.GET_BY_ID}?item_id=${itemId}`);

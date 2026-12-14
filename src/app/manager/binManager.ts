@@ -1,149 +1,248 @@
-import api from '@/lib/api';
-import { toast } from 'sonner';
-import { AppDispatch, RootState } from '../store';
-import { 
-  binFetchStart, 
-  binFetchSuccess, 
+import api from "@/lib/api";
+import { toast } from "sonner";
+import { AppDispatch } from "../store";
+import {
+  binFetchStart,
+  binFetchSuccess,
   binFetchFailure,
-  setCreateOpen,
-  setEditOpen,
-  setFormLoading
-} from '../store/binSlice';
-import { API_ENDPOINTS } from '@/core/config/endpoints';
-import { BinLayerDTO, CreateBinPayload } from '@/core/models/master.model';
-import { downloadCSV } from '@/core/utils/csvHelper';
+} from "../store/binSlice";
+import { API_ENDPOINTS } from "@/core/config/endpoints";
+
+export interface BinItem {
+  id: number;
+  bin_code: string;
+  aisle: string;
+  bay: string;
+  shelf: string;
+  item_code?: string;
+  item_name?: string;
+  item_group?: string;
+  quantity?: number;
+  uom?: string;
+  barcode?: string;
+  warehouse_id?: number;
+  is_occupied: boolean;
+}
+
+export interface AisleInfo {
+  aisle: string;
+  totalBins: number;
+  occupiedBins: number;
+  availableBins: number;
+  occupancyRate: number;
+}
+
+export interface SaveBinMappingPayload {
+  binCode: string;
+  aisle?: string;
+  bay?: string;
+  shelf?: string;
+  itemCode?: string;
+  itemName?: string;
+  itemGroup?: string;
+  quantity?: number;
+  warehouseId?: number;
+}
 
 /**
- * Fetch all bin layers (hierarchical)
+ * Fetch all bins with optional search and aisle filters
  */
-export const handleFetchBins = (params: { warehouseid?: number } = {}) => async (dispatch: AppDispatch) => {
-  try {
-    dispatch(binFetchStart());
-    const response = await api.get<{ status: boolean; data: BinLayerDTO[] }>(API_ENDPOINTS.MASTERS.BINS_GET, {
-      params: { 
-        companyid: 1, 
-        ...params 
+export const handleFetchBins =
+  (params: { warehouseid?: number; search?: string; aisle?: string } = {}) =>
+  async (dispatch: AppDispatch) => {
+    try {
+      dispatch(binFetchStart());
+      const query = new URLSearchParams();
+      if (params.warehouseid)
+        query.append("warehouseId", params.warehouseid.toString());
+      if (params.search) query.append("search", params.search);
+      if (params.aisle) query.append("aisle", params.aisle);
+
+      const response = await api.get<{
+        status: boolean;
+        data: any[];
+        total?: number;
+      }>(`${API_ENDPOINTS.MASTERS.BIN_V2.ALL}?${query.toString()}`);
+
+      if (response.data.status) {
+        const rawList = response.data.data || [];
+        const normalizedData: BinItem[] = rawList.map((b: any) => {
+          const binCode = (b.bin_code || b.BIN_CODE || "").toString().trim();
+          const aisle = (
+            b.aisle ||
+            b.AISLE ||
+            (binCode.length >= 3 ? binCode.substring(0, 3) : "A01")
+          )
+            .toString()
+            .trim();
+          const bay = (
+            b.bay ||
+            b.BAY ||
+            (binCode.length >= 6 ? binCode.substring(3, 6) : "B01")
+          )
+            .toString()
+            .trim();
+          const shelf = (
+            b.shelf ||
+            b.SHELF ||
+            (binCode.length >= 9 ? binCode.substring(6, 9) : "S01")
+          )
+            .toString()
+            .trim();
+          const itemCode = (b.item_code || b.ITEM_CODE || "").toString().trim();
+          const itemName = (b.item_name || b.ITEM_NAME || "").toString().trim();
+          const itemGroup = (b.item_group || b.ITEM_GROUP || "General")
+            .toString()
+            .trim();
+          const quantity = Number(b.quantity ?? b.QUANTITY ?? 0);
+          const uom = (b.uom || b.UOM).toString().trim();
+          const barcode = (b.barcode || b.BARCODE || "").toString().trim();
+          const isOccupied = Boolean(
+            b.is_occupied ?? b.IS_OCCUPIED ?? itemCode !== "",
+          );
+
+          return {
+            id: Number(b.id || b.ID || 0),
+            bin_code: binCode,
+            aisle,
+            bay,
+            shelf,
+            item_code: itemCode,
+            item_name: itemName,
+            item_group: itemGroup,
+            quantity,
+            uom,
+            barcode,
+            warehouse_id: Number(b.warehouse_id || b.WAREHOUSE_ID || 1),
+            is_occupied: isOccupied,
+          };
+        });
+
+        dispatch(binFetchSuccess(normalizedData as any));
+        return normalizedData;
+      } else {
+        dispatch(binFetchFailure("Failed to retrieve Bins"));
+        return [];
       }
-    });
-    
-    if (response.data.status) {
-      dispatch(binFetchSuccess(response.data.data || []));
-    } else {
-      dispatch(binFetchFailure("Failed to retrieve Bin Layers"));
+    } catch (err: any) {
+      dispatch(binFetchFailure(err.message || "Error fetching Bin data"));
+      return [];
     }
-  } catch (err: any) {
-    dispatch(binFetchFailure(err.message || "Error fetching Bin data"));
-  }
-};
+  };
 
 /**
- * Create or update a node. If layer_id is provided, it acts as the parent for new node or target for update depending on URL.
+ * Fetch distinct aisles with occupancy statistics for the RedBus style tabs
  */
-export const handleCreateOrUpdateBin = (payload: { layer_id?: number; body: CreateBinPayload }) => async (dispatch: AppDispatch) => {
-  try {
-    dispatch(setFormLoading(true));
-    const url = payload.layer_id 
-      ? `${API_ENDPOINTS.MASTERS.BINS_CREATE}?layer_id=${payload.layer_id}`
-      : API_ENDPOINTS.MASTERS.BINS_CREATE;
-
-    const response = await api.post(url, payload.body);
-    
-    if (response.data.status) {
-      toast.success(response.data.message || 'Bin configuration saved successfully');
-      dispatch(handleFetchBins());
-      dispatch(setCreateOpen(false));
-      dispatch(setEditOpen(false));
-      return response.data;
-    } else {
-      toast.error(response.data.message || 'Failed to save bin configuration');
-      return null;
+export const handleFetchAisles =
+  (warehouseId: number = 1) =>
+  async () => {
+    try {
+      const response = await api.get<{ status: boolean; data: AisleInfo[] }>(
+        `${API_ENDPOINTS.MASTERS.BIN_V2.AISLES}?warehouseId=${warehouseId}`,
+      );
+      if (response.data.status) {
+        return response.data.data || [];
+      }
+      return [];
+    } catch (err) {
+      return [];
     }
-  } catch (err: any) {
-    toast.error('Network error during operation');
-    return null;
-  } finally {
-    dispatch(setFormLoading(false));
-  }
-};
+  };
 
 /**
- * Delete a node by ID.
+ * Live Sync from SAP (@TEC_OBIN + OITM + OITB)
  */
-export const handleDeleteBin = (layer_id: number) => async (dispatch: AppDispatch) => {
+export const handleRefreshBins = () => async (dispatch: AppDispatch) => {
   try {
-    const response = await api.delete(API_ENDPOINTS.MASTERS.BINS_DELETE, {
-      params: { layer_id }
-    });
-
+    toast.info("Syncing bins from SAP Master (@TEC_OBIN)...");
+    const response = await api.get<{ status: boolean; message: string }>(
+      API_ENDPOINTS.MASTERS.BIN_V2.REFRESH,
+    );
     if (response.data.status) {
-      toast.success(response.data.message || 'Bin configuration deleted successfully');
-      dispatch(handleFetchBins({ warehouseid: 1 }));
+      toast.success(response.data.message || "Bins synchronized successfully");
+      await dispatch(handleFetchBins({ warehouseid: 1 }));
       return true;
     } else {
-      toast.error(response.data.message || 'Failed to delete configuration');
+      toast.error(response.data.message || "Failed to sync bins");
       return false;
     }
   } catch (err: any) {
-    toast.error('Network error during deletion');
+    toast.error(err.message || "Error syncing bins");
     return false;
   }
 };
 
 /**
- * Export all bins to CSV (flattens the hierarchy)
+ * Save / Update bin item mapping or create new bin
  */
-export const handleExportBins = () => async (dispatch: AppDispatch, getState: () => RootState) => {
-  const { data } = getState().bins;
-  
-  if (!data || data.length === 0) {
-    toast.error("No data available to export");
-    return;
-  }
-
-  // Flatten the hierarchical tree into rows
-  const flattened: any[] = [];
-  
-  const extract = (nodes: BinLayerDTO[], level = 1, parentValues: string[] = []) => {
-    nodes.forEach(node => {
-      const currentRow = {
-         "ID": node.id,
-         "Level": `layer${node.layer}`,
-         "Name": node.value,
-         "Barcode": node.barcode || "-",
-         "Path": [...parentValues, node.value].join(' > ')
-      };
-      flattened.push(currentRow);
-      if (node.children && node.children.length > 0) {
-        extract(node.children, level + 1, [...parentValues, node.value]);
+export const handleSaveBinMapping =
+  (payload: SaveBinMappingPayload) => async (dispatch: AppDispatch) => {
+    try {
+      const response = await api.post<{ status: boolean; message: string }>(
+        API_ENDPOINTS.MASTERS.BIN_V2.MAP,
+        payload,
+      );
+      if (response.data.status) {
+        toast.success(response.data.message || "Bin updated successfully");
+        await dispatch(
+          handleFetchBins({ warehouseid: payload.warehouseId || 1 }),
+        );
+        return true;
+      } else {
+        toast.error(response.data.message || "Failed to update bin");
+        return false;
       }
-    });
+    } catch (err: any) {
+      toast.error(err.message || "Error saving bin mapping");
+      return false;
+    }
   };
 
-  extract(data);
-  downloadCSV(flattened, `Bins_Export_${new Date().toISOString().split('T')[0]}`);
-};
+/**
+ * Delete a bin
+ */
+export const handleDeleteBin =
+  (id: number) => async (dispatch: AppDispatch) => {
+    try {
+      const response = await api.delete(
+        `${API_ENDPOINTS.MASTERS.BIN_V2.DELETE}${id}`,
+      );
+      if (response.data.status) {
+        toast.success("Bin deleted successfully");
+        await dispatch(handleFetchBins({ warehouseid: 1 }));
+        return true;
+      } else {
+        toast.error("Failed to delete bin");
+        return false;
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Error deleting bin");
+      return false;
+    }
+  };
 
 /**
- * Process Import (Demo simulation for now, since it requires mass-creation API)
+ * Lookup SKU details (Item Name, Group, Barcode) directly from Bin Controller
  */
-export const handleImportBins = (file: File) => async (dispatch: AppDispatch) => {
-  if (!file) return;
-  
-  toast.info(`Uploading file ${file.name}...`);
-  
-  try {
-    const formData = new FormData();
-    formData.append("layerconfigdetails", file);
-
-    const response = await api.post(API_ENDPOINTS.MASTERS.BINS_BULK_IMPORT, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-
-    toast.success("Import successful");
-    dispatch(handleFetchBins({ warehouseid: 1 }));
-  } catch (err: any) {
-    toast.error(err.response?.data?.message || err.message || "Network error during import");
-  }
-};
+export const handleLookupBinItem =
+  (itemCode: string) => async () => {
+    try {
+      const response = await api.get<{
+        status: boolean;
+        data: {
+          item_code: string;
+          item_name: string;
+          item_group: string;
+          barcode: string;
+          quantity: number;
+        };
+        message?: string;
+      }>(`api/bin/lookup-item?itemCode=${encodeURIComponent(itemCode)}`);
+      if (response.data.status && response.data.data) {
+        return response.data.data;
+      }
+      return null;
+    } catch (err: any) {
+      return null;
+    }
+  };

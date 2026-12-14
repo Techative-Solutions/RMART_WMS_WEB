@@ -24,7 +24,7 @@ import {
   Badge,
 } from "@/components/ui";
 import { useAppDispatch, useAppSelector } from "@/app/store";
-import { handleFetchItemById } from "@/app/manager/itemManager";
+import { handleFetchItemById, handleFetchItemDetailsByCode } from "@/app/manager/itemManager";
 import { handleGetWarehouseById } from "@/app/manager/warehouseManager";
 import { handleFetchHSTById } from "@/app/manager/hstManager";
 import { handleFetchAllLayerConfigs } from "@/app/manager/locationManager";
@@ -42,7 +42,7 @@ const MasterDetail = () => {
   const queryParams = new URLSearchParams(location.search);
   const type = queryParams.get("type"); // 'item', 'warehouse', 'hst'
 
-  const { currentItem, loading: itemLoading } = useAppSelector(
+  const { currentItem, data: items, loading: itemLoading } = useAppSelector(
     (state) => state.item,
   );
   const { currentWarehouse, loading: warehouseLoading } = useAppSelector(
@@ -55,11 +55,13 @@ const MasterDetail = () => {
 
   useEffect(() => {
     if (!id) return;
-    const numericId = parseInt(id);
-    if (type === "item") dispatch(handleFetchItemById(numericId));
-    if (type === "warehouse") dispatch(handleGetWarehouseById(numericId));
+    if (type === "item") {
+      dispatch(handleFetchItemDetailsByCode(id));
+      dispatch(handleFetchAllLayerConfigs(1));
+    }
+    if (type === "warehouse") dispatch(handleGetWarehouseById(parseInt(id)));
     if (type === "hst") {
-      dispatch(handleFetchHSTById(numericId));
+      dispatch(handleFetchHSTById(parseInt(id)));
       dispatch(handleFetchAllLayerConfigs(1));
     }
   }, [id, type, dispatch]);
@@ -85,9 +87,9 @@ const MasterDetail = () => {
   let accentColor = "bg-blue-600";
 
   if (type === "item") {
-    activeData = currentItem;
+    activeData = currentItem || items.find((i: any) => i.item_code === id || String(i.id) === id);
     title = "Item Master Insight";
-    subtitle = `${activeData?.item_code || "Unknown SKU"}`;
+    subtitle = `${activeData?.item_code || activeData?.ITEM_CODE || id || "Unknown SKU"}`;
     icon = <Package className="h-8 w-8 text-white" />;
     accentColor = "bg-blue-600";
   } else if (type === "warehouse") {
@@ -132,23 +134,30 @@ const MasterDetail = () => {
   const auditEntries: { label: string; value: any }[] = [];
 
   if (type === "item") {
+    const code = activeData.item_code || activeData.ITEM_CODE || id;
+    const desc = activeData.item_description || activeData.ITEM_DESCRIPTION || "—";
+    const ean = activeData.ean_barcode || activeData.EAN_BARCODE || "—";
+    const batch = activeData.batch_number || activeData.BATCH_NUMBER || "—";
+    const qty = activeData.open_quantity ?? activeData.OPEN_QUANTITY ?? 0;
+    const currentQty = activeData.current_quantity ?? activeData.CURRENT_QUANTITY ?? 0;
+    const status = activeData.active || activeData.ACTIVE || "Active";
+
     auditEntries.push(
-      { label: "Item Code", value: activeData.item_code },
-      { label: "Description", value: activeData.item_description },
-      { label: "EAN Barcode", value: activeData.ean_barcode },
-      // { label: "SAP Barcode", value: activeData.sap_barcode },
-      { label: "Batch Number", value: activeData.batch_number },
-      { label: "Open Quantity", value: activeData.open_quantity },
+      { label: "Item Code", value: code },
+      { label: "Description", value: desc },
+      { label: "EAN Barcode", value: ean },
+      { label: "Batch Number", value: batch },
+      { label: "Open Quantity", value: qty },
+      { label: "Current Quantity", value: currentQty },
       {
         label: "Active Status",
         value:
-          activeData.active === "Y"
+          status === "Y"
             ? "Active"
-            : activeData.active === "N"
+            : status === "N"
               ? "Inactive"
-              : activeData.active,
+              : status,
       },
-      // { label: "Warehouse ID", value: activeData.warehouse_id },
     );
   } else if (type === "warehouse") {
     auditEntries.push(

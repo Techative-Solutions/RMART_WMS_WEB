@@ -8,7 +8,7 @@ import {
   packageLoadSuccess,
 } from "../store/packageSlice";
 
-const SAP_BASE_URL = "http://115.244.101.29:9096/api/v1";
+const SAP_BASE_URL = "https://greatpurpletree86.conveyor.cloud/api/v1";
 
 interface FetchParams {
   page?: number;

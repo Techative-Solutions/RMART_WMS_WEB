@@ -37,10 +37,13 @@ import {
   Box,
   ChevronDown,
   ClipboardCheck,
+  Grid3X3,
   Home,
+  Layers,
   ScanLine,
   Settings,
   Shuffle,
+  Smartphone,
   Truck,
   Users,
   Warehouse,
@@ -226,14 +229,21 @@ export function AppSidebar() {
                   url="/masters/users"
                   icon={Users}
                 />
-                {/* <SubMenuItem
-                  title="Location"
+                <SubMenuItem
+                  title="Bin Master"
                   url="/masters/bins"
                   icon={Grid3X3}
+                />
+                {/* <SubMenuItem
+                  title="HHT"
+                  url="/masters/hst"
+                  icon={Smartphone}
                 /> */}
-                {/* <SubMenuItem title="HHT" url="/masters/hst" icon={Smartphone} />
-
-                <SubMenuItem title="Item" url="/masters/items" icon={Box} /> */}
+                <SubMenuItem
+                  title="Item Master"
+                  url="/masters/items"
+                  icon={Box}
+                />
                 <SubMenuItem
                   title="Warehouse List"
                   url="/masters/warehouses"
@@ -244,18 +254,18 @@ export function AppSidebar() {
                   url="/masters/packages"
                   icon={Archive}
                 />
-                <SubMenuItem
+                {/* <SubMenuItem
                   title="Barcode Report"
                   url="/masters/packages/status-report"
                   icon={Box}
-                />
+                /> */}
                 <SubMenuItem
                   title="Package Type"
                   url="/masters/package-types"
                   icon={Archive}
                 />
                 {/* <SubMenuItem
-                  title="Floor"
+                  title="Floor Master"
                   url="/masters/floors"
                   icon={Layers}
                 /> */}

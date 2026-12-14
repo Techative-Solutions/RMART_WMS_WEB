@@ -57,7 +57,7 @@ export default function PutawaySortingPage() {
     setLoadingPicklist(true);
     try {
       const res = await api.get(
-        "http://115.244.101.29:9096/api/PickListST/GetPickListDetails",
+        "https://greatpurpletree86.conveyor.cloud/api/PickListST/GetPickListDetails",
       );
       if (res.data && res.data.pickList) {
         setPicklistData(res.data.pickList);

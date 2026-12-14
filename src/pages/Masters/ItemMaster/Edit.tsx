@@ -27,6 +27,7 @@ import { useAppSelector, useAppDispatch } from "@/app/store";
 import {
   handleCreateItem,
   handleFetchAllItems,
+  handleFetchItemDetailsByCode,
 } from "@/app/manager/itemManager";
 import { handleFetchAllLayerConfigs } from "@/app/manager/locationManager";
 import { LocationSelect } from "@/components/LocationSelect";
@@ -80,45 +81,62 @@ const ItemEdit = () => {
     const loadData = async () => {
       dispatch(handleFetchAllLayerConfigs(1));
 
-      let item = items.find((i) => i.id === Number(id));
-      if (!item) {
-        await dispatch(handleFetchAllItems({ page: 1, size: 100 }));
+      if (id) {
+        await dispatch(handleFetchItemDetailsByCode(id));
       }
     };
     loadData();
   }, [dispatch, id]);
 
+  const { currentItem } = useAppSelector((state) => state.item);
+
   useEffect(() => {
     if (isInitialized) return;
 
-    const item = items.find((i) => i.id === Number(id));
-    // Wait until both item and layerConfigs are available before initialising
-    if (item && layerConfigs.length > 0) {
+    const item = currentItem || items.find((i) => i.id === Number(id) || i.item_code === id);
+    if (item) {
       setFormData({
         ...item,
-        warehouse_id: 1,
+        item_code: item.item_code || (item as any).ITEM_CODE || id,
+        item_description: item.item_description || (item as any).ITEM_DESCRIPTION || "",
+        ean_barcode: item.ean_barcode || (item as any).EAN_BARCODE || "",
+        batch_number: item.batch_number || (item as any).BATCH_NUMBER || "",
+        open_quantity: item.open_quantity ?? (item as any).OPEN_QUANTITY ?? 0,
+        warehouse_id: item.warehouse_id || (item as any).WAREHOUSE_ID || 1,
       });
 
       // Populate existing location assignments — deduplicated by locationId
-      if (Array.isArray(item.location) && item.location.length > 0) {
+      const locList = Array.isArray(item.location) && item.location.length > 0
+        ? item.location
+        : Array.isArray((item as any).locations)
+          ? (item as any).locations.map((l: any) => ({
+              location_id: l.LocationId || l.location_id,
+              total_capacity: l.Quantity || l.quantity,
+              available_capacity: l.Quantity || l.quantity,
+            }))
+          : [];
+
+      if (locList.length > 0) {
         const seen = new Set<number>();
-        const initialAssignments: Assignment[] = item.location
+        const initialAssignments: Assignment[] = locList
           .filter((loc: any) => {
-            if (seen.has(loc.location_id)) return false;
-            seen.add(loc.location_id);
+            const locId = loc.location_id || loc.LocationId;
+            if (seen.has(locId)) return false;
+            seen.add(locId);
             return true;
           })
           .map((loc: any) => {
-            const config = layerConfigs.find((lc) => lc.id === loc.location_id);
+            const locId = loc.location_id || loc.LocationId;
+            const config = layerConfigs.find((lc) => lc.id === locId);
             const path = config
               ? [config.layer1, config.layer2, config.layer3, config.layer4, config.layer5]
                   .filter(Boolean)
                   .join(" > ")
-              : `Location #${loc.location_id}`;
+              : `Location #${locId}`;
             return {
-              locationId: loc.location_id,
+              locationId: locId,
               path,
-              qty: loc.total_capacity ?? loc.available_capacity ?? 0,
+              qty: loc.total_capacity ?? loc.available_capacity ?? loc.Quantity ?? 0,
             };
           });
         setAssignments(initialAssignments);
@@ -126,11 +144,10 @@ const ItemEdit = () => {
 
       setIsLoading(false);
       setIsInitialized(true);
-    } else if (!loading && items.length > 0 && layerConfigs.length > 0) {
-      // Item not found after load
+    } else if (!loading && !item) {
       setIsLoading(false);
     }
-  }, [id, items, isInitialized, loading, layerConfigs]);
+  }, [id, currentItem, items, isInitialized, loading, layerConfigs]);
 
   const handleSubmit = async () => {
     setIsSubmitting(true);

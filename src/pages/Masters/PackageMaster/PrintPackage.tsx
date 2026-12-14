@@ -1,5 +1,7 @@
 import { handleFetchAllWarehouses } from "@/app/manager/warehouseManager";
 import { useAppDispatch, useAppSelector } from "@/app/store";
+import { API_ENDPOINTS } from "@/core/config/endpoints";
+import api from "@/lib/api";
 import { Button, Card, CardContent, Label } from "@/components/ui";
 import axios from "axios";
 import * as htmlToImage from "html-to-image";
@@ -364,16 +366,24 @@ export const PrintPackage = () => {
   const fetchPackages = async () => {
     setLoadingPackages(true);
     try {
-      const res = await axios.get(
-        "http://115.244.101.29:9096/api/v1/packaging/get_all_packagings",
-        { params: { is_paginate: false, page: 1, size: 10000 } },
-      );
+      let res: any;
+      try {
+        res = await api.get(
+          API_ENDPOINTS.MASTERS.PACKAGING.ALL,
+          { params: { is_paginate: false, page: 1, size: 10000 } },
+        );
+      } catch (e) {
+        res = await axios.get(
+          "https://greatpurpletree86.conveyor.cloud/api/v1/packaging/get_all_packagings",
+          { params: { is_paginate: false, page: 1, size: 10000 } },
+        );
+      }
       const raw: any[] = res.data?.data?.items || res.data?.data || [];
       setAllPackages(
         raw.map((p) => ({
           id: p.id,
           barcode: p.barcode,
-          whscode: p.whscode || "",
+          whscode: p.whscode || p.warehouse_code || "",
           createdAt: p.created_At || p.createdAt || new Date().toISOString(),
         })),
       );
@@ -385,6 +395,34 @@ export const PrintPackage = () => {
   };
 
   const warehouseDropdownOptions = useMemo(() => {
+    const list: {
+      value: string;
+      label: string;
+      code: string;
+      order: number;
+    }[] = [];
+
+    const seenCodes = new Set<string>();
+
+    // 1. Add all warehouses from Warehouse Master (synced from SAP live DB)
+    (warehouses || []).filter((w: any) => !w.is_deleted).forEach((wh: any) => {
+      const code = (wh.warehouse_code || wh.warehouse_Code || wh.whscode || "").trim();
+      if (!code) return;
+      seenCodes.add(code.toLowerCase());
+      const name = wh.warehouse_name || wh.warehouse_Name || wh.whsname || "Warehouse";
+      const totalCount = allPackages.filter(
+        (p) => p.whscode?.trim().toLowerCase() === code.toLowerCase(),
+      ).length;
+
+      list.push({
+        value: code,
+        label: totalCount > 0 ? `🏢 ${code} - ${name} (${totalCount} labels)` : `🏢 ${code} - ${name}`,
+        code: code,
+        order: 1,
+      });
+    });
+
+    // 2. Also add specific date/time batches for existing packages
     const groups: Record<
       string,
       {
@@ -392,13 +430,12 @@ export const PrintPackage = () => {
         time: string;
         count: number;
         name: string;
-        rawDate: number;
       }
     > = {};
 
     allPackages.forEach((p) => {
       if (!p.whscode) return;
-      const code = p.whscode;
+      const code = p.whscode.trim();
       const timeStr = getBatchKey(p.createdAt);
       const key = `${code}|${timeStr}`;
 
@@ -406,13 +443,10 @@ export const PrintPackage = () => {
         const wh = warehouses.find(
           (w: any) =>
             (w.warehouse_code || w.warehouse_Code)?.trim().toLowerCase() ===
-            code.trim().toLowerCase(),
+            code.toLowerCase(),
         );
         const whName = wh
-          ? (wh as any).warehouse_name ||
-          (wh as any).warehouse_Name ||
-          (wh as any).warehouse_came ||
-          "Warehouse"
+          ? wh.warehouse_name || "Warehouse"
           : "Warehouse";
 
         groups[key] = {
@@ -420,27 +454,42 @@ export const PrintPackage = () => {
           time: timeStr,
           count: 0,
           name: whName,
-          rawDate: new Date(p.createdAt).getTime() || 0,
         };
       }
       groups[key].count++;
     });
 
-    return Object.entries(groups)
-      .sort((a, b) => b[1].rawDate - a[1].rawDate) // Sort by newest first
-      .map(([key, data]) => ({
+    Object.entries(groups).forEach(([key, data]) => {
+      list.push({
         value: key,
-        label: `${data.name} (${data.code}) - ${data.time} - ${data.count} items`,
+        label: `📦 ${data.code} - ${data.name} [Batch: ${data.time}] (${data.count} items)`,
         code: data.code,
-      }));
+        order: 2,
+      });
+    });
+
+    return list.sort((a, b) => {
+      if (a.order !== b.order) return a.order - b.order;
+      return a.code.localeCompare(b.code);
+    });
   }, [allPackages, warehouses]);
 
   const packagesForWarehouse = useMemo(() => {
     if (!selectedBatchId) return [];
-    const [code, timeStr] = selectedBatchId.split("|");
-    return allPackages.filter(
-      (p) => p.whscode === code && getBatchKey(p.createdAt) === timeStr,
-    );
+    if (selectedBatchId.includes("|")) {
+      const [code, timeStr] = selectedBatchId.split("|");
+      return allPackages.filter(
+        (p) =>
+          p.whscode?.trim().toLowerCase() === code.trim().toLowerCase() &&
+          getBatchKey(p.createdAt) === timeStr,
+      );
+    } else {
+      // Selected by warehouse code directly -> show all packages for this warehouse
+      return allPackages.filter(
+        (p) =>
+          p.whscode?.trim().toLowerCase() === selectedBatchId.trim().toLowerCase(),
+      );
+    }
   }, [allPackages, selectedBatchId]);
 
   return (

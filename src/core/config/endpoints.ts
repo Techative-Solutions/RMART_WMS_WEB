@@ -35,6 +35,14 @@ export const API_ENDPOINTS = {
     BINS_GET_BY_ID: 'api/layer/',
     BINS_BULK_IMPORT: 'api/layer/bulk',
     LAYER_CONFIG_DB: 'api/layer/db',
+    BIN_V2: {
+      ALL: 'api/v1/bin/all',
+      REFRESH: 'api/v1/bin/refresh',
+      AISLES: 'api/v1/bin/aisles',
+      METRICS: 'api/v1/bin/metrics',
+      MAP: 'api/v1/bin/map',
+      DELETE: 'api/v1/bin/',
+    },
     ITEMS: {
       ALL: 'api/Item/all',
       CREATE: 'api/Item/create',

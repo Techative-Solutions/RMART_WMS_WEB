@@ -3,7 +3,9 @@ import { setTokenExpired } from "@/app/store/authSlice";
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://115.244.101.29:9096/",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    "https://greatpurpletree86.conveyor.cloud//",
 });
 
 // Variables for handling concurrent token refreshes

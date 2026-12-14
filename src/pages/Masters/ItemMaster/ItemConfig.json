@@ -17,7 +17,7 @@
       "ean_barcode": "EAN Barcode",
       "sap_barcode": "SAP Barcode",
       "location": "Location",
-      "open_quantity": "Open Quantity",
+      "open_quantity": "Current Qty",
       "current": "Current Stock",
       "manage": "Manage",
       "groupUom": "Group / UOM",

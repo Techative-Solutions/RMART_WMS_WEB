@@ -10,7 +10,7 @@ import {
   warehouseLoadSuccess,
 } from "../store/warehouseSlice";
 
-const SAP_BASE_URL = "http://115.244.101.29:9096";
+const SAP_BASE_URL = "https://greatpurpletree86.conveyor.cloud/";
 
 export const handleFetchAllWarehouses =
   (params?: {
@@ -30,11 +30,19 @@ export const handleFetchAllWarehouses =
         size: (params?.size ?? 10).toString(),
       }).toString();
 
-      const response = await axios.get<{ status: boolean; data: any }>(
-        `${SAP_BASE_URL}/${API_ENDPOINTS.MASTERS.WAREHOUSE.ALL}?${queryParams}`,
-      );
+      let response: any;
+      try {
+        response = await api.get<{ status: boolean; data: any }>(
+          `${API_ENDPOINTS.MASTERS.WAREHOUSE.ALL}?${queryParams}`,
+        );
+      } catch (apiErr) {
+        console.warn("api.get failed for warehouses, trying fallback SAP_BASE_URL...", apiErr);
+        response = await axios.get<{ status: boolean; data: any }>(
+          `${SAP_BASE_URL}/${API_ENDPOINTS.MASTERS.WAREHOUSE.ALL}?${queryParams}`,
+        );
+      }
       console.log(response.data);
-      if (response.data.status) {
+      if (response.data && (response.data.status || response.data.data)) {
         const rawData = isPaginated
           ? response.data.data?.items || []
           : Array.isArray(response.data.data)
@@ -43,12 +51,15 @@ export const handleFetchAllWarehouses =
 
         const mappedData = rawData.map((wh: any) => ({
           ...wh,
-          warehouse_name: wh.warehouse_Name || wh.warehouse_name,
-          warehouse_code: wh.warehouse_Code || wh.warehouse_code,
+          id: wh.id ?? wh.Id ?? wh.ID,
+          warehouse_name: wh.warehouse_Name || wh.warehouse_name || wh.whsname || wh.WhsName,
+          warehouse_code: wh.warehouse_Code || wh.warehouse_code || wh.whscode || wh.WhsCode,
           warehouse_node:
-            wh.warehouse_Code || wh.warehouse_node || wh.warehouse_Code,
+            wh.warehouse_Code || wh.warehouse_code || wh.whscode || wh.WhsCode,
+          whscode: wh.warehouse_Code || wh.warehouse_code || wh.whscode || wh.WhsCode,
+          whsname: wh.warehouse_Name || wh.warehouse_name || wh.whsname || wh.WhsName,
           is_deleted:
-            wh.is_Deleted !== undefined ? wh.is_Deleted : wh.is_deleted,
+            wh.is_Deleted !== undefined ? wh.is_Deleted : (wh.is_deleted ?? false),
           created_at: wh.created_At || wh.created_at,
           updated_at: wh.updated_At || wh.updated_at,
           deleted_at: wh.deleted_At || wh.deleted_at,

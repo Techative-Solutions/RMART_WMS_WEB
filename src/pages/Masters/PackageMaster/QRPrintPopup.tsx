@@ -1,5 +1,7 @@
 import { handleFetchAllWarehouses } from "@/app/manager/warehouseManager";
 import { useAppDispatch, useAppSelector } from "@/app/store";
+import { API_ENDPOINTS } from "@/core/config/endpoints";
+import api from "@/lib/api";
 import {
   Button,
   Dialog,
@@ -384,16 +386,24 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
   const fetchPackages = async () => {
     setLoadingPackages(true);
     try {
-      const res = await axios.get(
-        "http://115.244.101.29:9096/api/v1/packaging/get_all_packagings",
-        { params: { is_paginate: false, page: 1, size: 1000 } },
-      );
+      let res: any;
+      try {
+        res = await api.get(
+          API_ENDPOINTS.MASTERS.PACKAGING.ALL,
+          { params: { is_paginate: false, page: 1, size: 2000 } },
+        );
+      } catch (e) {
+        res = await axios.get(
+          "https://greatpurpletree86.conveyor.cloud/api/v1/packaging/get_all_packagings",
+          { params: { is_paginate: false, page: 1, size: 2000 } },
+        );
+      }
       const raw: any[] = res.data?.data?.items || res.data?.data || [];
       setAllPackages(
         raw.map((p) => ({
           id: p.id,
           barcode: p.barcode,
-          whscode: p.whscode || "",
+          whscode: p.whscode || p.warehouse_code || "",
         })),
       );
     } catch {
@@ -403,39 +413,53 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
     }
   };
 
-  const warehouseCodes = useMemo(
-    () =>
-      Array.from(new Set(allPackages.map((p) => p.whscode).filter(Boolean))),
-    [allPackages],
-  );
-
   const packagesForWarehouse = useMemo(
-    () => allPackages.filter((p) => p.whscode === selectedWhscode),
+    () =>
+      allPackages.filter(
+        (p) =>
+          p.whscode?.trim().toLowerCase() === selectedWhscode?.trim().toLowerCase(),
+      ),
     [allPackages, selectedWhscode],
   );
 
-  // Map distinct warehouses for SearchableDropdown
+  // Map distinct warehouses from Warehouse Master for SearchableDropdown
   const warehouseDropdownOptions = useMemo(() => {
-    return warehouseCodes.map((code) => {
-      const wh = warehouses.find(
-        (w: any) =>
-          (w.warehouse_code || w.warehouse_Code)?.trim().toLowerCase() ===
-          code.trim().toLowerCase(),
-      );
-      const count = allPackages.filter((p) => p.whscode === code).length;
-      const whName = wh
-        ? (wh as any).warehouse_name ||
-        (wh as any).warehouse_Name ||
-        (wh as any).warehouse_came ||
-        "Warehouse"
-        : "Warehouse";
-      return {
+    const list: { value: string; label: string; code: string }[] = [];
+    const seenCodes = new Set<string>();
+
+    // 1. First add all warehouses from Warehouse Master (synced from SAP)
+    (warehouses || []).filter((w: any) => !w.is_deleted).forEach((wh: any) => {
+      const code = (wh.warehouse_code || wh.warehouse_Code || wh.whscode || "").trim();
+      if (!code) return;
+      seenCodes.add(code.toLowerCase());
+      const name = wh.warehouse_name || wh.warehouse_Name || wh.whsname || "Warehouse";
+      const count = allPackages.filter(
+        (p) => p.whscode?.trim().toLowerCase() === code.toLowerCase(),
+      ).length;
+
+      list.push({
         value: code,
-        label: `${code} - ${whName} (${count})`,
+        label: count > 0 ? `${code} - ${name} (${count} labels)` : `${code} - ${name}`,
         code: code,
-      };
+      });
     });
-  }, [warehouseCodes, warehouses, allPackages]);
+
+    // 2. Also ensure any package warehouse code not in master is visible
+    allPackages.forEach((p) => {
+      const code = (p.whscode || "").trim();
+      if (code && !seenCodes.has(code.toLowerCase())) {
+        seenCodes.add(code.toLowerCase());
+        const count = allPackages.filter((item) => item.whscode?.trim().toLowerCase() === code.toLowerCase()).length;
+        list.push({
+          value: code,
+          label: `${code} - Warehouse (${count} labels)`,
+          code: code,
+        });
+      }
+    });
+
+    return list.sort((a, b) => a.code.localeCompare(b.code));
+  }, [warehouses, allPackages]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

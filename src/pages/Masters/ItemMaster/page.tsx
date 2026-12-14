@@ -230,14 +230,15 @@ export const ItemMaster = () => {
 
   const handleOpenDialog = (item: ItemDTO | null = null) => {
     if (item) {
-      navigate(`/masters/items/${item.id}/edit`);
+      navigate(`/masters/items/${item.item_code || item.id}/edit`);
     } else {
       navigate("/masters/items/create");
     }
   };
 
-  const handleView = (id: number) => {
-    navigate(`/masters/items/${id}?type=item`);
+  const handleView = (item: any) => {
+    const code = typeof item === "object" ? (item.item_code || item.id) : item;
+    navigate(`/masters/items/${code}?type=item`);
   };
 
   const handleRemove = async (id: number) => {
@@ -291,20 +292,7 @@ export const ItemMaster = () => {
               accept=".csv, .xlsx, .xls"
               className="hidden"
             />
-            <Button
-              className="h-12 px-5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 hover:bg-blue-100 hover:border-blue-200 transition-all active:scale-95 flex items-center gap-2 group shadow-sm disabled:opacity-50"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isLoading || isRefreshing}
-            >
-              {isLoading ? (
-                <Loader2 className="icon-sm animate-spin" />
-              ) : (
-                <Upload className="icon-sm group-hover:-translate-y-1 transition-transform" />
-              )}
-              <span className="ml-2 uppercase tracking-widest text-[10px] font-black">
-                {isLoading ? "Uploading..." : "Import File"}
-              </span>
-            </Button>
+
             <Button
               variant="outline"
               className="h-12 px-5 rounded-xl border border-slate-200 body-strong text-slate-600 hover:bg-slate-50 transition-all active:scale-95 group"
@@ -404,7 +392,7 @@ export const ItemMaster = () => {
                             size="icon"
                             variant="ghost"
                             className="h-9 w-9 rounded-xl bg-slate-100 text-slate-800 border-1 border-slate-200 shadow-md shadow-slate-300 hover:bg-blue-600 hover:text-white transition-all"
-                            onClick={() => handleView(item.id)}
+                            onClick={() => handleView(item)}
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
