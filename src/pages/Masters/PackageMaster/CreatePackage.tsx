@@ -1,3 +1,4 @@
+
 import {
   handleCreatePackage,
   handleFetchCustomerOrders,
@@ -26,7 +27,7 @@ import { useReactToPrint } from "react-to-print";
 import { toast } from "sonner";
 import { PrintSheetComponent } from "./PrintSheetComponent";
 
-const SAP_BASE_URL = "http://wms.giri.in:8083/api/v1";
+const SAP_BASE_URL = "https://firstbluepencil26.conveyor.cloud/api/v1";
 
 // ─── Local Searchable Dropdown Component ────────────────────────────────────
 interface SearchableDropdownProps {
@@ -80,25 +81,25 @@ const SearchableDropdown = ({
           setIsOpen(!isOpen);
           setSearch("");
         }}
-        className="h-11 w-full px-4 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 transition-all bg-white text-sm font-bold flex items-center justify-between cursor-pointer disabled:opacity-50 text-slate-900 text-left outline-none hover:border-blue-300"
+        className="h-11 w-full px-4 rounded-xl border border-[#DDB9D7] focus:ring-4 focus:ring-[#F9EDF6] transition-all bg-white text-sm font-bold flex items-center justify-between cursor-pointer disabled:opacity-50 !text-black text-left outline-none hover:border-[#A74A8C]"
       >
-        <span className={selectedOption ? "text-slate-900" : "text-slate-400"}>
+        <span className="!text-black">
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />
+        <ChevronDown className="h-4 w-4 !text-black shrink-0" />
       </button>
 
       {isOpen && (
-        <div className="absolute z-50 mt-1.5 w-full bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="p-2 border-b border-slate-100 flex items-center gap-2 bg-slate-50">
-            <Search className="h-4 w-4 text-slate-400 shrink-0 ml-1" />
+        <div className="absolute z-50 mt-1.5 w-full bg-white border border-[#DDB9D7] rounded-xl shadow-xl shadow-[#A74A8C]/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="p-2 border-b border-[#F0DDED] flex items-center gap-2 bg-[#FDF6FC]">
+            <Search className="h-4 w-4 !text-black shrink-0 ml-1" />
             <input
               type="text"
               autoFocus
               placeholder={searchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-transparent text-sm font-semibold outline-none py-1.5 text-slate-900 placeholder:text-slate-400"
+              className="w-full bg-transparent text-sm font-semibold outline-none py-1.5 !text-black placeholder:!text-black"
             />
           </div>
           <div className="max-h-48 overflow-y-auto py-1 scrollbar-thin">
@@ -113,20 +114,21 @@ const SearchableDropdown = ({
                       onChange(opt.value, opt.code || "");
                       setIsOpen(false);
                     }}
-                    className={`w-full px-4 py-2.5 text-sm font-bold text-left flex items-center justify-between transition-colors ${isSelected
-                      ? "bg-blue-50 text-blue-600"
-                      : "hover:bg-slate-50 text-slate-700"
-                      }`}
+                    className={`w-full px-4 py-2.5 text-sm font-bold text-left flex items-center justify-between transition-colors !text-black ${
+                      isSelected
+                        ? "bg-[#F9EDF6] !text-black"
+                        : "hover:bg-[#FDF6FC] !text-black"
+                    }`}
                   >
-                    <span>{opt.label}</span>
+                    <span className="!text-black">{opt.label}</span>
                     {isSelected && (
-                      <Check className="h-4 w-4 text-blue-600 shrink-0" />
+                      <Check className="h-4 w-4 !text-black shrink-0" />
                     )}
                   </button>
                 );
               })
             ) : (
-              <div className="px-4 py-3 text-xs text-slate-400 text-center font-semibold">
+              <div className="px-4 py-3 text-xs !text-black text-center font-semibold">
                 No matching options found
               </div>
             )}
@@ -146,17 +148,17 @@ const PrintableBarcodes = forwardRef<
     {codes.map((code, idx) => (
       <div
         key={idx}
-        className="label-item border border-slate-300 p-4 flex flex-col items-center justify-between rounded-lg overflow-hidden bg-white box-border"
+        className="label-item border border-[#DDB9D7] p-4 flex flex-col items-center justify-between rounded-lg overflow-hidden bg-white box-border"
         style={{
           width: "92mm",
           height: "50.6mm",
           marginBottom: "10px",
         }}
       >
-        <div className="text-center font-black text-[10px] uppercase tracking-wider text-slate-700 pb-1 border-b border-slate-100 w-full mb-1">
+        <div className="text-center font-black text-[10px] uppercase tracking-wider !text-black pb-1 border-b border-[#F0DDED] w-full mb-1">
           <div>{typeName}</div>
           {subtitle && (
-            <div className="text-[9px] text-blue-600 font-bold tracking-normal normal-case mt-0.5">
+            <div className="text-[9px] !text-black font-bold tracking-normal normal-case mt-0.5">
               {subtitle}
             </div>
           )}
@@ -173,7 +175,7 @@ const PrintableBarcodes = forwardRef<
             margin={0}
           />
         </div>
-        <div className="text-center font-black text-xs tracking-widest text-slate-800 uppercase mt-1 w-full">
+        <div className="text-center font-black text-xs tracking-widest !text-black uppercase mt-1 w-full">
           {code}
         </div>
       </div>
@@ -243,6 +245,7 @@ const RollPrintableBarcodes = forwardRef<
             fontSize: "6.5mm",
             lineHeight: 1.1,
             textTransform: "uppercase",
+            color: "#000000",
           }}
         >
           {typeName}
@@ -256,7 +259,7 @@ const RollPrintableBarcodes = forwardRef<
               fontFamily: "monospace",
               fontWeight: 700,
               fontSize: "4mm",
-              color: "#333",
+              color: "#000000",
             }}
           >
             {subtitle}
@@ -295,6 +298,7 @@ const RollPrintableBarcodes = forwardRef<
             fontSize: "5.5mm",
             letterSpacing: "0.35mm",
             marginTop: "3mm",
+            color: "#000000",
           }}
         >
           {code}
@@ -609,8 +613,8 @@ export const CreatePackage = () => {
       const margin = 10;
       const horizontalGap = 6;
       const verticalGap = 6;
-      const colWidth = (pageWidth - margin * 2 - horizontalGap) / 2; // 92mm
-      const rowHeight = (pageHeight - margin * 2 - verticalGap * 4) / 5; // 50.6mm
+      const colWidth = (pageWidth - margin * 2 - horizontalGap) / 2;
+      const rowHeight = (pageHeight - margin * 2 - verticalGap * 4) / 5;
 
       const items = printRef.current.querySelectorAll(".label-item");
 
@@ -677,22 +681,22 @@ export const CreatePackage = () => {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-7xl mx-auto pb-6">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Card: Configuration */}
-        <Card className="lg:col-span-1 border border-slate-200 shadow-xl rounded-3xl bg-white overflow-hidden">
+        <Card className="lg:col-span-1 border border-[#DDB9D7] shadow-xl shadow-[#A74A8C]/10 rounded-3xl bg-white overflow-hidden">
           <CardContent className="p-8 space-y-6">
-            <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-4 border-b border-[#F0DDED] pb-4">
               <button
                 onClick={() => navigate("/masters/packages")}
                 disabled={isGenerating}
-                className="w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-100 flex items-center justify-center border border-slate-200 transition-colors cursor-pointer group disabled:opacity-50 shrink-0"
+                className="w-9 h-9 rounded-xl !bg-[#A62E9C] hover:!bg-[#A74A8C] flex items-center justify-center border border-[#A62E9C] transition-colors cursor-pointer group disabled:opacity-50 shrink-0"
                 title="Back to Packages"
               >
-                <ArrowLeft className="h-4 w-4 text-slate-600 group-hover:-translate-x-0.5 transition-transform" />
+                <ArrowLeft className="h-4 w-4 text-white group-hover:-translate-x-0.5 transition-transform" />
               </button>
               <div>
-                <h3 className="text-md font-black text-slate-900 tracking-tight">
+                <h3 className="text-md font-black !text-black tracking-tight">
                   Configuration
                 </h3>
-                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">
+                <p className="text-[9px] !text-black font-bold uppercase tracking-wider">
                   Generate Sequences
                 </p>
               </div>
@@ -700,15 +704,16 @@ export const CreatePackage = () => {
 
             <div className="space-y-4">
               {/* Generation Mode Toggle */}
-              <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+              <div className="flex bg-[#F9EDF6] p-1 rounded-2xl border border-[#DDB9D7]">
                 <button
                   type="button"
                   disabled={isGenerating}
                   onClick={() => setGenerationMode("WAREHOUSE")}
-                  className={`flex-1 py-2 text-xs font-black rounded-xl transition-all ${generationMode === "WAREHOUSE"
-                    ? "bg-white text-blue-600 shadow-sm"
-                    : "text-slate-500 hover:text-slate-900"
-                    }`}
+                  className={`flex-1 py-2 text-xs font-black rounded-xl transition-all ${
+                    generationMode === "WAREHOUSE"
+                      ? "!bg-[#A62E9C] !text-white shadow-sm"
+                      : "!bg-white !text-black hover:!bg-[#A74A8C] hover:!text-white"
+                  }`}
                 >
                   🏢 Warehouse
                 </button>
@@ -718,8 +723,8 @@ export const CreatePackage = () => {
                   onClick={() => setGenerationMode("CUSTOMER")}
                   className={`flex-1 py-2 text-xs font-black rounded-xl transition-all ${
                     generationMode === "CUSTOMER"
-                      ? "bg-white text-blue-600 shadow-sm"
-                      : "text-slate-500 hover:text-slate-900"
+                      ? "!bg-[#A62E9C] !text-white shadow-sm"
+                      : "!bg-white !text-black hover:!bg-[#A74A8C] hover:!text-white"
                   }`}
                 >
                   👤 Customer Order
@@ -729,7 +734,7 @@ export const CreatePackage = () => {
               {generationMode === "WAREHOUSE" ? (
                 /* Warehouse Dropdown */
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold text-slate-600">
+                  <Label className="text-xs font-semibold !text-black">
                     Select Warehouse
                   </Label>
                   <SearchableDropdown
@@ -744,7 +749,7 @@ export const CreatePackage = () => {
                     disabled={isGenerating}
                   />
                   {selectedWhsCode && (
-                    <p className="text-[10px] text-blue-600 font-black uppercase tracking-widest pl-1 mt-1">
+                    <p className="text-[10px] !text-black font-black uppercase tracking-widest pl-1 mt-1">
                       Active Node: {selectedWhsCode}
                     </p>
                   )}
@@ -752,10 +757,10 @@ export const CreatePackage = () => {
               ) : (
                 /* Customer Order Dropdown */
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold text-slate-600 flex items-center justify-between">
+                  <Label className="text-xs font-semibold !text-black flex items-center justify-between">
                     <span>Select Customer Order</span>
                     {loadingOrders && (
-                      <span className="text-[10px] text-blue-600 font-bold animate-pulse">
+                      <span className="text-[10px] !text-black font-bold animate-pulse">
                         Loading orders...
                       </span>
                     )}
@@ -772,11 +777,11 @@ export const CreatePackage = () => {
                     disabled={isGenerating || loadingOrders}
                   />
                   {/* {selectedDocNum && (
-                    <div className="p-2.5 rounded-xl bg-blue-50/50 border border-blue-100 text-[11px] space-y-0.5 mt-1">
-                      <p className="text-blue-900 font-black">
+                    <div className="p-2.5 rounded-xl bg-[#F9EDF6] border border-[#DDB9D7] text-[11px] space-y-0.5 mt-1">
+                      <p className="!text-black font-black">
                         Doc #: {selectedDocNum}
                       </p>
-                      <p className="text-blue-600 font-bold">
+                      <p className="!text-black font-bold">
                         {selectedCustomerName}
                       </p>
                     </div>
@@ -786,7 +791,7 @@ export const CreatePackage = () => {
 
               {/* Package Type Dropdown */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-slate-600">
+                <Label className="text-xs font-semibold !text-black">
                   Select Package Type
                 </Label>
                 <SearchableDropdown
@@ -805,7 +810,7 @@ export const CreatePackage = () => {
                   disabled={isGenerating}
                 />
                 {selectedPackageTypeCode && (
-                  <p className="text-[10px] text-blue-600 font-black uppercase tracking-widest pl-1 mt-1">
+                  <p className="text-[10px] !text-black font-black uppercase tracking-widest pl-1 mt-1">
                     Active Package Code: {selectedPackageTypeCode}
                   </p>
                 )}
@@ -813,7 +818,7 @@ export const CreatePackage = () => {
 
               {/* Quantity Input */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-slate-600">
+                <Label className="text-xs font-semibold !text-black">
                   Quantity (Number of Packages)
                 </Label>
                 <Input
@@ -824,14 +829,14 @@ export const CreatePackage = () => {
                     const val = e.target.value;
                     setBatchCount(val === "" ? 0 : parseInt(val, 10));
                   }}
-                  className="h-11 rounded-xl border-slate-200 focus:ring-4 focus:ring-blue-50 transition-all text-sm font-bold"
+                  className="h-11 rounded-xl border-[#DDB9D7] bg-white focus:ring-4 focus:ring-[#F9EDF6] focus:border-[#A62E9C] transition-all text-sm font-bold !text-black placeholder:!text-black"
                   min={1}
                   placeholder="0"
                 />
               </div>
 
               <Button
-                className="w-full h-11 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-bold text-xs shadow-md shadow-blue-100 transition-all active:scale-95 flex items-center justify-center gap-2"
+                className="w-full h-11 rounded-xl !bg-[#A62E9C] !text-white hover:!bg-[#A74A8C] hover:!text-white font-bold text-xs shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
                 onClick={handleGenerateBatch}
                 disabled={
                   isGenerating ||
@@ -843,9 +848,9 @@ export const CreatePackage = () => {
                 }
               >
                 {isGenerating ? (
-                  <Loader2 className="animate-spin h-4 w-4" />
+                  <Loader2 className="animate-spin h-4 w-4 text-white" />
                 ) : (
-                  <RefreshCw className="h-4 w-4" />
+                  <RefreshCw className="h-4 w-4 text-white" />
                 )}
                 Generate Sequence
               </Button>
@@ -854,20 +859,20 @@ export const CreatePackage = () => {
         </Card>
 
         {/* Right Card: Sequence Preview */}
-        <Card className="lg:col-span-2 border border-slate-200 shadow-xl rounded-3xl bg-blue-50/30 text-slate-900 overflow-hidden">
+        <Card className="lg:col-span-2 border border-[#DDB9D7] shadow-xl shadow-[#A74A8C]/10 rounded-3xl bg-white !text-black overflow-hidden">
           <CardContent className="p-8 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-6 border-b border-blue-100 pb-4">
+            <div className="flex items-center justify-between mb-6 border-b border-[#DDB9D7] pb-4">
               <div>
-                <h3 className="text-lg font-bold text-blue-600">
+                <h3 className="text-lg font-bold !text-black">
                   Sequence Preview
                 </h3>
-                <p className="text-[11px] text-blue-400 font-semibold">
+                <p className="text-[11px] !text-black font-semibold">
                   {generatedBarcodes.length} Barcodes prepared
                 </p>
               </div>
               <div className="flex gap-2">
                 {/* <Button
-                  className="h-12 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] uppercase tracking-widest shadow-lg shadow-emerald-100 flex gap-2 active:scale-95 transition-all disabled:opacity-50"
+                  className="h-12 px-6 rounded-2xl !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[10px] uppercase tracking-widest shadow-lg flex gap-2 active:scale-95 transition-all disabled:opacity-50"
                   disabled={
                     isGenerating ||
                     generatedBarcodes.length === 0 ||
@@ -883,18 +888,18 @@ export const CreatePackage = () => {
                   {isSavingPDF ? "Saving PDF..." : "Print Label"}
                 </Button> */}
                 <Button
-                  className="h-12 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[10px] uppercase tracking-widest shadow-lg shadow-blue-100 flex gap-2 active:scale-95 transition-all disabled:opacity-50"
+                  className="h-12 px-6 rounded-2xl !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white hover:!text-white font-black text-[10px] uppercase tracking-widest shadow-lg flex gap-2 active:scale-95 transition-all disabled:opacity-50"
                   disabled={isGenerating || generatedBarcodes.length === 0}
                   onClick={() => handlePrintRoll()}
                 >
-                  <Download className="w-4 h-4" />
+                  <Download className="w-4 h-4 text-white" />
                   Barcode Label
                 </Button>
               </div>
               {/* <div className="flex gap-2">
                 <Button
                   variant="outline"
-                  className="h-9 px-4 rounded-lg bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 font-bold text-[10px] uppercase tracking-wider transition-all shadow-sm"
+                  className="h-9 px-4 rounded-lg !bg-[#A62E9C] border border-[#A62E9C] !text-white hover:!bg-[#A74A8C] font-bold text-[10px] uppercase tracking-wider transition-all shadow-sm"
                   disabled={generatedBarcodes.length === 0}
                   onClick={downloadAsImage}
                 >
@@ -902,7 +907,7 @@ export const CreatePackage = () => {
                 </Button>
                 <Button
                   variant="outline"
-                  className="h-9 px-4 rounded-lg bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 font-bold text-[10px] uppercase tracking-wider transition-all shadow-sm"
+                  className="h-9 px-4 rounded-lg !bg-[#A62E9C] border border-[#A62E9C] !text-white hover:!bg-[#A74A8C] font-bold text-[10px] uppercase tracking-wider transition-all shadow-sm"
                   disabled={generatedBarcodes.length === 0}
                   onClick={downloadAsPDF}
                 >
@@ -911,25 +916,25 @@ export const CreatePackage = () => {
               </div> */}
             </div>
 
-            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 overflow-y-auto max-h-[400px] pr-2 scrollbar-thin scrollbar-thumb-blue-100">
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 overflow-y-auto max-h-[400px] pr-2 scrollbar-thin scrollbar-thumb-[#DDB9D7]">
               {generatedBarcodes.length > 0 ? (
                 generatedBarcodes.map((code, idx) => (
                   <div
                     key={idx}
-                    className="bg-white border border-blue-50 rounded-xl p-4 flex flex-col items-center gap-2 shadow-sm hover:border-blue-300 transition-all animate-in zoom-in-95 duration-200"
+                    className="bg-white border border-[#DDB9D7] rounded-xl p-4 flex flex-col items-center gap-2 shadow-sm hover:border-[#A74A8C] transition-all animate-in zoom-in-95 duration-200"
                   >
-                    <div className="text-center font-black text-[9px] uppercase tracking-wider text-slate-600 pb-0.5 border-b border-slate-100 w-full">
+                    <div className="text-center font-black text-[9px] uppercase tracking-wider !text-black pb-0.5 border-b border-[#F0DDED] w-full">
                       {generatedMetadata.title ||
                         (generationMode === "CUSTOMER"
                           ? "Customer Order"
                           : "Warehouse")}
                       {/* {generationMode === "CUSTOMER" && selectedDocNum ? (
-                        <div className="text-[8px] text-blue-600 font-bold tracking-normal normal-case">
+                        <div className="text-[8px] !text-black font-bold tracking-normal normal-case">
                           Doc #: {selectedDocNum}
                         </div>
                       ) : null} */}
                     </div>
-                    <div className="bg-slate-50 w-full p-2 rounded-lg flex items-center justify-center border border-slate-100">
+                    <div className="bg-[#FDF6FC] w-full p-2 rounded-lg flex items-center justify-center border border-[#F0DDED]">
                       <Barcode
                         value={code}
                         width={1}
@@ -939,15 +944,15 @@ export const CreatePackage = () => {
                         background="transparent"
                       />
                     </div>
-                    <span className="font-black text-[11px] tracking-wider text-slate-800">
+                    <span className="font-black text-[11px] tracking-wider !text-black">
                       {code}
                     </span>
                   </div>
                 ))
               ) : (
-                <div className="col-span-full h-60 flex flex-col items-center justify-center opacity-40 border-2 border-dashed border-blue-100 rounded-2xl bg-white">
-                  <Box className="h-12 w-12 mb-4 text-blue-200" />
-                  <span className="text-xs font-semibold text-blue-300">
+                <div className="col-span-full h-60 flex flex-col items-center justify-center opacity-60 border-2 border-dashed border-[#DDB9D7] rounded-2xl bg-white">
+                  <Box className="h-12 w-12 mb-4 !text-black" />
+                  <span className="text-xs font-semibold !text-black">
                     Generate barcodes to see preview
                   </span>
                 </div>

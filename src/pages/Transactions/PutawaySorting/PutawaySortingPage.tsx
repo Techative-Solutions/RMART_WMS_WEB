@@ -1,3 +1,4 @@
+
 import { handleFetchDispatchHistory } from "@/app/manager/dispatchManager";
 import { useAppDispatch, useAppSelector } from "@/app/store";
 import {
@@ -57,7 +58,7 @@ export default function PutawaySortingPage() {
     setLoadingPicklist(true);
     try {
       const res = await api.get(
-        "http://wms.giri.in:8083/api/PickListST/GetPickListDetails",
+        "https://firstbluepencil26.conveyor.cloud/api/PickListST/GetPickListDetails",
       );
       if (res.data && res.data.pickList) {
         setPicklistData(res.data.pickList);
@@ -432,7 +433,7 @@ export default function PutawaySortingPage() {
         body: rows,
         startY: 37,
         styles: { fontSize: 9 },
-        headStyles: { fillColor: [29, 78, 216] }, // blue-700
+        headStyles: { fillColor: [166, 46, 156] },
       });
 
       doc.save(`Picklist_${selectedPicklist.pickListNo}_Details.pdf`);
@@ -462,7 +463,7 @@ export default function PutawaySortingPage() {
         body: rows,
         startY: 32,
         styles: { fontSize: 10 },
-        headStyles: { fillColor: [29, 78, 216] }, // blue-700
+        headStyles: { fillColor: [166, 46, 156] },
       });
 
       doc.save(`Putaway_Sorting_Report.pdf`);
@@ -470,15 +471,15 @@ export default function PutawaySortingPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-white p-4 min-h-screen">
       {/* HEADER SECTION */}
-      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border-1 border-slate-50 shadow-md shadow-slate-400 rounded-2xl mb-2 w-full">
+      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border border-[#E5E5E5] shadow-md rounded-2xl mb-2 w-full">
         <div className="flex items-center gap-6 w-full flex-1">
           <div className="flex items-center gap-4 flex-1">
             {selectedPicklist ? (
               <Button
                 variant="ghost"
-                className="rounded-xl px-4 shrink-0 bg-slate-100 text-slate-800 border border-slate-200 shadow-md shadow-slate-400"
+                className="rounded-xl px-4 shrink-0 !bg-[#A62E9C] !text-white border border-[#A62E9C] shadow-md hover:!bg-[#A74A8C] hover:!text-white"
                 onClick={() => setSelectedPicklist(null)}
               >
                 <ArrowLeft className="w-5 h-5 mr-2" /> Back
@@ -491,22 +492,22 @@ export default function PutawaySortingPage() {
                     onValueChange={setActiveTab}
                     className="w-[320px] shrink-0"
                   >
-                    <TabsList className="grid w-full grid-cols-3 h-12 bg-slate-50/50 rounded-2xl p-1 shadow-inner shadow-slate-400 border border-slate-100">
+                    <TabsList className="grid w-full grid-cols-3 h-12 bg-[#F5F5F5] rounded-2xl p-1 shadow-inner border border-[#E5E5E5]">
                       <TabsTrigger
                         value="Pending"
-                        className="rounded-xl h-8 font-bold data-[state=active]:bg-slate-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-slate-500 transition-all text-[11px] text-slate-500 uppercase tracking-wider"
+                        className="rounded-xl h-8 font-bold data-[state=active]:!bg-[#A62E9C] data-[state=active]:!text-white data-[state=active]:shadow-md transition-all text-[11px] !text-black uppercase tracking-wider"
                       >
                         Pending
                       </TabsTrigger>
                       <TabsTrigger
                         value="Ongoing"
-                        className="rounded-xl h-8 font-bold data-[state=active]:bg-amber-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-slate-500 transition-all text-[11px] text-slate-500 uppercase tracking-wider"
+                        className="rounded-xl h-8 font-bold data-[state=active]:!bg-[#A62E9C] data-[state=active]:!text-white data-[state=active]:shadow-md transition-all text-[11px] !text-black uppercase tracking-wider"
                       >
                         Ongoing
                       </TabsTrigger>
                       <TabsTrigger
                         value="Completed"
-                        className="rounded-xl h-8 font-bold data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-slate-500 transition-all text-[11px] text-slate-500 uppercase tracking-wider"
+                        className="rounded-xl h-8 font-bold data-[state=active]:!bg-[#A62E9C] data-[state=active]:!text-white data-[state=active]:shadow-md transition-all text-[11px] !text-black uppercase tracking-wider"
                       >
                         Completed
                       </TabsTrigger>
@@ -516,17 +517,17 @@ export default function PutawaySortingPage() {
               </>
             )}
 
-            <h2 className="text-xl font-bold text-slate-800 tracking-tight ml-2 shrink-0">
+            <h2 className="text-xl font-bold !text-black tracking-tight ml-2 shrink-0">
               {selectedPicklist && `Picklist: ${selectedPicklist.pickListNo}`}
             </h2>
             {!selectedPicklist && (
               <div className="relative flex-1 max-w-xl shrink-0">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A62E9C]" />
                 <input
                   placeholder="Search Picklist or Zone..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-12 w-full pl-11 rounded-2xl bg-slate-100 border-slate-200 text-sm font-bold text-slate-700 shadow-inner shadow-slate-400 focus-visible:ring-sky-500 transition-all"
+                  className="h-12 w-full pl-11 rounded-2xl bg-white border border-[#D9D9D9] text-sm font-bold !text-black placeholder:!text-black shadow-inner focus-visible:ring-[#A62E9C] transition-all"
                 />
               </div>
             )}
@@ -535,7 +536,7 @@ export default function PutawaySortingPage() {
           <div className="flex items-center gap-4 ml-auto shrink-0">
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-2xl bg-white hover:bg-emerald-50 border-1 border-slate-200 shadow-md shadow-slate-400 hover:shadow-lg hover:shadow-slate-400 font-black text-[10px] uppercase tracking-widest text-emerald-600 flex gap-2 active:scale-95 transition-all"
+              className="h-12 px-5 rounded-2xl !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white border border-[#A62E9C] shadow-md font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all"
               onClick={handleExportExcel}
               disabled={
                 isLoading ||
@@ -549,7 +550,7 @@ export default function PutawaySortingPage() {
             </Button>
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-2xl bg-white hover:bg-sky-50 border-1 border-slate-200 shadow-md shadow-slate-400 hover:shadow-lg hover:shadow-slate-400 font-black text-[10px] uppercase tracking-widest text-sky-700 flex gap-2 active:scale-95 transition-all"
+              className="h-12 px-5 rounded-2xl !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white border border-[#A62E9C] shadow-md font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all"
               onClick={handleExportPDF}
               disabled={
                 isLoading ||
@@ -563,7 +564,7 @@ export default function PutawaySortingPage() {
             </Button>
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-2xl bg-white hover:bg-slate-50 border-1 border-slate-200 shadow-md shadow-slate-400 hover:shadow-lg hover:shadow-slate-400 font-black text-[10px] uppercase tracking-widest text-slate-600 flex gap-2 active:scale-95 transition-all"
+              className="h-12 px-5 rounded-2xl !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white border border-[#A62E9C] shadow-md font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all"
               onClick={fetchData}
               disabled={isLoading}
             >
@@ -575,41 +576,42 @@ export default function PutawaySortingPage() {
           </div>
         </div>
       </div>
+
       {/* TABLE SECTION */}
-      <Card className="border-1 border-slate-50 shadow-md shadow-slate-400 rounded-2xl overflow-hidden bg-white">
+      <Card className="border border-[#E5E5E5] shadow-md rounded-2xl overflow-hidden bg-white">
         <CardContent className="p-0">
-          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200 min-h-[500px]">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#D9D9D9] hover:scrollbar-thumb-[#A62E9C] min-h-[500px]">
             {isLoading ? (
               <div className="flex justify-center items-center py-24">
-                <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-[#A62E9C]" />
               </div>
             ) : !selectedPicklist ? (
               <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-100 sticky top-0 z-10">
+                <thead className="bg-[#F5F5F5] sticky top-0 z-10">
                   <tr>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap border-b border-[#D9D9D9]">
                       SL No
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap border-b border-[#D9D9D9]">
                       Picklist No
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap border-b border-[#D9D9D9]">
                       Zone
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap border-b border-[#D9D9D9]">
                       Progress
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap border-b border-[#D9D9D9]">
                       Status
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+                <tbody className="divide-y divide-[#E5E5E5]">
                   {paginatedPicklists.length === 0 ? (
                     <tr>
                       <td
                         colSpan={5}
-                        className="py-16 text-center text-slate-400"
+                        className="py-16 text-center !text-black"
                       >
                         No Picklists Found
                       </td>
@@ -618,29 +620,29 @@ export default function PutawaySortingPage() {
                     paginatedPicklists.map((pl, idx) => (
                       <tr
                         key={pl.pickListNo}
-                        className="hover:bg-slate-50/50 cursor-pointer transition-colors group"
+                        className="hover:bg-[#FAF5F9] cursor-pointer transition-colors group"
                         onClick={() => setSelectedPicklist(pl)}
                       >
-                        <td className="px-6 py-4 text-sm font-medium text-slate-500">
+                        <td className="px-6 py-4 text-sm font-medium !text-black">
                           {idx + 1}
                         </td>
-                        <td className="px-6 py-4 text-sm font-bold text-slate-800">
+                        <td className="px-6 py-4 text-sm font-bold !text-black">
                           {pl.pickListNo}
                         </td>
-                        <td className="px-6 py-4 text-sm font-semibold text-slate-600">
+                        <td className="px-6 py-4 text-sm font-semibold !text-black">
                           {pl.zone || "---"}
                         </td>
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-2">
-                            <div className="h-2 w-24 bg-slate-100 rounded-full overflow-hidden">
+                            <div className="h-2 w-24 bg-[#EEEEEE] rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-blue-500 rounded-full"
+                                className="h-full bg-[#A62E9C] rounded-full"
                                 style={{
                                   width: `${pl.totalLines > 0 ? (pl.matchedItems / pl.totalLines) * 100 : 0}%`,
                                 }}
                               />
                             </div>
-                            <span className="text-xs font-bold text-slate-500">
+                            <span className="text-xs font-bold !text-black">
                               {pl.matchedItems} / {pl.totalLines} Lines
                             </span>
                           </div>
@@ -655,37 +657,37 @@ export default function PutawaySortingPage() {
               </table>
             ) : (
               <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-100 sticky top-0 z-10">
+                <thead className="bg-[#F5F5F5] sticky top-0 z-10">
                   <tr>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       SL No
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       Item Code
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       Item Name
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       Warehouse Code
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       Warehouse Name
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-center text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-center text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       Putaway Qty
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-[#D9D9D9] px-6 py-4 text-[11px] font-black !text-black uppercase tracking-widest whitespace-nowrap">
                       Status
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+                <tbody className="divide-y divide-[#E5E5E5]">
                   {paginatedDetailItems.length === 0 ? (
                     <tr>
                       <td
                         colSpan={7}
-                        className="border border-slate-500 py-16 text-center text-slate-400"
+                        className="border border-[#D9D9D9] py-16 text-center !text-black"
                       >
                         No Items Found
                       </td>
@@ -697,13 +699,13 @@ export default function PutawaySortingPage() {
                         (alloc: any, allocIdx: number) => (
                           <tr
                             key={`${item.itemCode}-${allocIdx}`}
-                            className="hover:bg-slate-50/30 transition-colors border-b border-slate-100 last:border-0"
+                            className="hover:bg-[#FAF5F9] transition-colors border-b border-[#E5E5E5] last:border-0"
                           >
                             {allocIdx === 0 && (
                               <>
                                 <td
                                   rowSpan={rowSpan}
-                                  className="border border-slate-500 px-6 py-4 text-sm font-bold text-slate-500 align-middle bg-slate-50/20"
+                                  className="border border-[#D9D9D9] px-6 py-4 text-sm font-bold !text-black align-middle bg-[#FAFAFA]"
                                 >
                                   {(detailPage - 1) * itemsPerPage +
                                     itemIdx +
@@ -711,28 +713,28 @@ export default function PutawaySortingPage() {
                                 </td>
                                 <td
                                   rowSpan={rowSpan}
-                                  className="border border-slate-500 px-6 py-4 text-sm font-bold text-indigo-650 align-middle bg-slate-50/20"
+                                  className="border border-[#D9D9D9] px-6 py-4 text-sm font-bold !text-black align-middle bg-[#FAFAFA]"
                                 >
                                   {item.itemCode}
                                 </td>
                                 <td
                                   rowSpan={rowSpan}
-                                  className="border border-slate-500 px-6 py-4 text-sm font-semibold text-slate-700 align-middle bg-slate-50/20"
+                                  className="border border-[#D9D9D9] px-6 py-4 text-sm font-semibold !text-black align-middle bg-[#FAFAFA]"
                                 >
                                   {item.itemName}
                                 </td>
                               </>
                             )}
-                            <td className="border border-slate-500 px-6 py-4 text-sm font-bold text-slate-600">
+                            <td className="border border-[#D9D9D9] px-6 py-4 text-sm font-bold !text-black">
                               {alloc.whsCode}
                             </td>
-                            <td className="border border-slate-500 px-6 py-4 text-sm font-medium text-slate-600">
+                            <td className="border border-[#D9D9D9] px-6 py-4 text-sm font-medium !text-black">
                               {alloc.whsName}
                             </td>
-                            <td className="border border-slate-500 px-6 py-4 text-center text-sm font-black text-blue-600 bg-blue-50/20">
+                            <td className="border border-[#D9D9D9] px-6 py-4 text-center text-sm font-black !text-black bg-[#FAFAFA]">
                               {alloc.quantity}
                             </td>
-                            <td className="border border-slate-500 px-6 py-4">
+                            <td className="border border-[#D9D9D9] px-6 py-4">
                               {getStatusBadge(alloc.status)}
                             </td>
                           </tr>
@@ -749,14 +751,14 @@ export default function PutawaySortingPage() {
 
       {/* Main Table Pagination */}
       {!selectedPicklist && mainTotalPages > 1 && (
-        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md shadow-slate-400">
+        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md border border-[#E5E5E5]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#A62E9C] flex items-center justify-center">
               <Clock className="w-5 h-5 text-white" />
             </div>
-            <p className="text-sm font-black text-slate-800 uppercase tracking-widest">
-              Showing page <span className="text-sky-500">{mainPage}</span> of{" "}
-              <span className="text-sky-600">{mainTotalPages}</span>
+            <p className="text-sm font-black !text-black uppercase tracking-widest">
+              Showing page <span className="!text-black">{mainPage}</span> of{" "}
+              <span className="!text-black">{mainTotalPages}</span>
             </p>
           </div>
 
@@ -765,7 +767,7 @@ export default function PutawaySortingPage() {
               variant="outline"
               disabled={mainPage === 1}
               onClick={() => setMainPage(1)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               First
             </Button>
@@ -773,7 +775,7 @@ export default function PutawaySortingPage() {
               variant="outline"
               disabled={mainPage === 1}
               onClick={() => setMainPage((p) => Math.max(1, p - 1))}
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               <ChevronLeft className="w-4 h-4 mr-2" />
               Previous
@@ -784,7 +786,7 @@ export default function PutawaySortingPage() {
               onClick={() =>
                 setMainPage((p) => Math.min(mainTotalPages, p + 1))
               }
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               Next
               <ChevronRight className="w-4 h-4 ml-2" />
@@ -793,7 +795,7 @@ export default function PutawaySortingPage() {
               variant="outline"
               disabled={mainPage === mainTotalPages}
               onClick={() => setMainPage(mainTotalPages)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               Last
             </Button>
@@ -803,14 +805,14 @@ export default function PutawaySortingPage() {
 
       {/* Detail Table Pagination */}
       {selectedPicklist && detailTotalPages > 1 && (
-        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md shadow-slate-400">
+        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md border border-[#E5E5E5]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#A62E9C] flex items-center justify-center">
               <Clock className="w-5 h-5 text-white" />
             </div>
-            <p className="text-sm font-black text-slate-800 uppercase tracking-widest">
-              Showing page <span className="text-sky-500">{detailPage}</span> of{" "}
-              <span className="text-sky-600">{detailTotalPages}</span>
+            <p className="text-sm font-black !text-black uppercase tracking-widest">
+              Showing page <span className="!text-black">{detailPage}</span> of{" "}
+              <span className="!text-black">{detailTotalPages}</span>
             </p>
           </div>
 
@@ -819,7 +821,7 @@ export default function PutawaySortingPage() {
               variant="outline"
               disabled={detailPage === 1}
               onClick={() => setDetailPage(1)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               First
             </Button>
@@ -827,7 +829,7 @@ export default function PutawaySortingPage() {
               variant="outline"
               disabled={detailPage === 1}
               onClick={() => setDetailPage((p) => Math.max(1, p - 1))}
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               <ChevronLeft className="w-4 h-4 mr-2" />
               Previous
@@ -838,7 +840,7 @@ export default function PutawaySortingPage() {
               onClick={() =>
                 setDetailPage((p) => Math.min(detailTotalPages, p + 1))
               }
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               Next
               <ChevronRight className="w-4 h-4 ml-2" />
@@ -847,7 +849,7 @@ export default function PutawaySortingPage() {
               variant="outline"
               disabled={detailPage === detailTotalPages}
               onClick={() => setDetailPage(detailTotalPages)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl border border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               Last
             </Button>

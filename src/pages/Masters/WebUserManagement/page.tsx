@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui";
 import { Input } from "@/components/ui";
@@ -60,9 +61,9 @@ export const WebUserManagement = () => {
 
   const filteredUsers = useMemo(() => {
     if (!webUsers) return [];
-    
+
     if (!debouncedSearch) return webUsers;
-    
+
     const lowerSearch = debouncedSearch.toLowerCase();
     return webUsers.filter(
       (user: any) =>
@@ -87,20 +88,20 @@ export const WebUserManagement = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-700 pb-10">
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white">
+      <Card className="border-1 border-[#A74A8C]/30 shadow-lg shadow-[#A74A8C]/10 rounded-2xl overflow-hidden bg-white">
         <CardContent className="p-3 flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="relative w-full lg:w-2/5 shrink-0">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 icon-sm text-slate-400" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 icon-sm text-[#A74A8C]" />
             <Input
               placeholder="Search by username, email or phone..."
-              className="pl-12 h-12 rounded-xl bg-slate-50/50 border-slate-200 hover:bg-white focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all body-main !text-sm w-full"
+              className="pl-12 h-12 rounded-xl bg-slate-50/50 border-[#A74A8C]/20 hover:bg-white focus:bg-white focus:ring-4 focus:ring-[#A74A8C]/10 focus-visible:ring-[#A74A8C] transition-all body-main !text-sm !text-black w-full"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
           <div className="flex flex-wrap items-center gap-3 justify-end w-full lg:w-auto">
             <Button
-              className="rounded-xl bg-blue-600 hover:bg-blue-700 h-12 px-6 body-strong text-white flex items-center gap-2 shadow-lg shadow-blue-100 transition-all active:scale-95"
+              className="rounded-xl bg-[#A62E9C] hover:bg-[#A74A8C] h-12 px-6 body-strong text-white flex items-center gap-2 shadow-lg shadow-[#A74A8C]/20 transition-all active:scale-95"
               onClick={() => navigate("/masters/web-users/create")}
             >
               <UserPlus className="icon-sm" /> Add Web User
@@ -108,35 +109,36 @@ export const WebUserManagement = () => {
           </div>
         </CardContent>
       </Card>
+
       {/* Table Section */}
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl bg-white overflow-hidden relative">
+      <Card className="border-1 border-[#A74A8C]/30 shadow-lg shadow-[#A74A8C]/10 rounded-2xl bg-white overflow-hidden relative">
         <CardContent className="p-0">
-          <div className="overflow-x-auto scrollbar-premium scrollbar-thin scrollbar-thumb-slate-200">
+          <div className="overflow-x-auto scrollbar-premium scrollbar-thin scrollbar-thumb-[#A74A8C]/20">
             <Table className="min-w-full">
-              <TableHeader className="bg-slate-100">
-                <TableRow className="border-b-2 border-slate-900/10">
-                  <TableHead className="label-bold px-6 py-5 text-left whitespace-nowrap">
+              <TableHeader className="bg-[#A74A8C]/10">
+                <TableRow className="border-b-2 border-[#A74A8C]/20">
+                  <TableHead className="label-bold px-6 py-5 text-left whitespace-nowrap !text-black">
                     S.No
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap !text-black">
                     Username
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap !text-black">
                     Email
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap !text-black">
                     Phone No
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap !text-black">
                     Admin Status
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap !text-black">
                     Warehouse User
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-left whitespace-nowrap !text-black">
                     Status
                   </TableHead>
-                  <TableHead className="label-bold px-10 py-5 text-right whitespace-nowrap">
+                  <TableHead className="label-bold px-10 py-5 text-right whitespace-nowrap !text-black">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -146,7 +148,7 @@ export const WebUserManagement = () => {
                   <TableRow>
                     <TableCell colSpan={8} className="h-96 text-left">
                       <div className="flex flex-col items-center justify-center gap-4">
-                        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+                        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
                         <p className="label-bold !text-slate-400">
                           Loading Web User Management...
                         </p>
@@ -157,7 +159,7 @@ export const WebUserManagement = () => {
                   <TableRow>
                     <TableCell colSpan={8} className="h-96 text-left">
                       <div className="flex flex-col items-center justify-center gap-4 opacity-20">
-                        <UserPlus className="h-20 w-20 text-slate-400" />
+                        <UserPlus className="h-20 w-20 text-[#A74A8C]" />
                         <p className="text-xl font-black text-slate-400 uppercase">
                           No web users registered in the system.
                         </p>
@@ -168,34 +170,34 @@ export const WebUserManagement = () => {
                   paginatedUsers.map((user, idx) => (
                     <TableRow
                       key={user.userid}
-                      className="hover:bg-blue-50/40 transition-all duration-300 group cursor-default border-b border-slate-50 text-left"
+                      className="hover:bg-[#A74A8C]/5 transition-all duration-300 group cursor-default border-b border-[#A74A8C]/10 text-left"
                     >
-                      <td className="px-6 py-5 text-slate-600 whitespace-nowrap text-left">
+                      <td className="px-6 py-5 !text-black whitespace-nowrap text-left">
                         {(page - 1) * PAGE_SIZE + idx + 1}
                       </td>
-                      <td className="px-4 py-2 text-sm font-black text-blue-600 rounded-lg whitespace-nowrap text-left">
+                      <td className="px-4 py-2 text-sm font-black !text-black rounded-lg whitespace-nowrap text-left">
                         <span className="rounded-lg">{user.username}</span>
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-550 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold !text-black text-left whitespace-nowrap">
                         {user.email}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-500 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold !text-black text-left whitespace-nowrap">
                         {user.phoneno}
                       </td>
                       <td className="px-4 py-5 text-left">
                         {user.isadmin ? (
-                          <Badge className="bg-purple-50 text-purple-700 hover:bg-purple-100 hover:text-purple-800 border-purple-100 transition-colors">
+                          <Badge className="bg-[#A74A8C]/10 text-[#A74A8C] hover:bg-[#A74A8C]/20 hover:text-[#A62E9C] border-[#A74A8C]/20 transition-colors">
                             Admin
                           </Badge>
                         ) : (
-                          <Badge className="bg-blue-50 text-blue-700 hover:bg-blue-100 hover:text-blue-800 border-blue-100 transition-colors">
+                          <Badge className="bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-800 border-slate-200 transition-colors">
                             Web User
                           </Badge>
                         )}
                       </td>
                       <td className="px-4 py-5 text-left whitespace-nowrap">
                         {user.is_warehouse_user === "Y" || user.is_warehouse_user === true ? (
-                          <Badge className="bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200 gap-1.5 inline-flex items-center w-fit text-xs font-bold">
+                          <Badge className="bg-[#A74A8C]/10 text-[#A74A8C] hover:bg-[#A74A8C]/20 border-[#A74A8C]/20 gap-1.5 inline-flex items-center w-fit text-xs font-bold">
                             <Warehouse className="h-3.5 w-3.5" />
                             <span>{user.warehouse_code || "Warehouse User"}</span>
                           </Badge>
@@ -220,7 +222,7 @@ export const WebUserManagement = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-10 w-10 rounded-2xl bg-slate-50/80 text-slate-400 shadow-lg shadow-slate-300 hover:bg-orange-500 hover:text-white transition-all duration-300 shadow-sm border border-slate-100/50"
+                            className="h-10 w-10 rounded-2xl bg-slate-50/80 text-[#A74A8C] shadow-lg shadow-[#A74A8C]/10 hover:bg-[#A74A8C] hover:text-white transition-all duration-300 shadow-sm border border-[#A74A8C]/15"
                             onClick={() =>
                               navigate(`/masters/web-users/${user.userid}/edit`)
                             }
@@ -232,34 +234,48 @@ export const WebUserManagement = () => {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-10 w-10 rounded-2xl bg-slate-50/80 text-slate-400 shadow-lg shadow-slate-300 hover:bg-red-600 hover:text-white transition-all duration-300 shadow-sm border border-slate-100/50"
+                                className="h-10 w-10 rounded-2xl bg-slate-50/80 text-rose-500 shadow-lg shadow-slate-300 hover:bg-red-600 hover:text-white transition-all duration-300 shadow-sm border border-slate-100/50"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent className="rounded-[2rem] border-0 shadow-2xl p-0 overflow-hidden bg-white">
-                              <div className="bg-rose-600 py-8 w-full flex items-center justify-center gap-2 shadow-inner relative overflow-hidden">
+                              <div className="bg-[#A74A8C] py-8 w-full flex items-center justify-center gap-2 shadow-inner relative overflow-hidden">
                                 <Trash2 className="icon-xl text-white animate-in zoom-in-50 duration-500 relative z-10" />
-                                <AlertDialogTitle className="text-2xl font-black text-white tracking-tight relative z-10">
-                                  Confirm Deletion
-                                </AlertDialogTitle>
+                                <div className="bg-[#A74A8C] py-8 w-full flex items-center justify-center gap-2 shadow-inner relative overflow-hidden">
+  <Trash2 className="icon-xl text-white animate-in zoom-in-50 duration-500 relative z-10" />
+  <AlertDialogTitle className="text-2xl font-black text-white tracking-tight relative z-10">
+    Confirm Deletion
+  </AlertDialogTitle>
+</div>
                               </div>
                               <div className="p-10 text-center flex flex-col items-center">
                                 <AlertDialogHeader>
-                                  <AlertDialogDescription className="body-strong text-slate-500 pt-2 text-[15px] leading-relaxed  mx-auto">
+                                  <AlertDialogDescription className="body-strong text-slate-500 pt-2 text-[15px] leading-relaxed mx-auto">
                                     Are you sure you want to delete web user {user.username}? This action cannot be reversed.
                                   </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <div className="flex gap-4 w-full mt-10">
-                                  <AlertDialogCancel className="rounded-xl border-slate-200 body-strong flex-1 h-12 text-slate-600 hover:bg-slate-50">
-                                    Nevermind
-                                  </AlertDialogCancel>
-                                  <AlertDialogAction
-                                    className="bg-rose-600 hover:bg-rose-700 body-strong rounded-xl px-10 flex-1 h-12 text-white shadow-lg shadow-rose-100 transition-all active:scale-95"
-                                    onClick={() => handleDelete(user.userid)}
-                                  >
-                                    Yes, Delete
-                                  </AlertDialogAction>
+                              <AlertDialogCancel
+  style={{
+    backgroundColor: "#16A34A",
+    color: "#FFFFFF",
+    borderColor: "#16A34A",
+  }}
+  className="rounded-xl body-strong flex-1 h-12 border hover:opacity-90 transition-all"
+>
+  Nevermind
+</AlertDialogCancel><AlertDialogAction
+  style={{
+    backgroundColor: "#DC2626",
+    color: "#FFFFFF",
+    borderColor: "#DC2626",
+  }}
+  className="body-strong rounded-xl px-10 flex-1 h-12 border shadow-lg transition-all active:scale-95 hover:opacity-90"
+  onClick={() => handleDelete(user.userid)}
+>
+  Yes, Delete
+</AlertDialogAction>
                                 </div>
                               </div>
                             </AlertDialogContent>
@@ -274,39 +290,44 @@ export const WebUserManagement = () => {
           </div>
 
           {/* Pagination Content */}
-          <div className="p-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-8 border-t border-[#A74A8C]/15 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                className="h-10 px-4 rounded-xl border border-slate-300 bg-slate-50/50 hover:bg-white flex items-center gap-3 transition-all cursor-default pointer-events-none group shadow-sm"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="label-bold text-slate-400 text-[11px] uppercase tracking-widest font-black leading-none pt-0.5">
-                    Total Web Users:
-                  </span>
-                  <div className="h-6 px-2.5 bg-blue-600 group-hover:bg-blue-700 text-white rounded-[6px] flex items-center justify-center font-black text-xs tabular-nums shadow-md shadow-blue-100 transition-colors">
-                    {filteredUsers.length}
-                  </div>
-                </div>
-              </Button>
+      <Button
+  variant="outline"
+  style={{
+    backgroundColor: "#A74A8C",
+    color: "#FFFFFF",
+    borderColor: "#A74A8C",
+  }}
+  className="h-10 px-4 rounded-xl border flex items-center gap-3 cursor-default pointer-events-none shadow-sm"
+>
+  <div className="flex items-center gap-2.5">
+    <span className="label-bold !text-white text-[11px] uppercase tracking-widest font-black leading-none pt-0.5">
+      Total Web Users:
+    </span>
+    <div className="h-6 px-2.5 bg-white text-[#A74A8C] rounded-[6px] flex items-center justify-center font-black text-xs tabular-nums shadow-md">
+      {filteredUsers.length}
+    </div>
+  </div>
+</Button>
             </div>
 
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
-                className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+                className="h-12 w-12 rounded-2xl border-2 border-[#A74A8C]/20 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-[#A74A8C]/10"
                 disabled={page === 1 || loading}
                 onClick={() => setPage((p) => p - 1)}
               >
-                <ChevronLeft className="h-6 w-6 text-slate-600" />
+                <ChevronLeft className="h-6 w-6 text-[#A74A8C]" />
               </Button>
               <Button
                 variant="outline"
-                className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+                className="h-12 w-12 rounded-2xl border-2 border-[#A74A8C]/20 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-[#A74A8C]/10"
                 disabled={page * PAGE_SIZE >= filteredUsers.length || loading}
                 onClick={() => setPage((p) => p + 1)}
               >
-                <ChevronRight className="h-6 w-6 text-slate-600" />
+                <ChevronRight className="h-6 w-6 text-[#A74A8C]" />
               </Button>
             </div>
           </div>

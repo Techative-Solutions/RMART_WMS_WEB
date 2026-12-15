@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -97,12 +98,12 @@ const ItemEdit = () => {
     if (item) {
       setFormData({
         ...item,
-        item_code: item.item_code || (item as any).ITEM_CODE || id,
-        item_description: item.item_description || (item as any).ITEM_DESCRIPTION || "",
-        ean_barcode: item.ean_barcode || (item as any).EAN_BARCODE || "",
-        batch_number: item.batch_number || (item as any).BATCH_NUMBER || "",
-        open_quantity: item.open_quantity ?? (item as any).OPEN_QUANTITY ?? 0,
-        warehouse_id: item.warehouse_id || (item as any).WAREHOUSE_ID || 1,
+        item_code: (item as any).ITEM_CODE || id,
+        item_description:(item as any).ITEM_DESCRIPTION || "",
+        ean_barcode: (item as any).EAN_BARCODE || "",
+        batch_number: (item as any).BATCH_NUMBER || "",
+        open_quantity: (item as any).OPEN_QUANTITY || 0,
+        warehouse_id: (item as any).WAREHOUSE_ID || 1,
       });
 
       // Populate existing location assignments — deduplicated by locationId
@@ -176,8 +177,8 @@ const ItemEdit = () => {
 
   if (isLoading || layersLoading) {
     return (
-      <div className="h-[60vh] flex flex-col items-center justify-center gap-4 text-slate-400">
-        <RefreshCw className="h-10 w-10 animate-spin text-blue-600" />
+      <div className="h-[60vh] flex flex-col items-center justify-center gap-4 text-[#A74A8C]">
+        <RefreshCw className="h-10 w-10 animate-spin text-[#A62E9C]" />
         <p className="font-black uppercase tracking-widest text-[10px]">
           Synchronizing Item Data...
         </p>
@@ -187,21 +188,21 @@ const ItemEdit = () => {
 
   if (!formData.item_code && !isLoading) {
     return (
-      <div className="h-[60vh] flex flex-col items-center justify-center gap-6 text-slate-400">
-        <div className="h-20 w-20 rounded-3xl bg-slate-50 flex items-center justify-center border-2 border-dashed border-slate-200">
-          <Database className="h-10 w-10 text-slate-300" />
+      <div className="h-[60vh] flex flex-col items-center justify-center gap-6 text-[#A74A8C]">
+        <div className="h-20 w-20 rounded-3xl bg-[#F9EDF6] flex items-center justify-center border-2 border-dashed border-[#DDB9D7]">
+          <Database className="h-10 w-10 text-[#A74A8C]" />
         </div>
         <div className="text-center space-y-2">
-          <h2 className="text-xl font-black text-slate-900 uppercase">
+          <h2 className="text-xl font-black text-[#A62E9C] uppercase">
             Item Not Found
           </h2>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+          <p className="text-xs font-bold text-[#A74A8C] uppercase tracking-widest">
             The requested record could not be retrieved
           </p>
         </div>
         <Button
           variant="outline"
-          className="rounded-xl border-slate-200 font-black uppercase text-[10px] tracking-widest px-8 h-12"
+          className="rounded-xl border-[#DDB9D7] text-[#A62E9C] hover:bg-[#F9EDF6] font-black uppercase text-[10px] tracking-widest px-8 h-12"
           onClick={() => navigate("/masters/items")}
         >
           Return to Registry
@@ -215,39 +216,39 @@ const ItemEdit = () => {
       <div className="flex items-center justify-between">
         <Button
           variant="ghost"
-          className="rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all"
+          className="rounded-xl bg-[#F9EDF6] text-[#A74A8C] hover:bg-[#F0DDED] hover:text-[#A62E9C] transition-all"
           onClick={() => navigate("/masters/items")}
         >
           <ChevronLeft className="icon-sm mr-2" /> Back to Master
         </Button>
       </div>
 
-      <Card className="border-0 shadow-2xl rounded-[2.5rem] overflow-hidden bg-white max-w-7xl mx-auto">
+      <Card className="border border-[#DDB9D7] shadow-2xl shadow-[#A74A8C]/10 rounded-[2.5rem] overflow-hidden bg-white max-w-7xl mx-auto">
         <CardContent className="p-6 space-y-4">
           <div className="w-full space-y-6">
             {/* Compact Header Section (Full Width) */}
-            <div className="space-y-4 border-2 border-slate-100 p-6 rounded-[2.5rem] bg-slate-50/30">
+            <div className="space-y-4 border-2 border-[#DDB9D7] p-6 rounded-[2.5rem] bg-[#FDF6FC]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-1 bg-slate-800 rounded-full" />
-                  <h3 className="text-sm font-black text-slate-500 uppercase tracking-widest px-3 py-1.5 rounded-lg border border-slate-200 bg-amber-300">
+                  <div className="h-8 w-1 bg-[#A62E9C] rounded-full" />
+                  <h3 className="text-sm font-black text-[#A62E9C] uppercase tracking-widest px-3 py-1.5 rounded-lg border border-[#DDB9D7] bg-[#F9EDF6]">
                     Item Identity & Config (Locked)
                   </h3>
                 </div>
-                <div className="flex items-center gap-4 bg-white px-4 py-2 rounded-2xl border border-slate-200 shadow-sm">
-                  <div className="flex items-center gap-2 border-r border-slate-100 pr-4">
-                    <Label className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+                <div className="flex items-center gap-4 bg-white px-4 py-2 rounded-2xl border border-[#DDB9D7] shadow-sm">
+                  <div className="flex items-center gap-2 border-r border-[#F0DDED] pr-4">
+                    <Label className="text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                       Qty:
                     </Label>
-                    <span className="text-xl font-black text-slate-900">
+                    <span className="text-xl font-black text-[#A62E9C]">
                       {formData.open_quantity ?? 0}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                    <Label className="text-[10px] font-black text-[#A74A8C] uppercase tracking-widest">
                       Status:
                     </Label>
-                    <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-lg border border-emerald-100">
+                    <div className="flex items-center gap-1.5 bg-[#F9EDF6] text-[#A62E9C] px-3 py-1 rounded-lg border border-[#DDB9D7]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span className="text-[10px] font-black uppercase">
                         Active
@@ -259,80 +260,80 @@ const ItemEdit = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-2">
                 <div className="space-y-1">
-                  <Label className="pl-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                  <Label className="pl-2 text-[10px] font-black text-[#A74A8C] uppercase tracking-widest">
                     Item Code
                   </Label>
                   <Input
                     value={formData.item_code}
                     disabled
-                    className="h-11 rounded-xl bg-white border-slate-200 !text-slate-900 !opacity-100 font-black shadow-sm"
+                    className="h-11 rounded-xl bg-[#FDF6FC] border-[#DDB9D7] !text-[#A62E9C] !opacity-100 font-black shadow-sm"
                   />
                 </div>
                 <div className="md:col-span-2 space-y-1">
-                  <Label className="pl-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                  <Label className="pl-2 text-[10px] font-black text-[#A74A8C] uppercase tracking-widest">
                     Description
                   </Label>
                   <Input
                     value={formData.item_description}
                     disabled
-                    className="h-11 rounded-xl bg-white border-slate-200 !text-slate-900 !opacity-100 font-black shadow-sm"
+                    className="h-11 rounded-xl bg-[#FDF6FC] border-[#DDB9D7] !text-[#A62E9C] !opacity-100 font-black shadow-sm"
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="pl-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                  <Label className="pl-2 text-[10px] font-black text-[#A74A8C] uppercase tracking-widest">
                     Batch Number
                   </Label>
                   <Input
                     value={formData.batch_number}
                     disabled
-                    className="h-11 rounded-xl bg-white border-slate-200 !text-slate-900 !opacity-100 font-black shadow-sm"
+                    className="h-11 rounded-xl bg-[#FDF6FC] border-[#DDB9D7] !text-[#A62E9C] !opacity-100 font-black shadow-sm"
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="pl-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                  <Label className="pl-2 text-[10px] font-black text-[#A74A8C] uppercase tracking-widest">
                     EAN Barcode
                   </Label>
                   <Input
                     value={formData.ean_barcode}
                     disabled
-                    className="h-11 rounded-xl bg-white border-slate-200 !text-slate-900 !opacity-100 font-black font-mono text-[11px] shadow-sm"
+                    className="h-11 rounded-xl bg-[#FDF6FC] border-[#DDB9D7] !text-[#A62E9C] !opacity-100 font-black font-mono text-[11px] shadow-sm"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <Separator className="bg-slate-100" />
+          <Separator className="bg-[#F0DDED]" />
 
           {/* Section 2: Mapping System */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="h-8 w-1 bg-blue-600 rounded-full" />
-              <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest bg-blue-50 px-4 py-1.5 rounded-lg border border-blue-100">
+              <div className="h-8 w-1 bg-[#A74A8C] rounded-full" />
+              <h3 className="text-sm font-black text-[#A62E9C] uppercase tracking-widest bg-[#F9EDF6] px-4 py-1.5 rounded-lg border border-[#DDB9D7]">
                 Location Hierarchy Mapping
               </h3>
             </div>
 
-            <div className="bg-slate-50/50 p-6 rounded-[2.5rem] border-2 border-slate-200 space-y-6">
+            <div className="bg-[#FDF6FC] p-6 rounded-[2.5rem] border-2 border-[#DDB9D7] space-y-6">
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <div className="space-y-2 shrink-0">
-                  <Label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-2">
+                  <Label className="text-[10px] font-black text-[#A74A8C] uppercase tracking-widest pl-2">
                     Mapping Mode
                   </Label>
-                  <div className="flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+                  <div className="flex bg-white p-1 rounded-xl border border-[#DDB9D7] shadow-sm">
                     <button
                       onClick={() => {
                         setMappingType("single");
                         if (assignments.length > 1)
                           setAssignments([assignments[0]]);
                       }}
-                      className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${mappingType === "single" ? "bg-blue-600 text-white shadow-md" : "text-slate-400 hover:text-slate-600"}`}
+                      className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${mappingType === "single" ? "bg-[#A74A8C] text-[#D8B667] shadow-md" : "text-[#A74A8C] hover:bg-[#F9EDF6] hover:text-[#A62E9C]"}`}
                     >
                       Single
                     </button>
                     <button
                       onClick={() => setMappingType("multiple")}
-                      className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${mappingType === "multiple" ? "bg-blue-600 text-white shadow-md" : "text-slate-400 hover:text-slate-600"}`}
+                      className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${mappingType === "multiple" ? "bg-[#A74A8C] text-[#D8B667] shadow-md" : "text-[#A74A8C] hover:bg-[#F9EDF6] hover:text-[#A62E9C]"}`}
                     >
                       Multiple
                     </button>
@@ -340,7 +341,7 @@ const ItemEdit = () => {
                 </div>
 
                 <div className="flex-1 space-y-2 min-w-0">
-                  <Label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-2">
+                  <Label className="text-[10px] font-black text-[#A74A8C] uppercase tracking-widest pl-2">
                     Target Location Selection
                   </Label>
                   <LocationSelect
@@ -368,26 +369,26 @@ const ItemEdit = () => {
               {assignments.length > 0 && (
                 <div className="space-y-2 pt-2">
                   <div className="flex items-center gap-3">
-                    <Label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                    <Label className="text-[10px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                       Active Assignments
                     </Label>
-                    <div className="h-px flex-1 bg-slate-200" />
+                    <div className="h-px flex-1 bg-[#DDB9D7]" />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {assignments.map((assignment, idx) => (
                       <div
                         key={idx}
-                        className="bg-white border-2 border-slate-100 p-2 rounded-[1.5rem] flex items-center justify-between group hover:border-blue-400 hover:shadow-xl transition-all animate-in zoom-in-95"
+                        className="bg-white border-2 border-[#DDB9D7] p-2 rounded-[1.5rem] flex items-center justify-between group hover:border-[#A74A8C] hover:shadow-xl hover:shadow-[#A74A8C]/10 transition-all animate-in zoom-in-95"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 text-xs font-black border border-blue-100">
+                          <div className="h-10 w-10 rounded-xl bg-[#F9EDF6] flex items-center justify-center text-[#A62E9C] text-xs font-black border border-[#DDB9D7]">
                             {idx + 1}
                           </div>
                           <div className="space-y-0.5">
-                            <span className="text-sm font-bold text-slate-800 block truncate max-w-[300px]">
+                            <span className="text-sm font-bold text-[#A62E9C] block truncate max-w-[300px]">
                               {assignment.path}
                             </span>
-                            <Badge className="bg-emerald-50 text-emerald-600 border-emerald-100 text-[10px] font-black uppercase">
+                            <Badge className="bg-[#F9EDF6] text-[#A62E9C] border-[#DDB9D7] text-[10px] font-black uppercase">
                               Qty: {assignment.qty} Units
                             </Badge>
                           </div>
@@ -395,7 +396,7 @@ const ItemEdit = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition-all shadow-sm"
+                          className="h-10 w-10 rounded-xl bg-[#F9EDF6] text-[#A74A8C] hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm"
                           onClick={() =>
                             setAssignments(
                               assignments.filter((_, i) => i !== idx),
@@ -414,7 +415,7 @@ const ItemEdit = () => {
 
           <div className="pt-2 flex justify-center">
             <Button
-              className="w-1/5 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-indigo-200 transition-all active:scale-[0.98] flex items-center justify-center gap-4 group"
+              className="w-1/5 h-12 rounded-2xl bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] text-[#D8B667] border border-[#DDB9D7] font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-[#A74A8C]/15 transition-all active:scale-[0.98] flex items-center justify-center gap-4 group"
               onClick={handleSubmit}
               disabled={isSubmitting}
             >
@@ -432,31 +433,31 @@ const ItemEdit = () => {
       </Card>
 
       <Dialog open={isQtyDialogOpen} onOpenChange={setIsQtyDialogOpen}>
-        <DialogContent className="sm:max-w-[400px] rounded-[2rem] p-0 overflow-hidden border-0 shadow-2xl">
-          <div className="bg-blue-600 p-8 text-white space-y-2">
+        <DialogContent className="sm:max-w-[400px] rounded-[2rem] p-0 overflow-hidden border border-[#DDB9D7] shadow-2xl">
+          <div className="bg-gradient-to-r from-[#A74A8C] to-[#A62E9C] p-8 text-[#D8B667] space-y-2">
             <div className="flex items-center gap-3">
               <Layers className="h-6 w-6" />
               <h2 className="text-xl font-black uppercase tracking-tight">
                 Set Capacity
               </h2>
             </div>
-            <p className="text-blue-100 text-[11px] font-bold uppercase tracking-widest">
+            <p className="text-white/80 text-[11px] font-bold uppercase tracking-widest">
               Allocate quantity for this specific location
             </p>
           </div>
 
           <div className="p-8 space-y-8 bg-white">
-            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
-              <Label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 block">
+            <div className="bg-[#FDF6FC] p-4 rounded-2xl border border-[#DDB9D7]">
+              <Label className="text-[10px] font-black text-[#A74A8C] uppercase tracking-widest mb-1 block">
                 Path
               </Label>
-              <p className="text-sm font-black text-slate-900 break-words">
+              <p className="text-sm font-black text-[#A62E9C] break-words">
                 {pendingMapping?.fullPath}
               </p>
             </div>
 
             <div className="space-y-4">
-              <Label className="pl-2 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+              <Label className="pl-2 text-[10px] font-black text-[#A74A8C] uppercase tracking-widest">
                 Quantity Allocation
               </Label>
               <Input
@@ -467,7 +468,7 @@ const ItemEdit = () => {
                   const val = e.target.value;
                   if (val === "" || /^\d*$/.test(val)) setAllocQty(val);
                 }}
-                className="h-16 rounded-2xl bg-slate-50 border-slate-200 focus:bg-white focus:border-blue-500 text-3xl font-black text-center transition-all"
+                className="h-16 rounded-2xl bg-[#FDF6FC] border-[#DDB9D7] focus:bg-white focus:border-[#A62E9C] text-3xl font-black text-center text-[#A62E9C] transition-all"
                 autoFocus
               />
             </div>
@@ -475,13 +476,13 @@ const ItemEdit = () => {
             <div className="flex gap-4">
               <Button
                 variant="outline"
-                className="flex-1 h-12 rounded-xl border-slate-200 text-slate-400 font-black uppercase text-[10px] tracking-widest"
+                className="flex-1 h-12 rounded-xl border-[#DDB9D7] text-[#A74A8C] hover:bg-[#F9EDF6] font-black uppercase text-[10px] tracking-widest"
                 onClick={() => setIsQtyDialogOpen(false)}
               >
                 Cancel
               </Button>
               <Button
-                className="flex-1 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase text-[10px] tracking-widest"
+                className="flex-1 h-12 rounded-xl bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] text-[#D8B667] border border-[#DDB9D7] font-black uppercase text-[10px] tracking-widest"
                 onClick={() => {
                   if (!allocQty || parseInt(allocQty) <= 0) {
                     toast.error("Please enter a valid quantity");

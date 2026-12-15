@@ -154,15 +154,15 @@ const FlowthroughDispatchPage = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-[#FDF6FC]/50 p-4 min-h-screen">
       {/* HEADER SECTION */}
-      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border-1 border-slate-50 shadow-md shadow-slate-400 rounded-xl mb-2 w-full">
+      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border-1 border-[#EBD5E8] shadow-md shadow-[#A74A8C]/10 rounded-xl mb-2 w-full">
         <div className="flex items-center gap-4">
           <div className="relative group">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#A74A8C] transition-colors" />
             <Input
               placeholder="Search by Warehouse Name ..."
-              className="pl-12 h-12 w-80 rounded-xl border-1 border-slate-200 shadow-lg shadow-slate-300 focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all text-sm font-black"
+              className="pl-12 h-12 w-80 rounded-xl border-1 border-[#EBD5E8] shadow-lg shadow-[#A74A8C]/10 focus:bg-white focus:ring-4 focus:ring-[#A74A8C]/10 focus:border-[#A74A8C] transition-all text-sm font-black"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -174,8 +174,8 @@ const FlowthroughDispatchPage = () => {
                 variant="outline"
                 className={`h-12 px-6 rounded-2xl border-1 font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all ${
                   fromDate || toDate
-                    ? "bg-blue-50 border-blue-300 text-blue-600 shadow-lg shadow-blue-100"
-                    : "bg-slate-50 border-slate-300 text-slate-600 shadow-lg shadow-slate-300 hover:bg-slate-50"
+                    ? "bg-[#F9EDF6] border-[#A74A8C] text-[#A62E9C] shadow-lg shadow-[#A74A8C]/10"
+                    : "bg-[#FDF6FC] border-[#DDB9D7] text-[#5C2457] shadow-lg shadow-[#A74A8C]/10 hover:bg-[#F9EDF6]"
                 }`}
               >
                 <Calendar className="w-4 h-4" />
@@ -183,36 +183,36 @@ const FlowthroughDispatchPage = () => {
               </Button>
             </PopoverTrigger>
             <PopoverContent
-              className="w-80 p-5 rounded-3xl border border-slate-100 bg-white shadow-xl flex flex-col gap-4"
+              className="w-80 p-5 rounded-3xl border border-[#EBD5E8] bg-white shadow-xl flex flex-col gap-4"
               align="end"
             >
               <div className="flex flex-col gap-1.5">
-                <h4 className="text-sm font-black text-slate-900 uppercase tracking-tight">
+                <h4 className="text-sm font-black text-[#5C2457] uppercase tracking-tight">
                   Filter by Date
                 </h4>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-[10px] font-bold text-[#A74A8C] uppercase tracking-widest">
                   Narrow down by creation date
                 </p>
               </div>
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider">
+                  <span className="text-[9px] font-black text-[#A74A8C] uppercase tracking-wider">
                     From Date
                   </span>
                   <Input
                     type="date"
-                    className="h-10 rounded-xl bg-slate-50 border-slate-200 text-xs font-black text-slate-700 font-mono"
+                    className="h-10 rounded-xl bg-[#FDF6FC] border-[#EBD5E8] focus:border-[#A74A8C] focus:ring-[#A74A8C]/10 text-xs font-black text-[#5C2457] font-mono"
                     value={fromDate}
                     onChange={(e) => setFromDate(e.target.value)}
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider">
+                  <span className="text-[9px] font-black text-[#A74A8C] uppercase tracking-wider">
                     To Date
                   </span>
                   <Input
                     type="date"
-                    className="h-10 rounded-xl bg-slate-50 border-slate-200 text-xs font-black text-slate-700 font-mono"
+                    className="h-10 rounded-xl bg-[#FDF6FC] border-[#EBD5E8] focus:border-[#A74A8C] focus:ring-[#A74A8C]/10 text-xs font-black text-[#5C2457] font-mono"
                     value={toDate}
                     onChange={(e) => setToDate(e.target.value)}
                   />
@@ -235,43 +235,43 @@ const FlowthroughDispatchPage = () => {
 
           <Button
             variant="outline"
-            className="h-12 px-6 rounded-xl bg-slate-50 hover:bg-slate-50 border-1 border-slate-300 shadow-md shadow-slate-300 font-black text-[10px] uppercase tracking-widest text-slate-600 flex gap-2 active:scale-95 transition-all"
+            className="h-12 px-6 rounded-xl bg-[#FDF6FC] hover:bg-[#F9EDF6] border-1 border-[#DDB9D7] shadow-md shadow-[#A74A8C]/10 font-black text-[10px] uppercase tracking-widest text-[#5C2457] flex gap-2 active:scale-95 transition-all"
             onClick={() =>
               dispatch(handleFetchDispatchHistory({ page: 1, size: 100 }))
             }
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-4 h-4 text-[#A74A8C] ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
         </div>
       </div>
 
       {/* TABLE SECTION */}
-      <Card className="border-1 border-slate-50 shadow-lg shadow-slate-400 rounded-[40px] overflow-hidden bg-white">
+      <Card className="border-1 border-[#EBD5E8] shadow-lg shadow-[#A74A8C]/10 rounded-[40px] overflow-hidden bg-white">
         <CardContent className="p-0">
-          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#EBD5E8] hover:scrollbar-thumb-[#DDB9D7]">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-slate-100">
-                  <th className="px-8 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                <tr className="bg-[#F9EDF6]">
+                  <th className="px-8 py-5 text-left text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     SL NO
                   </th>
-                  <th className="px-6 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-left text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     Warehouse Name
                   </th>
-                  <th className="px-6 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-left text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     Warehouse Code
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     Unique Items
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     Carton Boxes
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     Total Qty
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#5C2457] uppercase tracking-widest whitespace-nowrap">
                     GRPOs
                   </th>
                 </tr>
@@ -281,8 +281,8 @@ const FlowthroughDispatchPage = () => {
                   <tr>
                     <td colSpan={7} className="py-32 text-center">
                       <div className="flex flex-col items-center justify-center gap-4">
-                        <Loader2 className="h-14 w-14 text-blue-600 animate-spin" />
-                        <p className="text-sm font-black text-slate-400 uppercase tracking-[0.3em]">
+                        <Loader2 className="h-14 w-14 text-[#A62E9C] animate-spin" />
+                        <p className="text-sm font-black text-[#A74A8C] uppercase tracking-[0.3em]">
                           Syncing Dispatch Records...
                         </p>
                       </div>
@@ -291,9 +291,9 @@ const FlowthroughDispatchPage = () => {
                 ) : paginatedData.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-32 text-center">
-                      <div className="flex flex-col items-center justify-center gap-4 opacity-20">
-                        <Warehouse className="h-24 w-24 text-slate-300" />
-                        <p className="text-xl font-black text-slate-400 uppercase tracking-widest">
+                      <div className="flex flex-col items-center justify-center gap-4 opacity-40">
+                        <Warehouse className="h-24 w-24 text-[#DDB9D7]" />
+                        <p className="text-xl font-black text-[#A74A8C] uppercase tracking-widest">
                           No Warehouse Data
                         </p>
                       </div>
@@ -303,7 +303,7 @@ const FlowthroughDispatchPage = () => {
                   paginatedData.map((whs, idx) => (
                     <tr
                       key={whs.whscode}
-                      className="hover:bg-blue-50/30 transition-all duration-300 border-b border-slate-100 last:border-0 group cursor-pointer"
+                      className="hover:bg-[#FDF6FC] transition-all duration-300 border-b border-[#F1E4EF] last:border-0 group cursor-pointer"
                       onClick={() =>
                         navigate(
                           `/transactions/ft-dispatch/warehouse/${whs.whscode}`,
@@ -314,20 +314,20 @@ const FlowthroughDispatchPage = () => {
                         {(page - 1) * itemsPerPage + idx + 1}
                       </td>
                       <td className="px-6 py-5">
-                        <span className="text-sm font-black text-slate-900 tracking-tight uppercase">
+                        <span className="text-sm font-black text-[#5C2457] tracking-tight uppercase">
                           {whs.whsname != ""
                             ? whs.whsname
                             : "Mylapore - Sannadhi Street"}
                         </span>
                       </td>
                       <td className="px-6 py-5">
-                        <span className="text-xs font-black bg-blue-50 text-blue-600 px-3 py-1.5 rounded-lg border border-blue-100 font-mono">
+                        <span className="text-xs font-black bg-[#F9EDF6] text-[#A62E9C] px-3 py-1.5 rounded-lg border border-[#EBD5E8] font-mono">
                           {whs.whscode}
                         </span>
                       </td>
                       <td className="px-6 py-5 text-center">
                         <div className="flex items-center justify-center gap-2">
-                          <Package className="w-3.5 h-3.5 text-slate-300" />
+                          <Package className="w-3.5 h-3.5 text-[#DDB9D7]" />
                           <span className="text-sm font-black text-slate-700">
                             {whs.total_items.size}{" "}
                             {whs.total_items.size === 1 ? "Item" : "Items"}
@@ -335,7 +335,7 @@ const FlowthroughDispatchPage = () => {
                         </div>
                       </td>
                       <td className="px-6 py-5 text-center">
-                        <span className="text-sm font-black text-sky-600 bg-sky-50 px-3 py-1 rounded-lg">
+                        <span className="text-sm font-black text-[#A74A8C] bg-[#F9EDF6] px-3 py-1 rounded-lg">
                           {whs.total_boxes.size} {whs.total_boxes.size === 1 ? "Box" : "Boxes"}
                         </span>
                       </td>
@@ -346,8 +346,8 @@ const FlowthroughDispatchPage = () => {
                       </td>
                       <td className="px-6 py-5 text-center">
                         <div className="flex items-center justify-center gap-2">
-                          <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
-                          <span className="text-sm font-black text-slate-600">
+                          <TrendingUp className="w-3.5 h-3.5 text-[#A74A8C]" />
+                          <span className="text-sm font-black text-[#5C2457]">
                             {whs.grpo_count.size}
                           </span>
                         </div>
@@ -363,14 +363,14 @@ const FlowthroughDispatchPage = () => {
 
       {/* PAGINATION SECTION */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-[32px] shadow-xl shadow-slate-100">
+        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-[32px] shadow-xl shadow-[#A74A8C]/10 border border-[#EBD5E8]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-slate-400" />
+            <div className="w-10 h-10 rounded-xl bg-[#F9EDF6] flex items-center justify-center">
+              <Clock className="w-5 h-5 text-[#A74A8C]" />
             </div>
-            <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
-              Showing page <span className="text-blue-600">{page}</span> of{" "}
-              <span className="text-blue-600">{totalPages}</span>
+            <p className="text-[11px] font-black text-[#A74A8C] uppercase tracking-widest">
+              Showing page <span className="text-[#A62E9C]">{page}</span> of{" "}
+              <span className="text-[#A62E9C]">{totalPages}</span>
             </p>
           </div>
 
@@ -379,7 +379,7 @@ const FlowthroughDispatchPage = () => {
               variant="outline"
               disabled={page === 1}
               onClick={() => setPage((p) => p - 1)}
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-50 hover:bg-blue-50 text-blue-600 font-black text-[10px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl border-0 bg-[#F9EDF6] hover:bg-[#EBD5E8] text-[#A62E9C] font-black text-[10px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               <ChevronLeft className="w-4 h-4 mr-2" />
               Previous
@@ -388,7 +388,7 @@ const FlowthroughDispatchPage = () => {
               variant="outline"
               disabled={page === totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-50 hover:bg-blue-50 text-blue-600 font-black text-[10px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl border-0 bg-[#F9EDF6] hover:bg-[#EBD5E8] text-[#A62E9C] font-black text-[10px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
             >
               Next
               <ChevronRight className="w-4 h-4 ml-2" />

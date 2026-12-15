@@ -169,7 +169,7 @@ const PicklistDispatchDetailPage = () => {
         );
       case 2:
         return (
-          <Badge className="bg-sky-100 text-sky-850 border border-sky-300 font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
+          <Badge className="bg-[#F9EDF6] text-[#A74A8C] border border-[#DDB9D7] font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
             CHECKED
           </Badge>
         );
@@ -181,7 +181,7 @@ const PicklistDispatchDetailPage = () => {
         );
       default:
         return (
-          <Badge className="bg-blue-100 text-blue-800 border border-blue-300 font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
+          <Badge className="bg-[#F9EDF6] text-[#5C2457] border border-[#DDB9D7] font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
             PENDING
           </Badge>
         );
@@ -191,7 +191,7 @@ const PicklistDispatchDetailPage = () => {
   if (loading && warehouseDetails.length === 0) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
         <p className="label-bold !text-slate-400">
           Loading Warehouse Breakdown...
         </p>
@@ -200,21 +200,21 @@ const PicklistDispatchDetailPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-6 bg-[#f8fafc]/50 p-4 min-h-full">
+    <div className="flex flex-col gap-6 bg-[#FDF6FC]/50 p-4 min-h-full">
       {/* HEADER SECTION */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white border border-slate-100 shadow-md shadow-slate-200 rounded-3xl w-full">
+      <div className="flex items-center justify-between px-8 py-5 bg-white border border-[#EBD5E8] shadow-md shadow-[#A74A8C]/10 rounded-3xl w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
-            className="h-12 w-12 rounded-2xl bg-slate-200 text-black shadow-lg shadow-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm active:scale-95"
+            className="h-12 w-12 rounded-2xl bg-[#F9EDF6] text-[#5C2457] shadow-lg shadow-[#A74A8C]/20 hover:bg-gradient-to-r hover:from-white hover:to-[#A62E9C] hover:text-[#D8B667] transition-all shadow-sm active:scale-95"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <Warehouse className="w-7 h-7 text-blue-500" />
+              <Warehouse className="w-7 h-7 text-[#A74A8C]" />
               <h1 className="text-xl font-black text-slate-900 tracking-tight uppercase">
                 {whsName}
               </h1>
@@ -228,7 +228,7 @@ const PicklistDispatchDetailPage = () => {
               Carton Boxes
             </span>
             <div className="flex items-center gap-2">
-              <Box className="w-5 h-5 text-blue-500" />
+              <Box className="w-5 h-5 text-[#A74A8C]" />
               <span className="text-xl font-black text-slate-900 tabular-nums">
                 {cartonGroups.length}
               </span>
@@ -240,7 +240,7 @@ const PicklistDispatchDetailPage = () => {
               Unique Items
             </span>
             <div className="flex items-center gap-2">
-              <Package className="w-5 h-5 text-indigo-500" />
+              <Package className="w-5 h-5 text-[#A74A8C]" />
               <span className="text-xl font-black text-slate-900 tabular-nums">
                 {uniqueItemCount}
               </span>
@@ -264,7 +264,7 @@ const PicklistDispatchDetailPage = () => {
       {/* BREAKDOWN CARDS AREA */}
       <div className="flex flex-col gap-6 pr-1 pb-4">
         {cartonGroups.length === 0 ? (
-          <div className="bg-white rounded-3xl p-16 border border-slate-100 text-center flex flex-col items-center justify-center gap-4">
+          <div className="bg-white rounded-3xl p-16 border border-[#EBD5E8] text-center flex flex-col items-center justify-center gap-4">
             <Package className="w-16 h-16 text-slate-300" />
             <p className="text-lg font-black text-slate-400 uppercase tracking-wider">
               No Cartons Dispatched to this Warehouse
@@ -279,31 +279,31 @@ const PicklistDispatchDetailPage = () => {
                   `/transactions/picklist/dispatch/warehouse/${whsCode}/carton/${encodeURIComponent(group.barcode)}`,
                 )
               }
-              className="border border-slate-100 shadow-md shadow-slate-200 rounded-3xl overflow-hidden bg-white hover:shadow-lg hover:border-blue-100 transition-all cursor-pointer active:scale-[0.99]"
+              className="border border-[#EBD5E8] shadow-md shadow-[#A74A8C]/10 rounded-3xl overflow-hidden bg-white hover:shadow-lg hover:border-[#DDB9D7] transition-all cursor-pointer active:scale-[0.99]"
             >
               <div className="px-6 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                  <div className="p-2 bg-[#F9EDF6] text-[#A74A8C] rounded-xl">
                     <Box className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">
                       Box Barcode:{" "}
-                      <span className="text-blue-600 font-mono select-all">
+                      <span className="text-[#A74A8C] font-mono select-all">
                         {group.barcode}
                       </span>
                     </h3>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="bg-indigo-50 text-indigo-700 border border-indigo-100 font-bold px-3 py-1 text-[11px] rounded-lg pointer-events-none select-none">
+                  <span className="bg-[#F9EDF6] text-[#A74A8C] border border-[#EBD5E8] font-bold px-3 py-1 text-[11px] rounded-lg pointer-events-none select-none">
                     {group.uniqueCount}{" "}
                     {group.uniqueCount === 1 ? "Item" : "Items"}
                   </span>
                   <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 font-bold px-3 py-1 text-[11px] rounded-lg pointer-events-none select-none">
                     Total Qty: {group.totalQty}
                   </span>
-                  <div className="p-1.5 rounded-lg bg-slate-100 text-slate-500">
+                  <div className="p-1.5 rounded-lg bg-[#F9EDF6] text-[#A74A8C]">
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                     </svg>

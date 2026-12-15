@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/store";
@@ -58,7 +59,7 @@ const GinHeaderEdit = () => {
   if (loading && !currentHeader) {
     return (
       <div className="flex items-center justify-center h-[60vh]">
-        <Loader2 className="h-10 w-10 text-blue-600 animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#A74A8C] animate-spin" />
       </div>
     );
   }
@@ -70,7 +71,7 @@ const GinHeaderEdit = () => {
           variant="ghost"
           size="icon"
           onClick={() => navigate(-1)}
-          className="rounded-xl"
+          className="rounded-xl hover:bg-[#A74A8C]/10 hover:text-[#A74A8C]"
         >
           <ArrowLeft className="h-5 w-5" />
         </Button>
@@ -78,9 +79,9 @@ const GinHeaderEdit = () => {
       </div>
 
       <Card className="border-0 shadow-lg rounded-3xl overflow-hidden">
-        <CardHeader className="bg-slate-50/50 border-b border-slate-100 p-8">
+        <CardHeader className="bg-[#A74A8C]/5 border-b border-[#A74A8C]/15 p-8">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-blue-600 rounded-2xl shadow-lg shadow-blue-100">
+            <div className="p-3 bg-gradient-to-br from-white to-[#A62E9C] rounded-2xl shadow-lg shadow-[#A74A8C]/20">
               <ClipboardCheck className="h-6 w-6 text-white" />
             </div>
             <div>
@@ -108,7 +109,7 @@ const GinHeaderEdit = () => {
                       gate_pass_number: e.target.value,
                     })
                   }
-                  className="rounded-xl h-12 bg-slate-50/50 border-slate-200 focus:bg-white transition-all font-bold"
+                  className="rounded-xl h-12 bg-slate-50/50 border-[#A74A8C]/25 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 focus:bg-white transition-all font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -120,7 +121,7 @@ const GinHeaderEdit = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, grpo_docentry: e.target.value })
                   }
-                  className="rounded-xl h-12 bg-slate-50/50 border-slate-200 focus:bg-white transition-all font-bold"
+                  className="rounded-xl h-12 bg-slate-50/50 border-[#A74A8C]/25 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 focus:bg-white transition-all font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -132,7 +133,7 @@ const GinHeaderEdit = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, card_code: e.target.value })
                   }
-                  className="rounded-xl h-12 bg-slate-50/50 border-slate-200 focus:bg-white transition-all font-bold"
+                  className="rounded-xl h-12 bg-slate-50/50 border-[#A74A8C]/25 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 focus:bg-white transition-all font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -144,7 +145,7 @@ const GinHeaderEdit = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, card_name: e.target.value })
                   }
-                  className="rounded-xl h-12 bg-slate-50/50 border-slate-200 focus:bg-white transition-all font-bold"
+                  className="rounded-xl h-12 bg-slate-50/50 border-[#A74A8C]/25 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 focus:bg-white transition-all font-bold"
                 />
               </div>
             </div>
@@ -154,13 +155,13 @@ const GinHeaderEdit = () => {
                 type="button"
                 variant="ghost"
                 onClick={() => navigate(-1)}
-                className="rounded-xl h-12 px-8 font-bold text-slate-400"
+                className="rounded-xl h-12 px-8 font-bold text-slate-400 hover:bg-[#A74A8C]/10 hover:text-[#A74A8C]"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
-                className="bg-blue-600 hover:bg-blue-700 rounded-xl h-12 px-8 font-bold shadow-lg shadow-blue-100 gap-2"
+                className="bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#A74A8C] hover:to-[#A62E9C] text-[#D8B667] rounded-xl h-12 px-8 font-bold shadow-lg shadow-[#A74A8C]/20 gap-2"
               >
                 <Save className="h-4 w-4" />
                 Save Header Changes

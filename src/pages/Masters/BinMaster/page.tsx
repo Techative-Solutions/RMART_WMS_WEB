@@ -675,24 +675,24 @@ export const LocationMaster: React.FC = () => {
   }, [selectedAisle, aisleSummaries]);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500 pb-20">
+    <div className="space-y-6 animate-in fade-in duration-500 pb-20 p-4 rounded-2xl bg-gradient-to-br from-white to-[#A74A8C]/25">
       {/* Top Banner / Actions */}
       <Card className="border border-slate-200/80 shadow-md shadow-slate-100 rounded-2xl bg-white overflow-hidden">
         <CardContent className="p-6 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4 w-full lg:w-auto">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-200 shrink-0">
+            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#A74A8C] to-[#A62E9C] shadow-lg flex items-center justify-center text-white shadow-[#A74A8C]/30 shrink-0">
               <Compass className="h-6 w-6 stroke-[2.2]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-black text-slate-900 tracking-tight">
+                <h1 className="text-xl font-black text-black">
                   Bin Visualizer
                 </h1>
-                <Badge className="bg-blue-50 text-blue-700 border-blue-200 text-[10px] font-black uppercase tracking-wider hover:bg-blue-100">
+                <Badge className="bg-[#A74A8C]/10 text-black border-[#A74A8C]/30 text-[10px] font-black uppercase tracking-wider hover:bg-[#A74A8C]/20">
                   3-Layer Heirarchy
                 </Badge>
               </div>
-              <p className="text-xs font-semibold text-slate-400 mt-0.5">
+              <p className="text-xs font-semibold text-black mt-0.5">
                 Guided slide navigation and live interactive bin allocation
               </p>
             </div>
@@ -703,9 +703,9 @@ export const LocationMaster: React.FC = () => {
             <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-inner">
               <button
                 type="button"
-                className={`h-9 px-3.5 rounded-lg text-xs font-bold transition-all flex items-center cursor-pointer ${viewMode === "grid"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+                className={`h-9 px-3.5 rounded-lg text-xs font-bold transition-all flex items-center cursor-pointer text-white ${viewMode === "grid"
+                  ? "bg-[#A74A8C] shadow-sm"
+                  : "bg-[#A74A8C]/80 hover:bg-[#842D70]"
                   }`}
                 onClick={() => setViewMode("grid")}
               >
@@ -714,9 +714,9 @@ export const LocationMaster: React.FC = () => {
               </button>
               <button
                 type="button"
-                className={`h-9 px-3.5 rounded-lg text-xs font-bold transition-all flex items-center cursor-pointer ${viewMode === "table"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+                className={`h-9 px-3.5 rounded-lg text-xs font-bold transition-all flex items-center cursor-pointer text-white ${viewMode === "table"
+                  ? "bg-[#A74A8C] shadow-sm"
+                  : "bg-[#A74A8C]/80 hover:bg-[#842D70]"
                   }`}
                 onClick={() => setViewMode("table")}
               >
@@ -727,7 +727,7 @@ export const LocationMaster: React.FC = () => {
 
             {/* Live Sync from SAP Button */}
             <Button
-              className="h-11 px-4 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 hover:bg-indigo-100 font-bold text-xs uppercase tracking-wider active:scale-95 transition-all shadow-sm"
+              className="h-11 px-4 rounded-xl bg-[#A74A8C] text-white border border-[#A74A8C] hover:bg-[#842D70] hover:text-white font-bold text-xs uppercase tracking-wider active:scale-95 transition-all shadow-sm"
               onClick={async () => {
                 await dispatch(handleRefreshBins() as any);
                 await loadData();
@@ -735,17 +735,17 @@ export const LocationMaster: React.FC = () => {
               disabled={loading}
             >
               <RefreshCw
-                className={`h-4 w-4 mr-2 ${loading ? "animate-spin text-indigo-600" : ""}`}
+                className={`h-4 w-4 mr-2 text-white ${loading ? "animate-spin" : ""}`}
               />
               Sync from SAP
             </Button>
 
             {/* Add New Bin Button */}
             <Button
-              className="h-11 px-4 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-bold text-xs uppercase tracking-wider active:scale-95 transition-all shadow-lg shadow-blue-200"
+              className="h-11 px-4 rounded-xl bg-[linear-gradient(135deg,#A62E9C_0%,#A62E9C_75%,#ffffff_100%)] text-white hover:text-white hover:brightness-110 font-bold text-xs uppercase tracking-wider active:scale-95 transition-all shadow-lg shadow-[#A74A8C]/30"
               onClick={handleOpenAddBinModal}
             >
-              <Plus className="h-4 w-4 mr-1.5" />
+              <Plus className="h-4 w-4 mr-1.5 text-white" />
               Add Bin
             </Button>
           </div>
@@ -758,30 +758,30 @@ export const LocationMaster: React.FC = () => {
         <Card className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-black uppercase tracking-wider text-black">
                 Total Storage Bins
               </p>
-              <h3 className="text-2xl font-black text-slate-900 mt-1">{totalBinsCount}</h3>
+              <h3 className="text-2xl font-black text-black mt-1">{totalBinsCount}</h3>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 font-black">
+            <div className="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center text-black font-black">
               <Box className="h-5 w-5" />
             </div>
           </div>
         </Card>
 
         {/* Occupied Bins */}
-        <Card className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 shadow-sm">
+        <Card className="rounded-2xl border border-[#E5D5EE] bg-[#F5EDF8] p-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <p className="text-[10px] font-black uppercase tracking-wider text-emerald-700">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#A74A8C] animate-pulse" />
+                <p className="text-[10px] font-black uppercase tracking-wider text-black">
                   Occupied (Items Mapped)
                 </p>
               </div>
-              <h3 className="text-2xl font-black text-emerald-900 mt-1">{occupiedBinsCount}</h3>
+              <h3 className="text-2xl font-black text-black mt-1">{occupiedBinsCount}</h3>
             </div>
-            <span className="bg-emerald-600 text-white font-black text-xs px-2.5 py-1 rounded-full">
+            <span className="bg-[#DCC3E8] text-black font-black text-xs px-2.5 py-1 rounded-full">
               {overallOccupancy}%
             </span>
           </div>
@@ -793,13 +793,13 @@ export const LocationMaster: React.FC = () => {
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full border-2 border-slate-400" />
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                <p className="text-[10px] font-black uppercase tracking-wider text-black">
                   Available (Empty Bins)
                 </p>
               </div>
-              <h3 className="text-2xl font-black text-slate-700 mt-1">{availableBinsCount}</h3>
+              <h3 className="text-2xl font-black text-black mt-1">{availableBinsCount}</h3>
             </div>
-            <span className="text-slate-600 font-black text-xs px-2 py-0.5 rounded-full border border-slate-200">
+            <span className="text-black font-black text-xs px-2 py-0.5 rounded-full border border-slate-200">
               {100 - overallOccupancy}%
             </span>
           </div>
@@ -826,7 +826,7 @@ export const LocationMaster: React.FC = () => {
           <button
             type="button"
             onClick={() => scrollAisle("left")}
-            className="h-10 w-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
+            className="h-10 w-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-black hover:text-black transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
             title="Slide Aisles Left"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -841,15 +841,15 @@ export const LocationMaster: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedAisle("ALL")}
-              className={`px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all shrink-0 flex items-center gap-2 cursor-pointer ${selectedAisle === "ALL"
-                ? "bg-slate-900 text-white shadow-md shadow-slate-300 scale-102"
-                : "bg-white text-slate-700 border border-slate-200 hover:border-slate-400 hover:bg-slate-50"
+              className={`group px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all shrink-0 flex items-center gap-2 cursor-pointer ${selectedAisle === "ALL"
+                ? "bg-[#A74A8C] text-white shadow-md shadow-[#A74A8C]/30 scale-102"
+                : "bg-white text-black border border-slate-200 hover:border-[#A74A8C] hover:bg-[#A74A8C] hover:text-white"
                 }`}
             >
               <Layers className="h-4 w-4" />
               All Aisles
               <span
-                className={`ml-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${selectedAisle === "ALL" ? "bg-white/20 text-white" : "bg-slate-100 text-slate-700"
+                className={`ml-1 text-[10px] px-2 py-0.5 rounded-full font-bold transition-colors ${selectedAisle === "ALL" ? "bg-white/20 text-white" : "bg-slate-100 text-black group-hover:bg-white/20 group-hover:text-white"
                   }`}
               >
                 {totalBinsCount} Bins
@@ -864,21 +864,21 @@ export const LocationMaster: React.FC = () => {
                   type="button"
                   key={a.aisle}
                   onClick={() => setSelectedAisle(a.aisle)}
-                  className={`px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all shrink-0 flex items-center gap-2 cursor-pointer ${isSelected
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-200 scale-102"
-                    : "bg-white text-slate-700 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 hover:text-blue-700"
+                  className={`group px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all shrink-0 flex items-center gap-2 cursor-pointer ${isSelected
+                    ? "bg-[#A74A8C] text-white shadow-md shadow-[#A74A8C]/30 scale-102"
+                    : "bg-white text-black border border-slate-200 hover:border-[#A74A8C] hover:bg-[#A74A8C] hover:text-white"
                     }`}
                 >
-                  <Compass className={`h-3.5 w-3.5 ${isSelected ? "text-white" : "text-slate-400"}`} />
+                  <Compass className={`h-3.5 w-3.5 ${isSelected ? "text-white" : "text-black group-hover:text-white"}`} />
                   Aisle {a.aisle}
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors ${isSelected
                       ? "bg-white/20 text-white"
                       : a.percent === 100
-                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                        ? "bg-[#DCC3E8] text-black border border-[#C9A9D8] group-hover:bg-white/20 group-hover:text-white group-hover:border-white/30"
                         : a.percent > 0
-                          ? "bg-blue-100 text-blue-800"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-[#A74A8C]/20 text-black group-hover:bg-white/20 group-hover:text-white"
+                          : "bg-slate-100 text-black group-hover:bg-white/20 group-hover:text-white"
                       }`}
                   >
                     {a.occupied}/{a.total} ({a.percent}%)
@@ -892,7 +892,7 @@ export const LocationMaster: React.FC = () => {
           <button
             type="button"
             onClick={() => scrollAisle("right")}
-            className="h-10 w-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
+            className="h-10 w-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-black hover:text-black transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
             title="Slide Aisles Right"
           >
             <ChevronRight className="h-5 w-5" />
@@ -904,17 +904,17 @@ export const LocationMaster: React.FC = () => {
       {/* LAYER 2: BAY SLIDER / TABS (Ordered Numbers: B01, B02...) */}
       {/* ======================================================== */}
       {currentAisleBays.length > 0 && (
-        <Card className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-blue-50/40 via-indigo-50/30 to-white p-3 shadow-sm">
+        <Card className="rounded-2xl border border-[#A74A8C]/30 bg-gradient-to-r from-[#A74A8C]/10 via-[#A74A8C]/10 to-white p-3 shadow-sm">
           <div className="flex items-center justify-between mb-2 px-1">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-blue-600 inline-block" />
+            <span className="text-[11px] font-black uppercase tracking-wider text-black flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#A74A8C] inline-block" />
               Select Bay Rack in {selectedAisle === "ALL" ? "Warehouse" : `Aisle ${selectedAisle}`} ({currentAisleBays.length} Bays):
             </span>
             {selectedBay !== "ALL" && (
               <button
                 type="button"
                 onClick={() => setSelectedBay("ALL")}
-                className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-black hover:text-black flex items-center gap-1 cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> View All Bays
               </button>
@@ -926,7 +926,7 @@ export const LocationMaster: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollBay("left")}
-              className="h-9 w-9 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
+              className="h-9 w-9 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 flex items-center justify-center text-black hover:text-black transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
               title="Slide Bays Left"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -942,8 +942,8 @@ export const LocationMaster: React.FC = () => {
                 type="button"
                 onClick={() => setSelectedBay("ALL")}
                 className={`px-3.5 py-2 rounded-xl font-bold text-xs transition-all shrink-0 flex items-center gap-2 cursor-pointer ${selectedBay === "ALL"
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-200 scale-102"
-                  : "bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50"
+                  ? "bg-[#A74A8C] text-white shadow-md shadow-[#A74A8C]/30 scale-102"
+                  : "bg-white text-black border border-slate-200 hover:border-[#A74A8C] hover:bg-[#A74A8C]/10"
                   }`}
               >
                 All Bays ({currentAisleBays.length})
@@ -958,8 +958,8 @@ export const LocationMaster: React.FC = () => {
                     key={b.bay}
                     onClick={() => setSelectedBay(b.bay)}
                     className={`px-3.5 py-2 rounded-xl font-bold text-xs transition-all shrink-0 flex items-center gap-2 cursor-pointer ${isSelected
-                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-200 scale-102"
-                      : "bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50"
+                      ? "bg-[#A74A8C] text-white shadow-md shadow-[#A74A8C]/30 scale-102"
+                      : "bg-white text-black border border-slate-200 hover:border-[#A74A8C] hover:bg-[#A74A8C]/10"
                       }`}
                   >
                     <span>Bay {b.bay}</span>
@@ -967,10 +967,10 @@ export const LocationMaster: React.FC = () => {
                       className={`text-[10px] font-black px-1.5 py-0.2 rounded-full ${isSelected
                         ? "bg-white/20 text-white"
                         : b.occupied === b.total
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-[#DCC3E8] text-black"
                           : b.occupied > 0
-                            ? "bg-blue-100 text-blue-800"
-                            : "bg-slate-100 text-slate-600"
+                            ? "bg-[#A74A8C]/20 text-black"
+                            : "bg-slate-100 text-black"
                         }`}
                     >
                       {b.occupied}/{b.total}
@@ -984,7 +984,7 @@ export const LocationMaster: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollBay("right")}
-              className="h-9 w-9 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
+              className="h-9 w-9 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 flex items-center justify-center text-black hover:text-black transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
               title="Slide Bays Right"
             >
               <ChevronRight className="h-4 w-4" />
@@ -1046,27 +1046,27 @@ export const LocationMaster: React.FC = () => {
                 {/* Section Header */}
                 <div className="bg-slate-50/90 px-8 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-500">
+                    <span className="text-[11px] font-black uppercase tracking-widest text-black">
                       Warehouse Location:
                     </span>
-                    <span className="bg-blue-600 text-white font-black text-xs px-3 py-1 rounded-lg shadow-sm">
+                    <span className="bg-[#A74A8C] text-black font-black text-xs px-3 py-1 rounded-lg shadow-sm">
                       AISLE {currentAisle}
                     </span>
                     {selectedBay !== "ALL" && (
-                      <span className="bg-indigo-600 text-white font-black text-xs px-3 py-1 rounded-lg shadow-sm">
+                      <span className="bg-[#A74A8C] text-black font-black text-xs px-3 py-1 rounded-lg shadow-sm">
                         BAY {selectedBay}
                       </span>
                     )}
-                    <span className="text-slate-300">|</span>
-                    <span className="text-xs font-bold text-slate-500">
+                    <span className="text-black">|</span>
+                    <span className="text-xs font-bold text-black">
                       {baysToDisplay.length} {baysToDisplay.length === 1 ? "Bay" : "Bays"} • {sortedShelves.length} Shelves per Bay
                     </span>
                   </div>
 
                   {/* Status Indicator Legend */}
-                  <div className="flex items-center gap-4 text-xs font-bold text-slate-600">
+                  <div className="flex items-center gap-4 text-xs font-bold text-black">
                     <div className="flex items-center gap-1.5">
-                      <div className="h-3.5 w-3.5 rounded-md bg-teal-700 shadow-sm" />
+                      <div className="h-3.5 w-3.5 rounded-md bg-[#DCC3E8] border border-[#C9A9D8] shadow-sm" />
                       <span>Occupied (Allocated)</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -1078,7 +1078,7 @@ export const LocationMaster: React.FC = () => {
 
                 <CardContent className="p-6">
                   {baysToDisplay.length === 0 ? (
-                    <div className="py-12 text-center text-slate-400 font-semibold text-xs">
+                    <div className="py-12 text-center text-black font-semibold text-xs">
                       No bays found in Aisle {currentAisle}
                     </div>
                   ) : (
@@ -1094,19 +1094,19 @@ export const LocationMaster: React.FC = () => {
                             {/* Bay Header */}
                             <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
                               <div className="flex items-center gap-3">
-                                <span className="font-black text-sm uppercase tracking-wider text-slate-900 bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs">
+                                <span className="font-black text-sm uppercase tracking-wider text-black bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs">
                                   Bay {bay}
                                 </span>
-                                <span className="text-xs font-bold text-slate-500">
+                                <span className="text-xs font-bold text-black">
                                   {sortedShelves.length} Shelves
                                 </span>
                                 {bayStat && (
                                   <span
                                     className={`text-[10px] font-black px-2 py-0.5 rounded-full ${bayStat.occupied === bayStat.total
-                                      ? "bg-emerald-100 text-emerald-800"
+                                      ? "bg-[#DCC3E8] text-black"
                                       : bayStat.occupied > 0
-                                        ? "bg-blue-100 text-blue-800"
-                                        : "bg-slate-100 text-slate-600"
+                                        ? "bg-[#A74A8C]/20 text-black"
+                                        : "bg-slate-100 text-black"
                                       }`}
                                   >
                                     {bayStat.occupied}/{bayStat.total} Occupied ({bayStat.percent}%)
@@ -1117,7 +1117,7 @@ export const LocationMaster: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedBay(bay)}
-                                  className="text-xs font-bold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1 cursor-pointer"
+                                  className="text-xs font-bold text-[#A74A8C] hover:text-[#842D70] hover:underline flex items-center gap-1 cursor-pointer"
                                 >
                                   Focus Bay {bay} &rarr;
                                 </button>
@@ -1138,22 +1138,22 @@ export const LocationMaster: React.FC = () => {
 
                                 return isOccupied && seat ? (
                                   /* ========================================== */
-                                  /* OCCUPIED BIN CARD (Frosted Emerald/Teal)   */
+                                  /* OCCUPIED BIN CARD (Soft Purple)   */
                                   /* ========================================== */
                                   <div
                                     key={binCode}
                                     onClick={() => handleSelectSeat(seat)}
-                                    className={`w-full h-30 rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 relative group select-none bg-gradient-to-br from-teal-700/90 via-emerald-700/85 to-teal-900/95 backdrop-blur-md text-white border border-white/20 shadow-md shadow-emerald-950/20 hover:shadow-2xl hover:from-teal-600 hover:to-emerald-700 hover:border-white/30 ${isSelected
-                                      ? "ring-4 ring-blue-500 ring-offset-2 ring-offset-slate-50 scale-[1.03] shadow-2xl"
+                                    className={`w-full h-30 rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 relative group select-none bg-gradient-to-br from-[#EADCF0] via-[#F1E8F5] to-[#E5D5EE] backdrop-blur-md text-black border border-[#DCC3E8] shadow-md shadow-[#A74A8C]/10 hover:shadow-2xl hover:from-[#E2CDEB] hover:to-[#DCC3E8] hover:border-[#C9A9D8] ${isSelected
+                                      ? "ring-4 ring-[#A74A8C] ring-offset-2 ring-offset-slate-50 scale-[1.03] shadow-2xl"
                                       : "hover:scale-[1.01]"
                                       }`}
                                   >
                                     {/* Seat Top Bar */}
                                     <div className="flex items-center justify-between gap-1.5">
-                                      <span className="text-[10px] font-mono font-black tracking-wider px-2 py-0.5 rounded-lg bg-black/35 backdrop-blur-sm text-white border border-white/20 shadow-sm shrink-0">
+                                      <span className="text-[10px] font-mono font-black tracking-wider px-2 py-0.5 rounded-lg bg-white/60 backdrop-blur-sm text-black border border-white/20 shadow-sm shrink-0">
                                         {seat.bin_code}
                                       </span>
-                                      <span className="bg-emerald-300 text-emerald-950 font-black text-[9px] px-2 py-0.5 rounded-full uppercase shadow-sm whitespace-nowrap tracking-wide shrink-0">
+                                      <span className="bg-[#DCC3E8] text-black font-black text-[9px] px-2 py-0.5 rounded-full uppercase shadow-sm whitespace-nowrap tracking-wide shrink-0">
                                         {skuCount} {skuCount === 1 ? "SKU" : "SKUs"}
                                       </span>
                                     </div>
@@ -1161,35 +1161,35 @@ export const LocationMaster: React.FC = () => {
                                     {/* Seat Body */}
                                     {topItem ? (
                                       <div className="space-y-0.5 my-auto">
-                                        <div className="flex items-center justify-between text-[10px] font-black font-mono tracking-tight text-emerald-200 drop-shadow-sm">
+                                        <div className="flex items-center justify-between text-[10px] font-black font-mono tracking-tight text-black">
                                           <span>SKU: {topItem.item_code}</span>
                                           {skuCount > 1 && (
-                                            <span className="bg-white/25 backdrop-blur-sm text-white px-1.5 py-0.2 rounded text-[8px] font-black uppercase tracking-wider border border-white/20">
+                                            <span className="bg-white/25 backdrop-blur-sm text-black px-1.5 py-0.2 rounded text-[8px] font-black uppercase tracking-wider border border-white/20">
                                               +{skuCount - 1} more
                                             </span>
                                           )}
                                         </div>
-                                        <div className="text-[12px] font-extrabold text-white line-clamp-1 leading-snug drop-shadow-md">
+                                        <div className="text-[12px] font-extrabold text-black line-clamp-1 leading-snug">
                                           {topItem.item_name || "Item Allocated"}
                                         </div>
                                         {topItem.item_group && (
-                                          <div className="text-[9px] text-teal-100 font-medium truncate drop-shadow-sm">
+                                          <div className="text-[9px] text-black font-medium truncate">
                                             {topItem.item_group}
                                           </div>
                                         )}
                                       </div>
                                     ) : (
                                       <div className="my-auto text-center">
-                                        <p className="text-[11px] font-bold text-emerald-200">
+                                        <p className="text-[11px] font-bold text-black">
                                           Allocated Bin
                                         </p>
                                       </div>
                                     )}
 
                                     {/* Seat Bottom Bar */}
-                                    <div className="flex items-center justify-between text-[9px] font-bold text-teal-100/90 pt-1 border-t border-white/10">
+                                    <div className="flex items-center justify-between text-[9px] font-bold text-black pt-1 border-t border-white/10">
                                       <span>Shelf {shelf}</span>
-                                      <span className="text-emerald-200 font-black text-[10px]">
+                                      <span className="text-black font-black text-[10px]">
                                         {Math.round(seat.total_quantity || 0).toLocaleString()} Qty
                                       </span>
                                     </div>
@@ -1201,30 +1201,30 @@ export const LocationMaster: React.FC = () => {
                                   <div
                                     key={binKey}
                                     onClick={() => handleSelectEmptySlot(currentAisle, bay, shelf)}
-                                    className="w-full h-30 rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 relative group select-none bg-gradient-to-br from-white via-slate-50/80 to-slate-100/80 border border-slate-200 shadow-md shadow-slate-300 hover:border-blue-500 hover:bg-blue-50/50 hover:shadow-md hover:scale-[1.01]"
+                                    className="w-full h-30 rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 relative group select-none bg-gradient-to-br from-white via-slate-50/80 to-slate-100/80 border border-slate-200 shadow-md shadow-slate-300 hover:border-[#A74A8C] hover:bg-[#A74A8C]/10 hover:shadow-md hover:scale-[1.01]"
                                   >
                                     {/* Seat Top Bar */}
                                     <div className="flex items-center justify-between gap-1.5">
-                                      <span className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 group-hover:bg-blue-100 group-hover:text-blue-800 transition-colors shrink-0">
+                                      <span className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-lg bg-slate-100 text-black border border-slate-200 group-hover:bg-[#A74A8C]/20 group-hover:text-black transition-colors shrink-0">
                                         {binCode}
                                       </span>
-                                      <span className="bg-slate-100 text-slate-600 font-bold text-[9px] px-2 py-0.5 rounded-full border border-slate-200 group-hover:bg-blue-100 group-hover:text-blue-700 group-hover:border-blue-300 transition-colors shrink-0">
+                                      <span className="bg-slate-100 text-black font-bold text-[9px] px-2 py-0.5 rounded-full border border-slate-200 group-hover:bg-[#A74A8C]/20 group-hover:text-black group-hover:border-[#A74A8C] transition-colors shrink-0">
                                         Empty Slot
                                       </span>
                                     </div>
 
                                     {/* Center Prompt */}
                                     <div className="my-auto text-center space-y-0.5">
-                                      <p className="text-xs font-bold text-slate-700 group-hover:text-blue-700 transition-colors">
+                                      <p className="text-xs font-bold text-black group-hover:text-black transition-colors">
                                         Available Bin
                                       </p>
-                                      <p className="text-[10px] font-medium text-slate-400 group-hover:text-blue-600 transition-colors">
+                                      <p className="text-[10px] font-medium text-black group-hover:text-black transition-colors">
                                         + Click to Map SKU
                                       </p>
                                     </div>
 
                                     {/* Seat Bottom Bar */}
-                                    <div className="flex items-center justify-between text-[9px] font-bold text-slate-400 group-hover:text-slate-600 transition-colors pt-1 border-t border-slate-200/60">
+                                    <div className="flex items-center justify-between text-[9px] font-bold text-black group-hover:text-black transition-colors pt-1 border-t border-slate-200/60">
                                       <span>Shelf {shelf}</span>
                                       <span>0 Qty</span>
                                     </div>
@@ -1249,28 +1249,28 @@ export const LocationMaster: React.FC = () => {
             <Table>
               <TableHeader>
                 <TableRow className="bg-slate-50 border-b border-slate-200">
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase">
+                  <TableHead className="font-black text-black text-[11px] uppercase">
                     Bin Code
                   </TableHead>
                   {/* <TableHead className="font-black text-slate-800 text-[11px] uppercase">
                     Aisle • Bay • Shelf
                   </TableHead> */}
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase">
+                  <TableHead className="font-black text-black text-[11px] uppercase">
                     Status
                   </TableHead>
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase">
+                  <TableHead className="font-black text-black text-[11px] uppercase">
                     Item Code
                   </TableHead>
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase">
+                  <TableHead className="font-black text-black text-[11px] uppercase">
                     Item Name
                   </TableHead>
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase">
+                  <TableHead className="font-black text-black text-[11px] uppercase">
                     Item Group
                   </TableHead>
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase text-right">
+                  <TableHead className="font-black text-black text-[11px] uppercase text-right">
                     Quantity
                   </TableHead>
-                  <TableHead className="font-black text-slate-800 text-[11px] uppercase text-right">
+                  <TableHead className="font-black text-black text-[11px] uppercase text-right">
                     Action
                   </TableHead>
                 </TableRow>
@@ -1278,7 +1278,7 @@ export const LocationMaster: React.FC = () => {
               <TableBody>
                 {paginatedRows.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={8} className="py-12 text-center text-slate-400 font-semibold text-xs">
+                    <TableCell colSpan={8} className="py-12 text-center text-black font-semibold text-xs">
                       No records match the current filters.
                     </TableCell>
                   </TableRow>
@@ -1286,7 +1286,7 @@ export const LocationMaster: React.FC = () => {
                   paginatedRows.map((b) => (
                     <TableRow
                       key={`${b.bin_code}-${b.item_code}-${b.id}`}
-                      className="hover:bg-blue-50/50 cursor-pointer transition-colors font-semibold text-slate-700"
+                      className="hover:bg-[#A74A8C]/10 cursor-pointer transition-colors font-semibold text-black"
                       onClick={() => {
                         const matchSeat = groupedSeats.find((s) => s.bin_code === b.bin_code);
                         if (matchSeat) {
@@ -1298,7 +1298,7 @@ export const LocationMaster: React.FC = () => {
                         }
                       }}
                     >
-                      <TableCell className="font-mono font-black text-blue-600 text-xs">
+                      <TableCell className="font-mono font-black text-black text-xs">
                         {b.bin_code}
                       </TableCell>
                       {/* <TableCell className="text-xs">
@@ -1306,30 +1306,30 @@ export const LocationMaster: React.FC = () => {
                       </TableCell> */}
                       <TableCell>
                         {b.is_occupied || (b.item_code && b.item_code.trim() !== "") ? (
-                          <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px] px-2 py-0.5 rounded-md inline-block">
+                          <span className="bg-emerald-50 text-black border border-emerald-200 font-bold text-[10px] px-2 py-0.5 rounded-md inline-block">
                             Occupied
                           </span>
                         ) : (
-                          <span className="text-slate-400 border border-slate-200 font-bold text-[10px] px-2 py-0.5 rounded-md inline-block">
+                          <span className="text-black border border-slate-200 font-bold text-[10px] px-2 py-0.5 rounded-md inline-block">
                             Available
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="font-mono text-xs font-black text-slate-900">
+                      <TableCell className="font-mono text-xs font-black text-black">
                         {b.item_code || "—"}
                       </TableCell>
-                      <TableCell className="text-xs text-slate-800 font-bold max-w-xs truncate">
+                      <TableCell className="text-xs text-black font-bold max-w-xs truncate">
                         {b.item_name || "—"}
                       </TableCell>
-                      <TableCell className="text-xs text-slate-600">{b.item_group || "—"}</TableCell>
-                      <TableCell className="text-right text-xs font-black text-slate-900">
+                      <TableCell className="text-xs text-black">{b.item_group || "—"}</TableCell>
+                      <TableCell className="text-right text-xs font-black text-black">
                         {Math.round(b.quantity || 0).toLocaleString()} {b.uom}
                       </TableCell>
                       <TableCell className="text-right">
                         <Button
                           size="sm"
                           variant="ghost"
-                          className={`${b.is_occupied ? "text-blue-600 hover:text-blue-800" : "text-emerald-600 hover:text-emerald-800 font-black"} font-bold text-xs`}
+                          className={`${b.is_occupied ? "text-black hover:text-black" : "text-black hover:text-black font-black"} font-bold text-xs`}
                           onClick={(e) => {
                             e.stopPropagation();
                             const matchSeat = groupedSeats.find((s) => s.bin_code === b.bin_code);
@@ -1354,22 +1354,22 @@ export const LocationMaster: React.FC = () => {
             {/* Pagination Controls Footer */}
             <div className="px-6 py-4 bg-slate-50/90 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               {/* Left: Record summary & Page size selector */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-black">
                 <span>
-                  Showing <strong className="text-slate-900 font-black">{startRecord}</strong> to{" "}
-                  <strong className="text-slate-900 font-black">{endRecord}</strong> of{" "}
-                  <strong className="text-slate-900 font-black">{totalRows}</strong> records
+                  Showing <strong className="text-black font-black">{startRecord}</strong> to{" "}
+                  <strong className="text-black font-black">{endRecord}</strong> of{" "}
+                  <strong className="text-black font-black">{totalRows}</strong> records
                 </span>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500 text-xs">Rows per page:</span>
+                  <span className="text-black text-xs">Rows per page:</span>
                   <select
                     value={pageSize}
                     onChange={(e) => {
                       setPageSize(Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="h-8 px-2.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs focus:border-blue-500 cursor-pointer"
+                    className="h-8 px-2.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-black shadow-xs focus:border-[#A74A8C] cursor-pointer"
                   >
                     <option value={10}>10</option>
                     <option value={25}>25</option>
@@ -1386,7 +1386,7 @@ export const LocationMaster: React.FC = () => {
                   type="button"
                   onClick={() => setCurrentPage(1)}
                   disabled={currentPage === 1}
-                  className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
+                  className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-black font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
                   title="First Page"
                 >
                   &laquo;
@@ -1397,16 +1397,16 @@ export const LocationMaster: React.FC = () => {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs flex items-center gap-1"
+                  className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-black font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs flex items-center gap-1"
                   title="Previous Page"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" /> Prev
                 </button>
 
                 {/* Page Indicator Pill */}
-                <div className="px-3.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-800 shadow-xs">
-                  Page <span className="text-blue-600 font-black">{currentPage}</span> of{" "}
-                  <span className="text-slate-900 font-bold">{totalPages}</span>
+                <div className="px-3.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-black shadow-xs">
+                  Page <span className="text-black font-black">{currentPage}</span> of{" "}
+                  <span className="text-black font-bold">{totalPages}</span>
                 </div>
 
                 {/* Next Page */}
@@ -1414,7 +1414,7 @@ export const LocationMaster: React.FC = () => {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs flex items-center gap-1"
+                  className="h-8 px-3 rounded-lg border border-slate-200 bg-white text-black font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs flex items-center gap-1"
                   title="Next Page"
                 >
                   Next <ChevronRight className="h-3.5 w-3.5" />
@@ -1425,7 +1425,7 @@ export const LocationMaster: React.FC = () => {
                   type="button"
                   onClick={() => setCurrentPage(totalPages)}
                   disabled={currentPage === totalPages}
-                  className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
+                  className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-black font-bold text-xs hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs"
                   title="Last Page"
                 >
                   &raquo;
@@ -1452,22 +1452,22 @@ export const LocationMaster: React.FC = () => {
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-black uppercase text-blue-600">Storage Bin</span>
-                  <span className="font-mono font-black text-base bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-lg">
+                  <span className="text-xs font-black uppercase text-black">Storage Bin</span>
+                  <span className="font-mono font-black text-base bg-[#A74A8C]/10 text-black border border-[#A74A8C]/30 px-3 py-1 rounded-lg">
                     {selectedSeat?.bin_code}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 font-bold mt-1">
+                <p className="text-xs text-black font-bold mt-1">
                   Aisle {selectedSeat?.aisle} • Bay {selectedSeat?.bay} • Shelf {selectedSeat?.shelf}
                 </p>
               </div>
 
               {selectedSeat?.is_occupied ? (
-                <span className="bg-emerald-600 text-white font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                <span className="bg-[#DCC3E8] text-black font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
                   Occupied ({selectedSeat.items.length} SKUs)
                 </span>
               ) : (
-                <span className="text-slate-500 border border-slate-200 font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">
+                <span className="text-black border border-slate-200 font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">
                   Empty / Available
                 </span>
               )}
@@ -1478,25 +1478,25 @@ export const LocationMaster: React.FC = () => {
           <div className="grid grid-cols-2 gap-3 pt-3">
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase text-slate-400">Total Items in Bin</span>
-                <p className="text-lg font-black text-slate-900">{selectedSeat?.items.length || 0} Products</p>
+                <span className="text-[10px] font-black uppercase text-black">Total Items in Bin</span>
+                <p className="text-lg font-black text-black">{selectedSeat?.items.length || 0} Products</p>
               </div>
-              <Package className="h-6 w-6 text-slate-400" />
+              <Package className="h-6 w-6 text-black" />
             </div>
 
             <div className="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-100 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase text-emerald-700">Total In-Stock Qty</span>
-                <p className="text-lg font-black text-emerald-950">{Math.round(selectedSeat?.total_quantity || 0).toLocaleString()}</p>
+                <span className="text-[10px] font-black uppercase text-black">Total In-Stock Qty</span>
+                <p className="text-lg font-black text-black">{Math.round(selectedSeat?.total_quantity || 0).toLocaleString()}</p>
               </div>
-              <Sparkles className="h-6 w-6 text-emerald-500" />
+              <Sparkles className="h-6 w-6 text-black" />
             </div>
           </div>
 
           {/* List of all items allocated to this bin */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider">
+              <h4 className="text-xs font-black text-black uppercase tracking-wider">
                 Assigned SKUs ({selectedSeat?.items.length || 0})
               </h4>
               <Button
@@ -1515,22 +1515,22 @@ export const LocationMaster: React.FC = () => {
                 {selectedSeat.items.map((item, idx) => (
                   <div
                     key={`${item.item_code}-${idx}`}
-                    className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between hover:border-blue-300 transition-all"
+                    className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between hover:border-[#A74A8C] transition-all"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-black text-[11px] bg-slate-900 text-white px-2 py-0.5 rounded">
+                        <span className="font-mono font-black text-[11px] bg-slate-200 text-black px-2 py-0.5 rounded">
                           {item.item_code}
                         </span>
-                        <span className="text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold text-black bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
                           {item.item_group || "General"}
                         </span>
                       </div>
-                      <p className="text-xs font-bold text-slate-800 leading-snug">
+                      <p className="text-xs font-bold text-black leading-snug">
                         {item.item_name || "—"}
                       </p>
                       {item.barcode && (
-                        <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400">
+                        <div className="flex items-center gap-1 text-[10px] font-mono text-black">
                           <Barcode className="h-3 w-3" /> {item.barcode}
                         </div>
                       )}
@@ -1538,15 +1538,15 @@ export const LocationMaster: React.FC = () => {
 
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <span className="text-[10px] font-black uppercase text-slate-400 block">Stock Qty</span>
-                        <span className="text-sm font-black text-emerald-700">
+                        <span className="text-[10px] font-black uppercase text-black block">Stock Qty</span>
+                        <span className="text-sm font-black text-black">
                           {Math.round(item.quantity || 0).toLocaleString()} {item.uom || ""}
                         </span>
                       </div>
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-8 w-8 p-0 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
+                        className="h-8 w-8 p-0 rounded-lg text-black hover:bg-rose-50 hover:text-black cursor-pointer"
                         title="Remove SKU from Bin"
                         onClick={() => handleUnassignItem(item)}
                         disabled={isSubmitting}
@@ -1559,8 +1559,8 @@ export const LocationMaster: React.FC = () => {
               </div>
             ) : (
               <div className="py-6 text-center border-2 border-dashed border-slate-200 rounded-2xl">
-                <p className="text-xs font-bold text-slate-400">No SKUs mapped to this bin yet</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Fill the form below to assign an item</p>
+                <p className="text-xs font-bold text-black">No SKUs mapped to this bin yet</p>
+                <p className="text-[11px] text-black mt-0.5">Fill the form below to assign an item</p>
               </div>
             )}
           </div>
@@ -1568,17 +1568,17 @@ export const LocationMaster: React.FC = () => {
           {/* Allocation & Item Mapping Form (Accordion / Toggle) */}
           {showAddForm && (
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 animate-in slide-in-from-top duration-200 mt-2">
-              <h4 className="text-xs font-black uppercase text-slate-800 tracking-wider">
+              <h4 className="text-xs font-black uppercase text-black tracking-wider">
                 Assign SKU to {selectedSeat?.bin_code}
               </h4>
 
               <div className="space-y-3">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <Label className="text-[10px] font-black text-slate-700 uppercase">
+                    <Label className="text-[10px] font-black text-black uppercase">
                       Item Code (SKU)
                     </Label>
-                    <span className="text-[10px] text-slate-400 font-semibold">
+                    <span className="text-[10px] text-black font-semibold">
                       Enter SKU & click Fetch
                     </span>
                   </div>
@@ -1599,11 +1599,11 @@ export const LocationMaster: React.FC = () => {
                       type="button"
                       disabled={isFetchingItem || !mapItemCode.trim()}
                       onClick={() => handleLookupItem(mapItemCode)}
-                      className="h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-sm"
+                      className="h-10 px-4 rounded-xl bg-[linear-gradient(135deg,#A62E9C_0%,#A62E9C_75%,#ffffff_100%)] text-[#D8B667] hover:text-[#D8B667] hover:brightness-110 font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-sm"
                     >
                       {isFetchingItem ? (
                         <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-black" />
                           <span>Loading...</span>
                         </>
                       ) : (
@@ -1617,7 +1617,7 @@ export const LocationMaster: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <Label className="text-[10px] font-black text-slate-700 uppercase">
+                  <Label className="text-[10px] font-black text-black uppercase">
                     Item Name
                   </Label>
                   <Input
@@ -1630,7 +1630,7 @@ export const LocationMaster: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-black text-slate-700 uppercase">
+                    <Label className="text-[10px] font-black text-black uppercase">
                       Item Group
                     </Label>
                     <Input
@@ -1642,7 +1642,7 @@ export const LocationMaster: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-black text-slate-700 uppercase">
+                    <Label className="text-[10px] font-black text-black uppercase">
                       Quantity
                     </Label>
                     <Input
@@ -1650,14 +1650,14 @@ export const LocationMaster: React.FC = () => {
                       placeholder="0"
                       value={mapQty}
                       onChange={(e) => setMapQty(Number(e.target.value))}
-                      className="h-10 rounded-xl font-bold bg-white text-slate-900"
+                      className="h-10 rounded-xl font-bold bg-white text-black"
                     />
                   </div>
                 </div>
 
                 <Button
                   type="button"
-                  className="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase cursor-pointer"
+                  className="w-full h-10 rounded-xl bg-[linear-gradient(135deg,#A62E9C_0%,#A62E9C_75%,#ffffff_100%)] text-[#D8B667] hover:text-[#D8B667] hover:brightness-110 font-black text-xs uppercase cursor-pointer"
                   onClick={handleSaveMapping}
                   disabled={isSubmitting}
                 >
@@ -1684,10 +1684,10 @@ export const LocationMaster: React.FC = () => {
       <Dialog open={isAddModalOpen} onOpenChange={setIsAddModalOpen}>
         <DialogContent className="max-w-2xl rounded-3xl p-6 bg-white border-0 shadow-2xl overflow-hidden">
           <DialogHeader className="pb-1">
-            <DialogTitle className="text-base font-black text-slate-900 uppercase tracking-tight">
+            <DialogTitle className="text-base font-black text-black uppercase tracking-tight">
               Register New Bin Location
             </DialogTitle>
-            <p className="text-[11px] text-slate-400 font-semibold">
+            <p className="text-[11px] text-black font-semibold">
               3-Layer node allocation (Aisle • Bay • Shelf)
             </p>
           </DialogHeader>
@@ -1697,15 +1697,15 @@ export const LocationMaster: React.FC = () => {
             <div
               className={`px-3.5 py-2 rounded-xl flex items-center justify-between border text-xs ${
                 isDuplicateBin
-                  ? "bg-rose-50 border-rose-200 text-rose-800"
-                  : "bg-emerald-50 border-emerald-200 text-emerald-900"
+                  ? "bg-rose-50 border-rose-200 text-black"
+                  : "bg-emerald-50 border-emerald-200 text-black"
               }`}
             >
               <div className="flex items-center gap-2 font-bold">
                 {isDuplicateBin ? (
-                  <AlertCircle className="h-4 w-4 text-rose-500 shrink-0" />
+                  <AlertCircle className="h-4 w-4 text-black shrink-0" />
                 ) : (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-black shrink-0" />
                 )}
                 <span>
                   {isDuplicateBin
@@ -1721,7 +1721,7 @@ export const LocationMaster: React.FC = () => {
             {/* 3-Layer Single-Row Configuration */}
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1">
-                <Label className="text-[10px] font-black uppercase text-slate-500">
+                <Label className="text-[10px] font-black uppercase text-black">
                   Aisle
                 </Label>
                 <Input
@@ -1733,7 +1733,7 @@ export const LocationMaster: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <Label className="text-[10px] font-black uppercase text-slate-500">
+                <Label className="text-[10px] font-black uppercase text-black">
                   Bay
                 </Label>
                 <Input
@@ -1746,30 +1746,30 @@ export const LocationMaster: React.FC = () => {
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <Label className="text-[10px] font-black uppercase text-slate-500">
+                  <Label className="text-[10px] font-black uppercase text-black">
                     Shelf
                   </Label>
-                  <span className="text-[9px] font-black text-blue-600">Auto Sequential</span>
+                  <span className="text-[9px] font-black text-black">Auto Sequential</span>
                 </div>
                 <Input
                   value={newShelf}
                   onChange={(e) => handleSelectNewShelf(e.target.value)}
                   placeholder="S01"
-                  className="h-9 rounded-xl font-bold font-mono text-center text-blue-600 bg-blue-50/50 border-blue-200 text-xs focus:bg-white"
+                  className="h-9 rounded-xl font-bold font-mono text-center text-black bg-[#A74A8C]/10 border-[#A74A8C]/30 text-xs focus:bg-white"
                 />
               </div>
             </div>
 
             {/* Optional SKU Initial Mapping (Generous Horizontal Space, Zero Scroll) */}
             <div className="pt-2.5 border-t border-slate-100 space-y-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-black uppercase tracking-wider text-black block">
                 Optional: Initial Item Mapping
               </span>
 
               {/* Row A: SKU Code (Fetch) + Item Group + Quantity */}
               <div className="grid grid-cols-12 gap-3">
                 <div className="col-span-5 space-y-1">
-                  <Label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <Label className="text-[10px] font-bold text-black uppercase">
                     SKU Code
                   </Label>
                   <div className="flex gap-1.5">
@@ -1790,10 +1790,10 @@ export const LocationMaster: React.FC = () => {
                       size="sm"
                       disabled={isFetchingNewItem || !newItemCode.trim()}
                       onClick={() => handleLookupNewItem(newItemCode)}
-                      className="h-9 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shrink-0 cursor-pointer disabled:opacity-50"
+                      className="h-9 px-3 rounded-xl bg-[linear-gradient(135deg,#A62E9C_0%,#A62E9C_75%,#ffffff_100%)] text-[#D8B667] hover:text-[#D8B667] hover:brightness-110 font-bold text-xs shrink-0 cursor-pointer disabled:opacity-50"
                     >
                       {isFetchingNewItem ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-black" />
                       ) : (
                         <Search className="h-3.5 w-3.5" />
                       )}
@@ -1803,19 +1803,19 @@ export const LocationMaster: React.FC = () => {
                 </div>
 
                 <div className="col-span-4 space-y-1">
-                  <Label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <Label className="text-[10px] font-bold text-black uppercase">
                     Item Group
                   </Label>
                   <Input
                     value={newItemGroup}
                     onChange={(e) => setNewItemGroup(e.target.value)}
                     placeholder="Auto-loaded from SAP"
-                    className="h-9 rounded-xl text-xs font-bold bg-slate-50 px-2.5 text-slate-800"
+                    className="h-9 rounded-xl text-xs font-bold bg-slate-50 px-2.5 text-black"
                   />
                 </div>
 
                 <div className="col-span-3 space-y-1">
-                  <Label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <Label className="text-[10px] font-bold text-black uppercase">
                     Quantity
                   </Label>
                   <Input
@@ -1823,20 +1823,20 @@ export const LocationMaster: React.FC = () => {
                     value={newQty}
                     onChange={(e) => setNewQty(Number(e.target.value))}
                     placeholder="0"
-                    className="h-9 rounded-xl text-xs font-black bg-slate-50 px-2.5 text-slate-900 text-center"
+                    className="h-9 rounded-xl text-xs font-black bg-slate-50 px-2.5 text-black text-center"
                   />
                 </div>
 
                 {/* Row B: Item Name full width with plenty of horizontal space */}
                 <div className="col-span-12 space-y-1">
-                  <Label className="text-[10px] font-bold text-slate-500 uppercase">
+                  <Label className="text-[10px] font-bold text-black uppercase">
                     Item Name (Full Description)
                   </Label>
                   <Input
                     value={newItemName}
                     onChange={(e) => setNewItemName(e.target.value)}
                     placeholder="Auto-loaded from SAP or enter description"
-                    className="h-9 rounded-xl text-xs font-bold bg-slate-50 px-3 text-slate-900 w-full"
+                    className="h-9 rounded-xl text-xs font-bold bg-slate-50 px-3 text-black w-full"
                   />
                 </div>
               </div>
@@ -1856,8 +1856,8 @@ export const LocationMaster: React.FC = () => {
               size="sm"
               className={`h-9 rounded-xl font-black text-xs uppercase px-5 cursor-pointer shadow-sm ${
                 isDuplicateBin || !computedBinCode
-                  ? "bg-slate-300 text-slate-500 cursor-not-allowed"
-                  : "bg-blue-600 hover:bg-blue-700 text-white"
+                  ? "bg-slate-300 text-black cursor-not-allowed"
+                  : "bg-[linear-gradient(135deg,#A62E9C_0%,#A62E9C_75%,#ffffff_100%)] text-[#D8B667] hover:text-[#D8B667] hover:brightness-110"
               }`}
               onClick={handleCreateNewBin}
               disabled={isSubmitting || isDuplicateBin || !computedBinCode}

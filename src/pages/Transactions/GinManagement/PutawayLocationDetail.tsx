@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -280,7 +281,7 @@ const PutawayLocationDetail = () => {
   if (ginLoading || layersLoading) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A62E9C] animate-spin" />
         <p className="label-bold !text-slate-400 uppercase tracking-widest">
           Synchronizing Intelligence...
         </p>
@@ -299,17 +300,17 @@ const PutawayLocationDetail = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => navigate(-1)}
-                className="rounded-full h-12 w-12 border border-slate-200 bg-white shadow-sm active:scale-95 transition-all"
+                className="rounded-full h-12 w-12 border border-[#EBD5E8] bg-white shadow-sm active:scale-95 transition-all hover:bg-[#F9EDF6]"
               >
-                <ChevronLeft className="h-6 w-6 text-slate-600" />
+                <ChevronLeft className="h-6 w-6 text-[#A74A8C]" />
               </Button>
               <div className="space-y-1">
                 <div className="flex items-center gap-3">
                   <h1 className="text-lg font-black text-slate-900 uppercase">
                     {currentItem?.item_desc}
                   </h1>
-                  <span className="text-blue-600/30 font-black">|</span>
-                  <Badge className="bg-blue-600 text-white text-lg font-black text-[10px] px-3 py-1 rounded-lg">
+                  <span className="text-[#A62E9C]/30 font-black">|</span>
+                  <Badge className="bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] text-white text-lg font-black text-[10px] px-3 py-1 rounded-lg">
                     {currentItem?.item_code}
                   </Badge>
                 </div>
@@ -329,10 +330,10 @@ const PutawayLocationDetail = () => {
                 </span>
               </div>
               <div className="flex flex-col items-center px-4">
-                <span className="text-[9px] font-black text-blue-500 uppercase tracking-widest">
+                <span className="text-[9px] font-black text-[#A74A8C] uppercase tracking-widest">
                   Allocated
                 </span>
-                <span className="text-lg font-black text-blue-700">
+                <span className="text-lg font-black text-[#A62E9C]">
                   {records.reduce((acc, curr) => acc + curr.allocated_qty, 0)}
                 </span>
               </div>
@@ -342,19 +343,27 @@ const PutawayLocationDetail = () => {
       </Card>
 
       {/* TAB SELECTOR - HIDDEN FOR REVIEW */}
-      {/* 
+      {/*
       <div className="flex justify-center">
         <div className="flex bg-white p-1.5 rounded-[2rem] shadow-xl border border-slate-100 ring-4 ring-slate-50">
           <button
             onClick={() => setActiveTab("view")}
-            className={`px-10 py-3.5 rounded-[1.5rem] label-bold uppercase tracking-[0.1em] text-[11px] transition-all flex items-center gap-3 ${activeTab === "view" ? "bg-blue-600 text-white shadow-lg shadow-blue-200 scale-105" : "text-slate-400 hover:text-slate-600"}`}
+            className={`px-10 py-3.5 rounded-[1.5rem] label-bold uppercase tracking-[0.1em] text-[11px] transition-all flex items-center gap-3 ${
+              activeTab === "view"
+                ? "bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] text-[#D8B667] shadow-lg shadow-[#A62E9C]/20 scale-105"
+                : "text-slate-400 hover:text-[#A74A8C]"
+            }`}
           >
             <Eye className="w-4 h-4" />
             Existing Records
           </button>
           <button
             onClick={() => setActiveTab("assign")}
-            className={`px-10 py-3.5 rounded-[1.5rem] label-bold uppercase tracking-[0.1em] text-[11px] transition-all flex items-center gap-3 ${activeTab === "assign" ? "bg-blue-600 text-white shadow-lg shadow-blue-200 scale-105" : "text-slate-400 hover:text-slate-600"}`}
+            className={`px-10 py-3.5 rounded-[1.5rem] label-bold uppercase tracking-[0.1em] text-[11px] transition-all flex items-center gap-3 ${
+              activeTab === "assign"
+                ? "bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] text-[#D8B667] shadow-lg shadow-[#A62E9C]/20 scale-105"
+                : "text-slate-400 hover:text-[#A74A8C]"
+            }`}
           >
             <Plus className="w-4 h-4" />
             Assign Location
@@ -368,8 +377,8 @@ const PutawayLocationDetail = () => {
         <Card className="border-0 shadow-2xl rounded-[40px] overflow-hidden bg-white">
           <CardHeader className="p-8 border-b border-slate-50">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center border border-indigo-100 shadow-inner">
-                <Database className="w-6 h-6 text-indigo-600" />
+              <div className="w-12 h-12 rounded-2xl bg-[#F9EDF6] flex items-center justify-center border border-[#EBD5E8] shadow-inner">
+                <Database className="w-6 h-6 text-[#A62E9C]" />
               </div>
               <div>
                 <CardTitle className="text-xl font-black text-slate-800 uppercase tracking-tight">
@@ -384,7 +393,7 @@ const PutawayLocationDetail = () => {
           <CardContent className="p-0">
             {loadingRecords ? (
               <div className="p-20 text-center">
-                <Loader2 className="h-10 w-10 text-blue-600 animate-spin mx-auto" />
+                <Loader2 className="h-10 w-10 text-[#A62E9C] animate-spin mx-auto" />
                 <p className="mt-4 label-bold text-slate-400 uppercase tracking-widest">
                   Fetching location data...
                 </p>
@@ -420,7 +429,7 @@ const PutawayLocationDetail = () => {
                   {records.map((r, idx) => (
                     <tr
                       key={r.id}
-                      className="hover:bg-blue-50/30 transition-all group border-b border-slate-100 last:border-0"
+                      className="hover:bg-[#FDF6FC] transition-all group border-b border-slate-100 last:border-0"
                     >
                       <td className="px-5 py-5 font-black text-slate-400 font-mono text-xs">
                         {idx + 1}
@@ -431,13 +440,13 @@ const PutawayLocationDetail = () => {
                       <td className="px-5 py-5 text-sm font-black text-slate-700 uppercase">
                         {r.locations?.layer2 || "---"}
                       </td>
-                      <td className="px-5 py-5 text-sm font-black text-blue-600 uppercase">
+                      <td className="px-5 py-5 text-sm font-black text-[#A74A8C] uppercase">
                         {r.locations?.layer3 || "---"}
                       </td>
                       <td className="px-5 py-5 text-sm font-black text-slate-600 uppercase">
                         {r.locations?.layer4 || "---"}
                       </td>
-                      <td className="px-5 py-5 text-sm font-black text-indigo-600 uppercase">
+                      <td className="px-5 py-5 text-sm font-black text-[#A62E9C] uppercase">
                         {r.locations?.layer5 || "---"}
                       </td>
                       <td className="px-5 py-5 text-right pr-8">
@@ -451,8 +460,8 @@ const PutawayLocationDetail = () => {
               </table>
             ) : (
               <div className="p-20 text-center flex flex-col items-center gap-4 text-slate-300">
-                <div className="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center">
-                  <Eye className="w-10 h-10" />
+                <div className="w-20 h-20 rounded-full bg-[#F9EDF6] flex items-center justify-center">
+                  <Eye className="w-10 h-10 text-[#A74A8C]" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-lg font-black text-slate-400 uppercase tracking-widest">

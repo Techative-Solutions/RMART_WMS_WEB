@@ -84,7 +84,7 @@ const PicklistGenerationDetailPage = () => {
   if (loading && !headerData) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
         <p className="label-bold !text-slate-400 font-black uppercase tracking-widest">
           Loading Line Items...
         </p>
@@ -95,14 +95,14 @@ const PicklistGenerationDetailPage = () => {
   if (!headerData) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Package className="h-16 w-16 text-slate-300" />
+        <Package className="h-16 w-16 text-[#DDB9D7]" />
         <p className="text-xl font-black text-slate-400 uppercase tracking-widest">
           Header Not Found
         </p>
         <Button
           onClick={() => navigate(-1)}
           variant="outline"
-          className="rounded-2xl px-8 h-12 border-slate-200 font-black text-[10px] uppercase tracking-widest"
+          className="rounded-2xl px-8 h-12 border-[#DDB9D7] font-black text-[10px] uppercase tracking-widest hover:bg-[#F9EDF6] hover:text-[#A74A8C]"
         >
           Back to Headers
         </Button>
@@ -111,41 +111,41 @@ const PicklistGenerationDetailPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-gradient-to-br from-white via-[#FDF6FC] to-[#F9EDF6] p-4 min-h-screen">
       {/* HEADER SECTION */}
-      <div className="flex items-center justify-between px-8 py-6 bg-white border-1 border-slate-50 shadow-lg shadow-slate-400 rounded-[32px] w-full">
+      <div className="flex items-center justify-between px-8 py-6 bg-white border-1 border-[#EBD5E8] shadow-lg shadow-[#A74A8C]/10 rounded-[32px] w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
-            className="h-12 w-12 rounded-2xl bg-slate-200 text-slate-700 shadow-lg shadow-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm active:scale-95"
+            className="h-12 w-12 rounded-2xl bg-[#F9EDF6] text-[#A74A8C] shadow-lg shadow-[#A74A8C]/10 hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm active:scale-95"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="space-y-1">
             <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">
-              Picklist <span className="text-blue-600">Items</span>
+              Picklist <span className="text-[#A74A8C]">Items</span>
             </h1>
           </div>
         </div>
 
         <div className="flex items-center gap-4">
           <Button
-            className="h-12 px-8 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white shadow-xl shadow-blue-200 font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all disabled:opacity-50"
+            className="h-12 px-8 rounded-2xl bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] text-[#D8B667] shadow-xl shadow-[#A74A8C]/20 font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all disabled:opacity-50"
             onClick={handleGeneratePicklist}
             disabled={selectedLines.length === 0}
           >
             <Plus className="w-4 h-4" />
             Generate Picklist ({selectedLines.length})
           </Button>
-          <div className="h-10 w-px bg-slate-100 mx-2" />
+          <div className="h-10 w-px bg-[#EBD5E8] mx-2" />
           <div className="flex flex-col items-end mr-4">
             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">
               Line Count
             </span>
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-blue-500" />
+              <Layers className="w-4 h-4 text-[#A74A8C]" />
               <span className="text-2xl font-black text-slate-900 tabular-nums">
                 {(headerData.lines || headerData.db_line || []).length}
               </span>
@@ -155,12 +155,12 @@ const PicklistGenerationDetailPage = () => {
       </div>
 
       {/* LINE ITEMS TABLE */}
-      <Card className="border-1 border-slate-50 shadow-lg shadow-slate-400 rounded-[40px] overflow-hidden bg-white">
+      <Card className="border-1 border-[#EBD5E8] shadow-lg shadow-[#A74A8C]/10 rounded-[40px] overflow-hidden bg-white">
         <CardContent className="p-0">
-          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#EBD5E8] hover:scrollbar-thumb-[#DDB9D7]">
             <table className="w-full border-collapse min-w-[1000px]">
               <thead>
-                <tr className="bg-slate-100">
+                <tr className="bg-[#F9EDF6]">
                   <th className="px-8 py-5 text-left w-20">
                     <Checkbox
                       checked={
@@ -171,31 +171,31 @@ const PicklistGenerationDetailPage = () => {
                           0
                       }
                       onCheckedChange={handleSelectAll}
-                      className="rounded-lg border-2 border-slate-300 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                      className="rounded-lg border-2 border-[#DDB9D7] data-[state=checked]:bg-[#A74A8C] data-[state=checked]:border-[#A74A8C]"
                     />
                   </th>
-                  <th className="px-4 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-4 py-5 text-left text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     SL No
                   </th>
-                  <th className="px-6 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-left text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Item Name
                   </th>
-                  <th className="px-6 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-left text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Item Code
                   </th>
-                  <th className="px-6 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-left text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Warehouse Code
                   </th>
-                  <th className="px-6 py-5 text-left text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-left text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Warehouse Name
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Putaway Qty
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Flow Through Qty
                   </th>
-                  <th className="px-6 py-5 text-center text-[11px] font-black text-slate-500 uppercase tracking-widest whitespace-nowrap">
+                  <th className="px-6 py-5 text-center text-[11px] font-black text-[#A74A8C] uppercase tracking-widest whitespace-nowrap">
                     Total Pick Qty
                   </th>
                 </tr>
@@ -205,13 +205,13 @@ const PicklistGenerationDetailPage = () => {
                   (line: any, idx: number) => (
                     <tr
                       key={line.id}
-                      className={`transition-all duration-300 border-b border-slate-100 last:border-0 group ${selectedLines.includes(line.id) ? "bg-blue-50/40" : "hover:bg-slate-50/50"}`}
+                      className={`transition-all duration-300 border-b border-[#F1E3EF] last:border-0 group ${selectedLines.includes(line.id) ? "bg-[#F9EDF6]" : "hover:bg-[#FDF6FC]"}`}
                     >
                       <td className="px-8 py-5">
                         <Checkbox
                           checked={selectedLines.includes(line.id)}
                           onCheckedChange={() => handleToggleLine(line.id)}
-                          className="rounded-lg border-2 border-slate-300 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                          className="rounded-lg border-2 border-[#DDB9D7] data-[state=checked]:bg-[#A74A8C] data-[state=checked]:border-[#A74A8C]"
                         />
                       </td>
                       <td className="px-4 py-5 font-black text-slate-800 font-mono text-sm">
@@ -219,7 +219,7 @@ const PicklistGenerationDetailPage = () => {
                       </td>
                       <td className="px-6 py-5">
                         <div className="flex flex-col gap-0.5">
-                          <span className="text-sm font-black text-slate-900 uppercase tracking-tight group-hover:text-blue-600 transition-colors">
+                          <span className="text-sm font-black text-slate-900 uppercase tracking-tight group-hover:text-[#A74A8C] transition-colors">
                             {line.name}
                           </span>
                           {/* <div className="flex items-center gap-2">
@@ -233,7 +233,7 @@ const PicklistGenerationDetailPage = () => {
                       <td className="px-6 py-5">
                         <Badge
                           variant="outline"
-                          className="bg-slate-50 text-slate-600 border-slate-200 font-black text-sm px-3 py-1 rounded-lg"
+                          className="bg-[#F9EDF6] text-[#A74A8C] border-[#EBD5E8] font-black text-sm px-3 py-1 rounded-lg"
                         >
                           {line.itemcode}
                         </Badge>

@@ -1,3 +1,4 @@
+
 import { handleFetchGins } from "@/app/manager/ginManager";
 import { useAppDispatch } from "@/app/store";
 
@@ -64,7 +65,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
       };
 
       const response = await axios.post(
-        "http://wms.giri.in:8083/api/v1/users/get_history_details",
+        "https://firstbluepencil26.conveyor.cloud/api/v1/users/get_history_details",
         payload,
       );
 
@@ -98,21 +99,14 @@ const GinListPage = ({ type }: GinListPageProps) => {
     }
   };
 
-  /* SEARCH */
-
   const filteredData = useMemo(() => {
     return responseData.filter((row: any) =>
       Object.values(row)
-
         .join(" ")
-
         .toLowerCase()
-
         .includes(search.toLowerCase()),
     );
   }, [responseData, search]);
-
-  /* PAGINATION */
 
   const paginatedData = useMemo(() => {
     return filteredData.slice(
@@ -131,7 +125,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
 border-0
 rounded-[32px]
 overflow-hidden
-shadow-[0_20px_50px_rgba(0,0,0,0.06)]
+shadow-[0_20px_50px_rgba(166,46,156,0.10)]
 "
       >
         <CardHeader>
@@ -144,12 +138,27 @@ shadow-[0_20px_50px_rgba(0,0,0,0.06)]
                 setPage(1);
               }}
             >
-              <TabsList>
-                <TabsTrigger value="Pending">Pending</TabsTrigger>
+              <TabsList className="bg-[#F9EDF6] rounded-xl p-1">
+                <TabsTrigger
+                  value="Pending"
+                  className="data-[state=active]:bg-[#A74A8C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-sm rounded-lg"
+                >
+                  Pending
+                </TabsTrigger>
 
-                <TabsTrigger value="Partial">Partial</TabsTrigger>
+                <TabsTrigger
+                  value="Partial"
+                  className="data-[state=active]:bg-[#A74A8C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-sm rounded-lg"
+                >
+                  Partial
+                </TabsTrigger>
 
-                <TabsTrigger value="Completed">Completed</TabsTrigger>
+                <TabsTrigger
+                  value="Completed"
+                  className="data-[state=active]:bg-[#A74A8C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-sm rounded-lg"
+                >
+                  Completed
+                </TabsTrigger>
               </TabsList>
             </Tabs>
 
@@ -162,7 +171,7 @@ left-3
 top-3
 h-4
 w-4
-text-gray-400
+text-[#A74A8C]
 "
                 />
 
@@ -177,12 +186,16 @@ text-gray-400
                   }}
                   className="
 border
+border-[#DDB9D7]
 rounded-md
 pl-10
 pr-3
 py-2
 w-[250px]
 outline-none
+focus:border-[#A62E9C]
+focus:ring-2
+focus:ring-[#A62E9C]/20
 "
                 />
               </div>
@@ -201,6 +214,7 @@ outline-none
 
                   getHistoryDetails(statusTab, "PutAwayCollection");
                 }}
+                className="border-[#A62E9C] bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] hover:from-[#A74A8C] hover:to-[#A62E9C] hover:text-[#D8B667]"
               >
                 <RefreshCw
                   className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -214,7 +228,7 @@ outline-none
         <CardContent className="overflow-auto p-0">
           <table className="w-full">
             <thead>
-              <tr className="bg-indigo-50">
+              <tr className="bg-[#F9EDF6] text-[#A62E9C]">
                 <th className="px-4 py-4">SL NO</th>
 
                 {filteredData.length > 0 &&
@@ -229,6 +243,7 @@ outline-none
 px-4
 py-4
 text-left
+font-semibold
 "
                       >
                         {column.replace(/_/g, " ")}
@@ -251,6 +266,7 @@ py-20
                       className="
 animate-spin
 mx-auto
+text-[#A62E9C]
 "
                     />
                   </td>
@@ -261,7 +277,8 @@ mx-auto
                     <tr
                       className="
 border-b
-hover:bg-slate-50
+border-[#F0DDED]
+hover:bg-[#FDF6FC]
 cursor-pointer
 "
                       onClick={() => {
@@ -285,7 +302,9 @@ py-4
 "
                           >
                             {key === "STATUS" ? (
-                              <Badge>{value}</Badge>
+                              <Badge className="bg-[#A74A8C] text-white hover:bg-[#A62E9C]">
+                                {value}
+                              </Badge>
                             ) : (
                               String(value ?? "---")
                             )}
@@ -298,15 +317,18 @@ py-4
                         <td
                           colSpan={Object.keys(row).length}
                           className="
-bg-gray-100
+bg-[#FDF6FC]
 "
                         >
                           <div className="p-4">
-                            <div className="font-bold mb-4">Line Details</div>
+                            <div className="font-bold mb-4 text-[#A62E9C]">
+                              Line Details
+                            </div>
 
                             <div
                               className={`
 border
+border-[#E8CDE3]
 overflow-y-auto
 ${row.LineData.length > 10 ? "max-h-[400px]" : ""}
 `}
@@ -316,7 +338,8 @@ ${row.LineData.length > 10 ? "max-h-[400px]" : ""}
                                   className="
 sticky
 top-0
-bg-gray-200
+bg-[#F9EDF6]
+text-[#A62E9C]
 z-10
 "
                                 >
@@ -328,7 +351,9 @@ z-10
                                           key={col}
                                           className="
 border
+border-[#E8CDE3]
 p-2
+font-semibold
 "
                                         >
                                           {col}
@@ -339,7 +364,10 @@ p-2
 
                                 <tbody>
                                   {row.LineData.map((line: any, i: number) => (
-                                    <tr key={i}>
+                                    <tr
+                                      key={i}
+                                      className="hover:bg-[#FDF6FC]"
+                                    >
                                       {Object.values(line)
 
                                         .map((value: any, j: number) => (
@@ -347,6 +375,7 @@ p-2
                                             key={j}
                                             className="
 border
+border-[#E8CDE3]
 p-2
 "
                                           >
@@ -377,25 +406,30 @@ py-20
                       className="
 mx-auto
 mb-2
+text-[#A74A8C]
 "
                     />
-                    No Records Found
+                    <span className="text-[#A62E9C]">
+                      No Records Found
+                    </span>
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
 
-          <div className="flex justify-end gap-4 p-5">
+          <div className="flex justify-end gap-4 p-5 items-center">
             <Button
               size="sm"
+              variant="outline"
               disabled={page === 1}
               onClick={() => setPage((p) => p - 1)}
+              className="border-[#A62E9C] text-[#A62E9C] hover:bg-[#F9EDF6] disabled:opacity-40"
             >
               <ChevronLeft />
             </Button>
 
-            <span>
+            <span className="text-[#A62E9C] font-semibold">
               {page}/{totalPages || 1}
             </span>
 
@@ -403,6 +437,7 @@ mb-2
               size="sm"
               disabled={page === totalPages}
               onClick={() => setPage((p) => p + 1)}
+              className="bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] hover:from-[#A74A8C] hover:to-[#A62E9C] disabled:opacity-40"
             >
               <ChevronRight />
             </Button>

@@ -1,3 +1,4 @@
+
 import { handleFetchGins } from "@/app/manager/ginManager";
 import { useAppDispatch } from "@/app/store";
 
@@ -137,7 +138,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
 border-0
 rounded-[32px]
 overflow-hidden
-shadow-lg
+shadow-[0_20px_50px_rgba(166,46,156,0.10)]
 "
       >
         <CardHeader>
@@ -151,12 +152,27 @@ shadow-lg
                   setPage(1);
                 }}
               >
-                <TabsList>
-                  <TabsTrigger value="Pending">Pending</TabsTrigger>
+                <TabsList className="bg-[#F9EDF6] rounded-xl p-1">
+                  <TabsTrigger
+                    value="Pending"
+                    className="data-[state=active]:bg-[#A74A8C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-sm rounded-lg"
+                  >
+                    Pending
+                  </TabsTrigger>
 
-                  <TabsTrigger value="Partial">Partial</TabsTrigger>
+                  <TabsTrigger
+                    value="Partial"
+                    className="data-[state=active]:bg-[#A74A8C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-sm rounded-lg"
+                  >
+                    Partial
+                  </TabsTrigger>
 
-                  <TabsTrigger value="Completed">Completed</TabsTrigger>
+                  <TabsTrigger
+                    value="Completed"
+                    className="data-[state=active]:bg-[#A74A8C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-sm rounded-lg"
+                  >
+                    Completed
+                  </TabsTrigger>
                 </TabsList>
               </Tabs>
 
@@ -165,8 +181,12 @@ shadow-lg
 flex
 items-center
 border
+border-[#DDB9D7]
 rounded-md
 px-3
+focus-within:border-[#A62E9C]
+focus-within:ring-2
+focus-within:ring-[#A62E9C]/20
 "
               >
                 <Search
@@ -174,6 +194,7 @@ px-3
 w-4
 h-4
 mr-2
+text-[#A74A8C]
 "
                 />
 
@@ -214,6 +235,16 @@ py-2
                   "PutAwayDispatch",
                 );
               }}
+              className="
+border-[#A62E9C]
+bg-gradient-to-r
+from-white
+to-[#A62E9C]
+text-[#D8B667]
+hover:from-[#A74A8C]
+hover:to-[#A62E9C]
+hover:text-[#D8B667]
+"
             >
               <RefreshCw
                 className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -237,7 +268,8 @@ w-full
             <thead>
               <tr
                 className="
-bg-indigo-50
+bg-[#F9EDF6]
+text-[#A62E9C]
 "
               >
                 <th
@@ -262,6 +294,7 @@ px-5
 py-4
 text-left
 uppercase
+font-semibold
 "
                       >
                         {column.replace(/_/g, " ")}
@@ -284,6 +317,7 @@ text-center
                       className="
 animate-spin
 mx-auto
+text-[#A62E9C]
 "
                     />
                   </td>
@@ -297,8 +331,9 @@ mx-auto
                       <tr
                         className="
 border-b
+border-[#F0DDED]
 cursor-pointer
-hover:bg-slate-50
+hover:bg-[#FDF6FC]
 "
                         onClick={() => {
                           setExpandedRow(expandedRow === rowId ? null : rowId);
@@ -328,7 +363,9 @@ py-5
 "
                             >
                               {key === "STATUS" ? (
-                                <Badge>{value}</Badge>
+                                <Badge className="bg-[#A74A8C] text-white hover:bg-[#A62E9C]">
+                                  {value}
+                                </Badge>
                               ) : (
                                 String(value ?? "---")
                               )}
@@ -347,7 +384,7 @@ py-5
                                 ).length + 1
                             }
                             className="
-bg-slate-100
+bg-[#FDF6FC]
 "
                           >
                             <div
@@ -359,6 +396,7 @@ p-5
                                 className="
 font-bold
 mb-3
+text-[#A62E9C]
 "
                               >
                                 Line Details
@@ -369,6 +407,7 @@ mb-3
 max-h-[400px]
 overflow-y-auto
 border
+border-[#E8CDE3]
 "
                               >
                                 <table
@@ -381,7 +420,9 @@ bg-white
                                     className="
 sticky
 top-0
-bg-gray-200
+bg-[#F9EDF6]
+text-[#A62E9C]
+z-10
 "
                                   >
                                     <tr>
@@ -393,6 +434,7 @@ bg-gray-200
                                             className="
 px-4
 py-3
+font-semibold
 "
                                           >
                                             {column}
@@ -408,6 +450,8 @@ py-3
                                           key={lineIndex}
                                           className="
 border-b
+border-[#F0DDED]
+hover:bg-[#FDF6FC]
 "
                                         >
                                           {Object.values(line)
@@ -449,9 +493,12 @@ py-20
                       className="
 mx-auto
 mb-3
+text-[#A74A8C]
 "
                     />
-                    No Records Found
+                    <span className="text-[#A62E9C]">
+                      No Records Found
+                    </span>
                   </td>
                 </tr>
               )}
@@ -465,17 +512,25 @@ justify-end
 gap-3
 p-5
 border-t
+border-[#F0DDED]
 "
           >
             <Button
               size="sm"
+              variant="outline"
               disabled={page === 1}
               onClick={() => setPage((p) => p - 1)}
+              className="
+border-[#A62E9C]
+text-[#A62E9C]
+hover:bg-[#F9EDF6]
+disabled:opacity-40
+"
             >
               <ChevronLeft />
             </Button>
 
-            <span>
+            <span className="text-[#A62E9C] font-semibold">
               {page}/{totalPages || 1}
             </span>
 
@@ -483,6 +538,15 @@ border-t
               size="sm"
               disabled={page === totalPages}
               onClick={() => setPage((p) => p + 1)}
+              className="
+bg-gradient-to-r
+from-white
+to-[#A62E9C]
+text-[#D8B667]
+hover:from-[#A74A8C]
+hover:to-[#A62E9C]
+disabled:opacity-40
+"
             >
               <ChevronRight />
             </Button>

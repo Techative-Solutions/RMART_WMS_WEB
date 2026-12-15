@@ -146,7 +146,7 @@ const FlowthroughDispatchDetailPage = () => {
         );
       case 2:
         return (
-          <Badge className="bg-sky-100 text-sky-850 border border-sky-300 font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
+          <Badge className="bg-[#F9EDF6] text-[#A74A8C] border border-[#DDB9D7] font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
             CHECKED
           </Badge>
         );
@@ -158,7 +158,7 @@ const FlowthroughDispatchDetailPage = () => {
         );
       default:
         return (
-          <Badge className="bg-blue-100 text-blue-800 border border-blue-300 font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
+          <Badge className="bg-[#FDF6FC] text-[#A62E9C] border border-[#EBD5E8] font-black uppercase text-[10px] px-2.5 py-1 rounded-lg">
             PENDING
           </Badge>
         );
@@ -168,8 +168,8 @@ const FlowthroughDispatchDetailPage = () => {
   if (loading && warehouseDetails.length === 0) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
-        <p className="label-bold !text-slate-400">
+        <Loader2 className="h-12 w-12 text-[#A62E9C] animate-spin" />
+        <p className="label-bold !text-[#A74A8C]">
           Loading Warehouse Breakdown...
         </p>
       </div>
@@ -177,22 +177,22 @@ const FlowthroughDispatchDetailPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-6 bg-[#f8fafc]/50 p-4 min-h-full">
+    <div className="flex flex-col gap-6 bg-[#FDF6FC]/50 p-4 min-h-full">
       {/* HEADER SECTION */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white border border-slate-100 shadow-md shadow-slate-200 rounded-3xl w-full">
+      <div className="flex items-center justify-between px-8 py-5 bg-white border border-[#EBD5E8] shadow-md shadow-[#EBD5E8] rounded-3xl w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
-            className="h-12 w-12 rounded-2xl bg-slate-200 text-black shadow-lg shadow-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm active:scale-95"
+            className="h-12 w-12 rounded-2xl bg-[#F9EDF6] text-[#5C2457] shadow-lg shadow-[#EBD5E8] hover:bg-gradient-to-r hover:from-white hover:to-[#A62E9C] hover:text-[#D8B667] transition-all shadow-sm active:scale-95"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <Warehouse className="w-7 h-7 text-blue-500" />
-              <h1 className="text-xl font-black text-slate-900 tracking-tight uppercase">
+              <Warehouse className="w-7 h-7 text-[#A74A8C]" />
+              <h1 className="text-xl font-black text-[#5C2457] tracking-tight uppercase">
                 {whsName}
               </h1>
             </div>
@@ -201,36 +201,36 @@ const FlowthroughDispatchDetailPage = () => {
 
         <div className="flex items-center gap-6 pr-4">
           <div className="flex flex-col items-end">
-            <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">
+            <span className="text-[9px] font-black text-[#A74A8C] uppercase tracking-widest mb-1">
               Carton Boxes
             </span>
             <div className="flex items-center gap-2">
-              <Box className="w-5 h-5 text-blue-500" />
-              <span className="text-xl font-black text-slate-900 tabular-nums">
+              <Box className="w-5 h-5 text-[#A74A8C]" />
+              <span className="text-xl font-black text-[#5C2457] tabular-nums">
                 {cartonGroups.length}
               </span>
             </div>
           </div>
-          <div className="h-10 w-px bg-slate-100" />
+          <div className="h-10 w-px bg-[#EBD5E8]" />
           <div className="flex flex-col items-end">
-            <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">
+            <span className="text-[9px] font-black text-[#A74A8C] uppercase tracking-widest mb-1">
               Unique Items
             </span>
             <div className="flex items-center gap-2">
-              <Package className="w-5 h-5 text-indigo-500" />
-              <span className="text-xl font-black text-slate-900 tabular-nums">
+              <Package className="w-5 h-5 text-[#A62E9C]" />
+              <span className="text-xl font-black text-[#5C2457] tabular-nums">
                 {uniqueItemCount}
               </span>
             </div>
           </div>
-          <div className="h-10 w-px bg-slate-100" />
+          <div className="h-10 w-px bg-[#EBD5E8]" />
           <div className="flex flex-col items-end">
-            <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">
+            <span className="text-[9px] font-black text-[#A74A8C] uppercase tracking-widest mb-1">
               Total Qty
             </span>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-emerald-500" />
-              <span className="text-xl font-black text-slate-900 tabular-nums">
+              <span className="text-xl font-black text-[#5C2457] tabular-nums">
                 {totalQty}
               </span>
             </div>
@@ -241,9 +241,9 @@ const FlowthroughDispatchDetailPage = () => {
       {/* BREAKDOWN CARDS AREA */}
       <div className="flex flex-col gap-6 pr-1 pb-4">
         {cartonGroups.length === 0 ? (
-          <div className="bg-white rounded-3xl p-16 border border-slate-100 text-center flex flex-col items-center justify-center gap-4">
-            <Package className="w-16 h-16 text-slate-300" />
-            <p className="text-lg font-black text-slate-400 uppercase tracking-wider">
+          <div className="bg-white rounded-3xl p-16 border border-[#EBD5E8] text-center flex flex-col items-center justify-center gap-4">
+            <Package className="w-16 h-16 text-[#DDB9D7]" />
+            <p className="text-lg font-black text-[#A74A8C] uppercase tracking-wider">
               No Cartons Dispatched to this Warehouse
             </p>
           </div>
@@ -251,28 +251,28 @@ const FlowthroughDispatchDetailPage = () => {
           cartonGroups.map((group) => (
             <Card
               key={group.barcode}
-              className="border border-slate-100 shadow-md shadow-slate-200 rounded-3xl overflow-hidden bg-white"
+              className="border border-[#EBD5E8] shadow-md shadow-[#EBD5E8] rounded-3xl overflow-hidden bg-white"
             >
-              <div className="bg-slate-50/50 border-b border-slate-100 px-6 py-4 flex items-center justify-between">
+              <div className="bg-[#F9EDF6] border-b border-[#EBD5E8] px-6 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                  <div className="p-2 bg-[#FDF6FC] text-[#A62E9C] rounded-xl">
                     <Box className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">
+                    <h3 className="text-sm font-black text-[#5C2457] uppercase tracking-wider">
                       Box Barcode:{" "}
-                      <span className="text-blue-600 font-mono select-all">
+                      <span className="text-[#A62E9C] font-mono select-all">
                         {group.barcode}
                       </span>
                     </h3>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <Badge className="bg-indigo-50 text-indigo-700 border-indigo-100 font-bold px-3 py-1 text-[11px] rounded-lg">
+                  <Badge className="bg-[#F9EDF6] text-[#A74A8C] border-[#DDB9D7] font-bold px-3 py-1 text-[11px] rounded-lg">
                     {group.uniqueCount}{" "}
                     {group.uniqueCount === 1 ? "Item" : "Items"}
                   </Badge>
-                  <Badge className="bg-emerald-50 text-emerald-700 border-emerald-100 font-bold px-3 py-1 text-[11px] rounded-lg">
+                  <Badge className="bg-[#FDF6FC] text-[#A62E9C] border-[#EBD5E8] font-bold px-3 py-1 text-[11px] rounded-lg">
                     Total Qty: {group.totalQty}
                   </Badge>
                 </div>
@@ -281,7 +281,7 @@ const FlowthroughDispatchDetailPage = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse">
                     <thead>
-                      <tr className="bg-slate-100/50 border-b border-slate-100 text-[10px] font-black text-slate-500 uppercase tracking-wider">
+                      <tr className="bg-[#F9EDF6] border-b border-[#EBD5E8] text-[10px] font-black text-[#A74A8C] uppercase tracking-wider">
                         <th className="px-6 py-3 text-left w-12">SL</th>
                         <th className="px-6 py-3 text-left min-w-[200px]">
                           Item Details
@@ -301,7 +301,7 @@ const FlowthroughDispatchDetailPage = () => {
                         <th className="px-6 py-3 text-center w-24">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#EBD5E8]">
                       {group.items.map((item, idx) => {
                         const itemName =
                           item.ITEM_NAME || item.item_name || "Unknown";
@@ -340,31 +340,31 @@ const FlowthroughDispatchDetailPage = () => {
                         return (
                           <tr
                             key={idx}
-                            className="hover:bg-slate-50/50 transition-colors"
+                            className="hover:bg-[#FDF6FC] transition-colors"
                           >
-                            <td className="px-6 py-4 text-xs font-mono font-bold text-slate-450">
+                            <td className="px-6 py-4 text-xs font-mono font-bold text-[#A74A8C]">
                               {idx + 1}
                             </td>
                             <td className="px-6 py-4">
                               <div className="flex flex-col gap-1.5">
-                                <span className="text-xs font-black text-slate-800 uppercase leading-snug">
+                                <span className="text-xs font-black text-[#5C2457] uppercase leading-snug">
                                   {itemName}
                                 </span>
                                 <div className="flex gap-2 items-center">
                                   <Badge
                                     variant="outline"
-                                    className="text-[9px] font-bold px-1.5 py-0.5 border-slate-200 text-slate-500 rounded bg-slate-50"
+                                    className="text-[9px] font-bold px-1.5 py-0.5 border-[#DDB9D7] text-[#A74A8C] rounded bg-[#F9EDF6]"
                                   >
                                     Code: {itemCode}
                                   </Badge>
-                                  <span className="text-[9px] font-bold text-slate-400 font-mono">
+                                  <span className="text-[9px] font-bold text-[#A74A8C] font-mono">
                                     EAN: {ean}
                                   </span>
                                 </div>
                               </div>
                             </td>
                             <td className="px-4 py-4 text-center">
-                              <span className="text-xs font-black text-slate-600 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
+                              <span className="text-xs font-black text-[#5C2457] bg-[#F9EDF6] px-2.5 py-1.5 rounded-lg border border-[#EBD5E8]">
                                 {reqQty}
                               </span>
                             </td>
@@ -387,34 +387,34 @@ const FlowthroughDispatchDetailPage = () => {
                               </div>
                             </td>
                             <td className="px-6 py-4">
-                              <div className="flex flex-col gap-1 bg-sky-50/30 border border-sky-100 p-2 rounded-xl">
+                              <div className="flex flex-col gap-1 bg-[#F9EDF6]/50 border border-[#EBD5E8] p-2 rounded-xl">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-[10px] font-black text-sky-850 uppercase bg-sky-100 px-1.5 py-0.5 rounded">
+                                  <span className="text-[10px] font-black text-[#A74A8C] uppercase bg-[#EBD5E8] px-1.5 py-0.5 rounded">
                                     Qty: {checkQty}
                                   </span>
                                   <span
-                                    className="text-[10px] font-bold text-sky-750 truncate max-w-[100px]"
+                                    className="text-[10px] font-bold text-[#A74A8C] truncate max-w-[100px]"
                                     title={checkSign}
                                   >
                                     👤 {checkSign}
                                   </span>
                                 </div>
-                                <span className="text-[9px] font-mono text-sky-600">
+                                <span className="text-[9px] font-mono text-[#A74A8C]">
                                   {checkTime}
                                 </span>
                               </div>
                             </td>
                             <td className="px-6 py-4">
-                              <div className="flex flex-col gap-1 bg-purple-50/30 border border-purple-100 p-2 rounded-xl">
+                              <div className="flex flex-col gap-1 bg-[#FDF6FC] border border-[#EBD5E8] p-2 rounded-xl">
                                 <div className="flex items-center gap-1.5">
                                   <span
-                                    className="text-[10px] font-bold text-purple-750 truncate max-w-[140px]"
+                                    className="text-[10px] font-bold text-[#A62E9C] truncate max-w-[140px]"
                                     title={dispatchSign}
                                   >
                                     👤 {dispatchSign}
                                   </span>
                                 </div>
-                                <span className="text-[9px] font-mono text-purple-600">
+                                <span className="text-[9px] font-mono text-[#A74A8C]">
                                   {dispatchTime}
                                 </span>
                               </div>

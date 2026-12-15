@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui";
@@ -137,14 +138,14 @@ export const HSTMaster = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-700">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border-1 border-slate-200 shadow-lg shadow-slate-300">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#DDB9D7] shadow-lg shadow-[#A74A8C]/10">
         <div className="relative group flex-1 max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A74A8C] group-focus-within:text-[#A62E9C] transition-colors" />
           <Input
             placeholder="Search By Device Name ..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-11 pr-6 h-14 w-full rounded-2xl bg-white border-2 border-slate-200 shadow-md shadow-slate-200 text-slate-800"
+            className="pl-11 pr-6 h-14 w-full rounded-2xl bg-white border-2 border-[#DDB9D7] shadow-md shadow-[#A74A8C]/10 text-[#A62E9C] placeholder:text-[#A74A8C]/60 focus-visible:ring-[#A62E9C]"
           />
         </div>
 
@@ -153,7 +154,7 @@ export const HSTMaster = () => {
             variant="ghost"
             onClick={handleRefresh}
             disabled={loading}
-            className="h-14 px-6 rounded-2xl bg-white border-2 border-slate-100 text-slate-500 hover:text-blue-600 hover:border-blue-200 transition-all shadow-md group flex items-center gap-2 font-black text-[10px] uppercase tracking-widest"
+            className="h-14 px-6 rounded-2xl bg-white border-2 border-[#DDB9D7] text-[#A74A8C] hover:text-[#A62E9C] hover:border-[#A74A8C] hover:bg-[#F9EDF6] transition-all shadow-md group flex items-center gap-2 font-black text-[10px] uppercase tracking-widest"
           >
             <RefreshCw
               className={`h-4 w-4 ${loading ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-500"}`}
@@ -163,48 +164,48 @@ export const HSTMaster = () => {
 
           <Button
             onClick={handleAdd}
-            className="h-14 px-8 rounded-2xl bg-blue-600 hover:bg-blue-700 font-black text-white flex items-center gap-3 transition-all active:scale-95 text-sm uppercase tracking-widest"
+            className="h-14 px-8 rounded-2xl bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] font-black text-[#D8B667] border border-[#DDB9D7] flex items-center gap-3 transition-all active:scale-95 text-sm uppercase tracking-widest shadow-md shadow-[#A62E9C]/15"
           >
             <Plus className="h-5 w-5" /> Create Device
           </Button>
         </div>
       </div>
 
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white relative">
+      <Card className="border border-[#DDB9D7] shadow-lg shadow-[#A74A8C]/10 rounded-2xl overflow-hidden bg-white relative">
         {loading && (
           <div className="absolute inset-0 bg-white/60 flex items-center justify-center z-20 backdrop-blur-[1px]">
-            <Loader2 className="h-8 w-8 text-blue-600 animate-spin" />
+            <Loader2 className="h-8 w-8 text-[#A62E9C] animate-spin" />
           </div>
         )}
         <CardContent className="p-0 overflow-x-auto">
           <Table className="min-w-[1000px]">
             <TableHeader>
-              <TableRow className="bg-slate-100 hover:bg-slate-100 border-b border-slate-300">
-                <TableHead className="px-6 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest">
+              <TableRow className="bg-[#F9EDF6] hover:bg-[#F9EDF6] border-b border-[#DDB9D7]">
+                <TableHead className="px-6 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                   {config.strings.table.slNo}
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                   {config.strings.table.deviceId}
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                   {config.strings.table.deviceName}
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                   {config.strings.table.brandName}
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                   Type
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest">
                   Zone
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest text-center">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest text-center">
                   Incharge
                 </TableHead>
-                <TableHead className="px-4 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest text-center">
+                <TableHead className="px-4 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest text-center">
                   Section
                 </TableHead>
-                <TableHead className="px-6 py-5 text-[10px] font-black text-slate-900 uppercase tracking-widest text-right">
+                <TableHead className="px-6 py-5 text-[10px] font-black text-[#A62E9C] uppercase tracking-widest text-right">
                   Actions
                 </TableHead>
               </TableRow>
@@ -214,35 +215,35 @@ export const HSTMaster = () => {
                 return (
                   <TableRow
                     key={d.id}
-                    className="border-b border-slate-50 hover:bg-blue-50/30 transition-colors group"
+                    className="border-b border-[#F0DDED] hover:bg-[#FDF6FC] transition-colors group"
                   >
-                    <TableCell className="px-6 py-4 text-sm font-black text-slate-700">
+                    <TableCell className="px-6 py-4 text-sm font-black text-[#A74A8C]">
                       {(page - 1) * PAGE_SIZE + index + 1}
                     </TableCell>
-                    <TableCell className="px-4 py-4 font-bold text-slate-900 text-sm font-mono">
+                    <TableCell className="px-4 py-4 font-bold text-[#A62E9C] text-sm font-mono">
                       {d.deviceId || "-"}
                     </TableCell>
-                    <TableCell className="px-4 py-4 font-black text-slate-900 text-sm">
+                    <TableCell className="px-4 py-4 font-black text-[#A62E9C] text-sm">
                       {d.deviceName || "-"}
                     </TableCell>
-                    <TableCell className="px-4 py-4 text-sm font-bold text-slate-500 uppercase">
+                    <TableCell className="px-4 py-4 text-sm font-bold text-[#A74A8C] uppercase">
                       {d.brandName || "-"}
                     </TableCell>
                     <TableCell className="px-4 py-4">
                       <div className="flex items-center gap-2">
-                        <Smartphone className="h-4 w-4 text-slate-500" />
-                        <span className="text-sm font-bold text-slate-700 uppercase">
+                        <Smartphone className="h-4 w-4 text-[#A74A8C]" />
+                        <span className="text-sm font-bold text-[#A62E9C] uppercase">
                           {d.deviceType}
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="px-4 py-4 text-sm font-bold text-slate-700">
+                    <TableCell className="px-4 py-4 text-sm font-bold text-[#A62E9C]">
                       {d.locations}
                     </TableCell>
-                    <TableCell className="px-4 py-4 text-sm font-bold text-center text-slate-700">
+                    <TableCell className="px-4 py-4 text-sm font-bold text-center text-[#A62E9C]">
                       {d.incharge}
                     </TableCell>
-                    <TableCell className="px-4 py-4 text-sm font-bold text-center text-slate-700">
+                    <TableCell className="px-4 py-4 text-sm font-bold text-center text-[#A62E9C]">
                       {d.section}
                     </TableCell>
                     <TableCell className="px-6 py-4 text-right">
@@ -250,7 +251,7 @@ export const HSTMaster = () => {
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-9 w-9 rounded-xl bg-slate-100 border-2 border-slate-100 shadow-md shadow-blue-300 text-slate-800 hover:bg-orange-500 hover:text-white transition-all shadow-sm"
+                          className="h-9 w-9 rounded-xl bg-[#F9EDF6] border-2 border-[#DDB9D7] shadow-md shadow-[#A74A8C]/10 text-[#A62E9C] hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm"
                           onClick={() => handleEdit(d)}
                         >
                           <Pencil className="h-4 w-4" />
@@ -260,32 +261,32 @@ export const HSTMaster = () => {
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="h-9 w-9 rounded-xl bg-slate-100 border-2 border-slate-100 shadow-md shadow-blue-300 text-slate-800 hover:bg-red-600 hover:text-white transition-all shadow-sm"
+                              className="h-9 w-9 rounded-xl bg-[#F9EDF6] border-2 border-[#DDB9D7] shadow-md shadow-[#A74A8C]/10 text-[#A62E9C] hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           </AlertDialogTrigger>
-                          <AlertDialogContent className="rounded-[2.5rem] border-0 shadow-2xl p-0 overflow-hidden bg-white">
-                            <div className="bg-rose-600 py-10 flex flex-col items-center justify-center text-white gap-2">
+                          <AlertDialogContent className="rounded-[2.5rem] border border-[#DDB9D7] shadow-2xl p-0 overflow-hidden bg-white">
+                            <div className="bg-gradient-to-r from-[#A74A8C] to-[#A62E9C] py-10 flex flex-col items-center justify-center text-[#D8B667] gap-2">
                               <Trash2 className="h-12 w-12" />
                               <AlertDialogTitle className="text-2xl font-black uppercase tracking-tighter">
                                 De-provision Device
                               </AlertDialogTitle>
                             </div>
                             <div className="p-10 space-y-8">
-                              <AlertDialogDescription className="text-center font-black text-slate-500 text-sm leading-relaxed">
+                              <AlertDialogDescription className="text-center font-black text-[#A74A8C] text-sm leading-relaxed">
                                 Are you sure you want to remove{" "}
-                                <span className="text-slate-900 underline">
+                                <span className="text-[#A62E9C] underline">
                                   {d.deviceId}
                                 </span>{" "}
                                 from the network? This action cannot be undone.
                               </AlertDialogDescription>
                               <div className="flex gap-4">
-                                <AlertDialogCancel className="flex-1 h-14 rounded-2xl border-slate-200 text-slate-400 font-black uppercase tracking-widest text-[10px]">
+                                <AlertDialogCancel className="flex-1 h-14 rounded-2xl border-[#DDB9D7] text-[#A74A8C] font-black uppercase tracking-widest text-[10px] hover:bg-[#F9EDF6]">
                                   Abort
                                 </AlertDialogCancel>
                                 <AlertDialogAction
-                                  className="flex-1 h-14 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black uppercase tracking-widest text-[10px] shadow-lg shadow-rose-100"
+                                  className="flex-1 h-14 rounded-2xl bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] text-[#D8B667] font-black uppercase tracking-widest text-[10px] shadow-lg shadow-[#A62E9C]/15 border border-[#DDB9D7]"
                                   onClick={() => handleDelete(d.id)}
                                 >
                                   Confirm Removal
@@ -302,12 +303,12 @@ export const HSTMaster = () => {
             </TableBody>
           </Table>
         </CardContent>
-        <div className="p-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3 bg-blue-600 px-5 py-2.5 rounded-2xl border border-blue-500/20 shadow-lg shadow-blue-100">
-            <span className="text-[10px] font-black text-white uppercase tracking-[0.2em] whitespace-nowrap">
+        <div className="p-8 border-t border-[#F0DDED] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3 bg-gradient-to-r from-[#A74A8C] to-[#A62E9C] px-5 py-2.5 rounded-2xl border border-[#DDB9D7] shadow-lg shadow-[#A74A8C]/15">
+            <span className="text-[10px] font-black text-[#D8B667] uppercase tracking-[0.2em] whitespace-nowrap">
               Total Devices
             </span>
-            <span className="h-4 w-[2px] bg-blue-400/50 rounded-full mx-1" />
+            <span className="h-4 w-[2px] bg-[#D8B667]/50 rounded-full mx-1" />
             <span className="text-sm font-black text-white tabular-nums">
               {totalCount}
             </span>
@@ -316,19 +317,19 @@ export const HSTMaster = () => {
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
-              className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+              className="h-12 w-12 rounded-2xl border-2 border-[#DDB9D7] bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-[#F9EDF6] hover:border-[#A74A8C]"
               disabled={page === 1 || loading}
               onClick={() => setPage(1)}
             >
-              <ChevronsLeft className="icon-sm text-slate-600" />
+              <ChevronsLeft className="icon-sm text-[#A62E9C]" />
             </Button>
             <Button
               variant="outline"
-              className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+              className="h-12 w-12 rounded-2xl border-2 border-[#DDB9D7] bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-[#F9EDF6] hover:border-[#A74A8C]"
               disabled={page === 1 || loading}
               onClick={() => setPage((p) => p - 1)}
             >
-              <ChevronLeft className="h-6 w-6 text-slate-600" />
+              <ChevronLeft className="h-6 w-6 text-[#A62E9C]" />
             </Button>
             <div className="flex items-center gap-2 px-4">
               {Array.from(
@@ -340,7 +341,7 @@ export const HSTMaster = () => {
                     <Button
                       key={p}
                       variant={page === p ? "default" : "ghost"}
-                      className={`h-10 w-10 rounded-xl font-black text-xs ${page === p ? "bg-blue-600 text-white shadow-md shadow-blue-100" : "text-slate-400 hover:text-slate-900"}`}
+                      className={`h-10 w-10 rounded-xl font-black text-xs ${page === p ? "bg-[#A74A8C] hover:bg-[#A62E9C] text-[#D8B667] shadow-md shadow-[#A74A8C]/20" : "text-[#A74A8C] hover:bg-[#F9EDF6] hover:text-[#A62E9C]"}`}
                       onClick={() => setPage(p)}
                     >
                       {p}
@@ -351,19 +352,19 @@ export const HSTMaster = () => {
             </div>
             <Button
               variant="outline"
-              className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+              className="h-12 w-12 rounded-2xl border-2 border-[#DDB9D7] bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-[#F9EDF6] hover:border-[#A74A8C]"
               disabled={page === totalPages || loading}
               onClick={() => setPage((p) => p + 1)}
             >
-              <ChevronRight className="h-6 w-6 text-slate-600" />
+              <ChevronRight className="h-6 w-6 text-[#A62E9C]" />
             </Button>
             <Button
               variant="outline"
-              className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+              className="h-12 w-12 rounded-2xl border-2 border-[#DDB9D7] bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-[#F9EDF6] hover:border-[#A74A8C]"
               disabled={page === totalPages || loading}
               onClick={() => setPage(totalPages)}
             >
-              <ChevronsRight className="icon-sm text-slate-600" />
+              <ChevronsRight className="icon-sm text-[#A62E9C]" />
             </Button>
           </div>
         </div>

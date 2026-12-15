@@ -1,3 +1,4 @@
+
 import {
   handleFetchGins,
   handleDeleteGinHeader,
@@ -135,17 +136,17 @@ const GinHeaderListPage = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500 pb-10">
-      <Card className="border border-slate-100 p-4 shadow-[0_0_25px_rgba(0,0,0,0.06),0_10px_20px_rgba(0,0,0,0.04)] rounded-[32px] overflow-hidden bg-white">
-        <CardHeader className="p-5 border-b border-slate-100/50 flex flex-col gap-4">
+      <Card className="border border-[#A74A8C]/15 p-4 shadow-[0_0_25px_rgba(167,74,140,0.08),0_10px_20px_rgba(167,74,140,0.05)] rounded-[32px] overflow-hidden bg-white">
+        <CardHeader className="p-5 border-b border-[#A74A8C]/15 flex flex-col gap-4">
           <div className="flex items-center justify-between w-full">
             <div className="flex items-center gap-4">
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => navigate(-1)}
-                className="rounded-xl border border-slate-200 shadow-md shadow-slate-300 hover:bg-slate-50 hover:shadow-slate-400"
+                className="rounded-xl border border-[#A74A8C]/20 shadow-md shadow-[#A74A8C]/10 hover:bg-[#A74A8C]/10 hover:shadow-[#A74A8C]/20"
               >
-                <ChevronLeft className="w-5 h-5 text-slate-600" />
+                <ChevronLeft className="w-5 h-5 text-[#A74A8C]" />
               </Button>
               <div>
                 <h1 className="text-xl font-black text-slate-900 uppercase tracking-tight">
@@ -159,7 +160,7 @@ const GinHeaderListPage = () => {
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
-                className="rounded-2xl border-indigo-100 hover:bg-indigo-50 transition-all font-black gap-3 h-12 px-8 bg-white shadow-sm hover:shadow-indigo-100/50 active:scale-95 text-indigo-600 uppercase tracking-widest text-xs"
+                className="rounded-2xl border-[#A74A8C]/30 hover:bg-[#A74A8C]/10 transition-all font-black gap-3 h-12 px-8 bg-white shadow-sm hover:shadow-[#A74A8C]/10 active:scale-95 text-[#A74A8C] uppercase tracking-widest text-xs"
                 onClick={() =>
                   dispatch(
                     handleFetchGins({
@@ -178,10 +179,10 @@ const GinHeaderListPage = () => {
             </div>
           </div>
         </CardHeader>
-        <CardContent className="p-0 overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200">
+        <CardContent className="p-0 overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#A74A8C]/10 hover:scrollbar-thumb-[#A74A8C]/30">
           <table className="w-full border-collapse min-w-[900px]">
             <thead>
-              <tr className="bg-slate-100">
+              <tr className="bg-[#A74A8C]/10">
                 <th className="px-6 py-6 text-left text-[11px] font-black text-slate-600/80 uppercase tracking-widest whitespace-nowrap">
                   SL NO
                 </th>
@@ -210,7 +211,7 @@ const GinHeaderListPage = () => {
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center">
                     <div className="flex flex-col items-center justify-center gap-4">
-                      <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+                      <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
                       <p className="label-bold !text-slate-400">
                         Loading Headers...
                       </p>
@@ -221,7 +222,7 @@ const GinHeaderListPage = () => {
                 paginatedHeaders.map((header, idx) => (
                   <tr
                     key={header.id}
-                    className="hover:bg-blue-50/50 transition-all duration-300 group cursor-pointer border-b border-slate-100 last:border-0"
+                    className="hover:bg-[#A74A8C]/5 transition-all duration-300 group cursor-pointer border-b border-[#A74A8C]/10 last:border-0"
                     onClick={() =>
                       navigate(`/transactions/gin/view/${type}/${header.id}`)
                     }
@@ -235,20 +236,20 @@ const GinHeaderListPage = () => {
                       </span>
                     </td>
                     <td className="px-6 py-6">
-                      <Badge className="bg-blue-600 text-white font-black text-[10px] px-3 py-1 rounded-lg shadow-sm shadow-blue-100">
+                      <Badge className="bg-[#A74A8C] text-white font-black text-[10px] px-3 py-1 rounded-lg shadow-sm shadow-[#A74A8C]/20">
                         {header.grpo_docentry || "N/A"}
                       </Badge>
                     </td>
                     <td className="px-6 py-6">
                       <div className="flex items-center gap-1.5">
-                        <User className="w-3 h-3 text-slate-400" />
+                        <User className="w-3 h-3 text-[#A74A8C]" />
                         <span className="text-[11px] font-black text-slate-600 uppercase tracking-widest">
                           {header.created_by || "System"}
                         </span>
                       </div>
                     </td>
                     <td className="px-6 py-6">
-                      <div className="flex items-center gap-1.5 text-indigo-500">
+                      <div className="flex items-center gap-1.5 text-[#A74A8C]">
                         <Calendar className="w-3 h-3" />
                         <span className="text-[11px] font-black uppercase tracking-tight">
                           {formatDate(header.sync_date)}
@@ -257,7 +258,7 @@ const GinHeaderListPage = () => {
                     </td>
                     <td className="px-6 py-6">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] text-slate-800 tracking-widest bg-slate-100 px-2 py-0.5 rounded shadow-sm shadow-slate-100/50">
+                        <span className="text-[11px] text-slate-800 tracking-widest bg-[#A74A8C]/5 px-2 py-0.5 rounded shadow-sm shadow-[#A74A8C]/5">
                           {formatTime(header.sync_date)}
                         </span>
                       </div>
@@ -267,7 +268,7 @@ const GinHeaderListPage = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-9 w-9 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-sm shadow-blue-100 active:scale-95"
+                          className="h-9 w-9 rounded-xl bg-[#A74A8C]/10 text-[#A74A8C] hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm shadow-[#A74A8C]/10 active:scale-95"
                           onClick={(e) => {
                             e.stopPropagation();
                             navigate(`/transactions/gin/edit/${header.id}`);
@@ -306,9 +307,9 @@ const GinHeaderListPage = () => {
           </table>
 
           {/* Pagination Footer */}
-          <div className="p-6 border-t border-indigo-50/50 flex flex-col md:flex-row items-center justify-between gap-6 bg-indigo-50/10">
+          <div className="p-6 border-t border-[#A74A8C]/15 flex flex-col md:flex-row items-center justify-between gap-6 bg-[#A74A8C]/5">
             <div className="flex items-center gap-3">
-              <Badge className="h-10 px-6 rounded-2xl border-blue-200 bg-blue-600 text-white font-black uppercase text-[11px] tracking-widest shadow-xl shadow-blue-100 flex items-center gap-2">
+              <Badge className="h-10 px-6 rounded-2xl border-[#A74A8C]/30 bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] font-black uppercase text-[11px] tracking-widest shadow-xl shadow-[#A74A8C]/10 flex items-center gap-2">
                 <ClipboardCheck className="w-4 h-4" />
                 TOTAL HEADERS: {filteredHeaders.length}
               </Badge>
@@ -320,7 +321,7 @@ const GinHeaderListPage = () => {
                 size="sm"
                 disabled={page === 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="h-10 px-5 rounded-2xl border-indigo-100 bg-white hover:bg-indigo-50 font-black uppercase text-[10px] tracking-widest gap-2 transition-all active:scale-95 disabled:opacity-30 text-indigo-600"
+                className="h-10 px-5 rounded-2xl border-[#A74A8C]/25 bg-white hover:bg-[#A74A8C]/10 font-black uppercase text-[10px] tracking-widest gap-2 transition-all active:scale-95 disabled:opacity-30 text-[#A74A8C]"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Prev
@@ -334,7 +335,7 @@ const GinHeaderListPage = () => {
                       key={i}
                       variant={page === i + 1 ? "default" : "ghost"}
                       size="icon"
-                      className={`w-10 h-10 rounded-2xl font-black text-xs ${page === i + 1 ? "bg-indigo-600 text-white shadow-xl shadow-indigo-100" : "text-indigo-900/40 hover:bg-white hover:text-indigo-600 hover:shadow-sm"}`}
+                      className={`w-10 h-10 rounded-2xl font-black text-xs ${page === i + 1 ? "bg-[#A74A8C] text-white shadow-xl shadow-[#A74A8C]/20" : "text-[#A74A8C]/50 hover:bg-white hover:text-[#A74A8C] hover:shadow-sm"}`}
                       onClick={() => setPage(i + 1)}
                     >
                       {i + 1}
@@ -347,7 +348,7 @@ const GinHeaderListPage = () => {
                 size="sm"
                 disabled={page * PAGE_SIZE >= filteredHeaders.length}
                 onClick={() => setPage((p) => p + 1)}
-                className="h-10 px-5 rounded-2xl border-indigo-100 bg-white hover:bg-indigo-50 font-black uppercase text-[10px] tracking-widest gap-2 transition-all active:scale-95 disabled:opacity-30 text-indigo-600"
+                className="h-10 px-5 rounded-2xl border-[#A74A8C]/25 bg-white hover:bg-[#A74A8C]/10 font-black uppercase text-[10px] tracking-widest gap-2 transition-all active:scale-95 disabled:opacity-30 text-[#A74A8C]"
               >
                 Next
                 <ChevronRight className="w-4 h-4" />
@@ -379,7 +380,7 @@ const GinHeaderListPage = () => {
             >
               Confirm Deletion
             </Button>
-            <AlertDialogCancel className="h-14 rounded-2xl border-slate-200 text-slate-400 uppercase font-black text-[10px] tracking-widest w-full mt-0 hover:bg-slate-50 transition-all active:scale-95">
+            <AlertDialogCancel className="h-14 rounded-2xl border-[#A74A8C]/20 text-[#A74A8C] uppercase font-black text-[10px] tracking-widest w-full mt-0 hover:bg-[#A74A8C]/5 transition-all active:scale-95">
               Cancel
             </AlertDialogCancel>
           </AlertDialogFooter>

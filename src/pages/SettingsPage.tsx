@@ -20,13 +20,13 @@ const PasswordInput = ({ label, value, onChange, placeholder, error }: any) => {
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className={`h-11 rounded-xl bg-slate-50/50 focus:bg-white transition-all pr-10 ${error ? "border-rose-300 bg-rose-50/30 focus-visible:ring-rose-200" : "border-slate-200"}`}
+          className={`h-11 rounded-xl bg-[#F9EDF6]/50 focus:bg-white transition-all pr-10 ${error ? "border-rose-300 bg-rose-50/30 focus-visible:ring-rose-200" : "border-[#EBD5E8] focus-visible:ring-[#DDB9D7]"}`}
         />
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 text-slate-400 shadow-lg shadow-slate-300 hover:text-slate-600 hover:bg-slate-100/50 rounded-lg"
+          className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 text-[#A74A8C] shadow-lg shadow-[#EBD5E8] hover:text-[#5C2457] hover:bg-[#F9EDF6] rounded-lg"
           onClick={() => setShow(!show)}
           tabIndex={-1}
         >
@@ -84,9 +84,9 @@ const SettingsPage = () => {
             variant="ghost"
             size="icon"
             onClick={() => navigate("/dashboard")}
-            className="rounded-full hover:bg-slate-100 h-10 w-10 transition-all border border-slate-100 bg-white shrink-0 shadow-sm"
+            className="rounded-full hover:bg-[#F9EDF6] h-10 w-10 transition-all border border-[#EBD5E8] bg-white shrink-0 shadow-sm"
           >
-            <ChevronLeft className="h-5 w-5 text-slate-600" />
+            <ChevronLeft className="h-5 w-5 text-[#A74A8C]" />
           </Button>
           <div>
             <h1 className="heading-section">Settings</h1>
@@ -95,9 +95,9 @@ const SettingsPage = () => {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-4 bg-white px-5 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+        <div className="flex items-center gap-4 bg-white px-5 py-2.5 rounded-xl border border-[#EBD5E8] shadow-sm">
           <div className="text-right flex flex-col justify-center">
-            <Label className="text-[13px] font-black text-slate-700 leading-none">
+            <Label className="text-[13px] font-black text-[#5C2457] leading-none">
               System Theme
             </Label>
             <p className="caption-small !text-[9px] mt-1">Dark Mode (Auto)</p>
@@ -105,15 +105,15 @@ const SettingsPage = () => {
           <Switch
             checked
             disabled
-            className="data-[state=checked]:bg-slate-900"
+            className="data-[state=checked]:bg-[#A74A8C]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-        <Card className="border-0 shadow-md rounded-2xl overflow-hidden h-full flex flex-col">
-          <CardHeader className="bg-slate-50 border-b border-slate-100 py-4">
-            <CardTitle className="text-sm font-black text-slate-800 uppercase tracking-widest">
+        <Card className="border border-[#EBD5E8] shadow-md rounded-2xl overflow-hidden h-full flex flex-col">
+          <CardHeader className="bg-[#F9EDF6] border-b border-[#EBD5E8] py-4">
+            <CardTitle className="text-sm font-black text-[#5C2457] uppercase tracking-widest">
               General Configuration
             </CardTitle>
           </CardHeader>
@@ -122,21 +122,21 @@ const SettingsPage = () => {
               <Label className="caption-small">Company Name</Label>
               <Input
                 defaultValue="WMS Pro Corp"
-                className="h-11 rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white transition-all font-semibold text-slate-700"
+                className="h-11 rounded-xl border-[#EBD5E8] bg-[#F9EDF6]/50 focus:bg-white focus-visible:ring-[#DDB9D7] transition-all font-semibold text-[#5C2457]"
               />
             </div>
             <div className="space-y-2">
               <Label className="caption-small">Default Warehouse</Label>
               <Input
                 defaultValue="WH-01"
-                className="h-11 rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white transition-all font-semibold text-slate-700"
+                className="h-11 rounded-xl border-[#EBD5E8] bg-[#F9EDF6]/50 focus:bg-white focus-visible:ring-[#DDB9D7] transition-all font-semibold text-[#5C2457]"
               />
             </div>
-            <div className="pt-4 mt-auto border-t border-slate-100 flex justify-end">
+            <div className="pt-4 mt-auto border-t border-[#EBD5E8] flex justify-end">
               <Button
                 onClick={() => toast.success("General settings saved")}
                 variant="outline"
-                className="font-bold rounded-xl px-6 h-10 border-slate-200 text-slate-600 hover:text-slate-900 w-full sm:w-auto"
+                className="font-bold rounded-xl px-6 h-10 border-[#DDB9D7] text-[#A74A8C] hover:text-[#5C2457] hover:bg-[#F9EDF6] w-full sm:w-auto"
               >
                 Update General
               </Button>
@@ -144,9 +144,9 @@ const SettingsPage = () => {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl overflow-hidden h-full flex flex-col">
-          <CardHeader className="bg-slate-50 border-b border-slate-100 py-4">
-            <CardTitle className="text-sm font-black text-slate-800 uppercase tracking-widest">
+        <Card className="border border-[#EBD5E8] shadow-md rounded-2xl overflow-hidden h-full flex flex-col">
+          <CardHeader className="bg-[#F9EDF6] border-b border-[#EBD5E8] py-4">
+            <CardTitle className="text-sm font-black text-[#5C2457] uppercase tracking-widest">
               Security Config: Update
             </CardTitle>
           </CardHeader>
@@ -174,7 +174,7 @@ const SettingsPage = () => {
               <Button
                 onClick={handlePasswordUpdate}
                 disabled={!!confirmError || !passwords.confirm}
-                className="w-full bg-blue-600 hover:bg-blue-700 font-bold h-11 rounded-xl shadow-lg shadow-blue-100 transition-all active:scale-[0.98] disabled:opacity-50"
+                className="w-full bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] text-[#D8B667] font-bold h-11 rounded-xl shadow-lg shadow-[#EBD5E8] transition-all active:scale-[0.98] disabled:opacity-50"
               >
                 Update Password
               </Button>

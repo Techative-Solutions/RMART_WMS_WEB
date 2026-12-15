@@ -14,6 +14,7 @@ interface FetchParams {
   warehouseid?: number;
 }
 
+
 export const handleFetchAllItems = (params?: FetchParams) => async (dispatch: AppDispatch) => {
   try {
     dispatch(itemLoadStart());
@@ -32,24 +33,50 @@ export const handleFetchAllItems = (params?: FetchParams) => async (dispatch: Ap
       queryParams.append('search', params.search);
     }
 
-    const response = await api.get(`${API_ENDPOINTS.MASTERS.ITEMS.ALL}?${queryParams.toString()}`);
+    const response = await api.get(
+      `${API_ENDPOINTS.MASTERS.ITEMS.ALL}?${queryParams.toString()}`
+    );
 
     if (response.data.status) {
       const respData = response.data.data;
-      dispatch(itemLoadSuccess({
-        data: respData.items || [],
-        total: respData.total || 0
+
+      // Convert uppercase API properties into frontend properties
+      const mappedItems: ItemDTO[] = (respData?.items || []).map((item: any) => ({
+        ...item,
+        id: item.id ?? item.ID,
+        warehouse_id: item.warehouse_id ?? item.WAREHOUSE_ID,
+        item_code: item.item_code ?? item.ITEM_CODE ?? "",
+        item_description: item.item_description ?? item.ITEM_DESCRIPTION ?? "",
+        batch_number: item.batch_number ?? item.BATCH_NUMBER ?? "",
+        ean_barcode: item.ean_barcode ?? item.EAN_BARCODE ?? "",
+        open_quantity: item.open_quantity ?? item.OPEN_QUANTITY ?? 0,
+        current_quantity: item.current_quantity ?? item.CURRENT_QUANTITY ?? 0,
       }));
+
+      console.log("MAPPED ITEMS:", mappedItems);
+
+      dispatch(itemLoadSuccess({
+        data: mappedItems,
+        total: respData?.total ?? 0
+      }));
+
       return true;
     } else {
-      dispatch(itemLoadFailure(response.data.message || "Failed to retrieve items"));
+      dispatch(itemLoadFailure(
+        response.data.message || "Failed to retrieve items"
+      ));
       return false;
     }
   } catch (err: any) {
-    dispatch(itemLoadFailure(err.message || "Error fetching item data"));
+    console.error("ITEM FETCH ERROR:", err);
+
+    dispatch(itemLoadFailure(
+      err.message || "Error fetching item data"
+    ));
     return false;
   }
 };
+
 
 export const handleFetchItemDetailsByCode = (itemCode: string) => async (dispatch: AppDispatch) => {
   try {

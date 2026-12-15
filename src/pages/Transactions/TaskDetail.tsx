@@ -57,8 +57,8 @@ const TaskDetail = () => {
   if (loading) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
-        <p className="label-bold !text-slate-400">
+        <Loader2 className="h-12 w-12 text-[#A62E9C] animate-spin" />
+        <p className="label-bold !text-[#A74A8C]">
           Loading Transaction Details...
         </p>
       </div>
@@ -141,11 +141,11 @@ const TaskDetail = () => {
         <Button
           variant="outline"
           size="sm"
-          className="h-10 px-6 rounded-lg bg-white shadow-sm border-slate-200 font-bold text-slate-900 hover:bg-slate-50"
+          className="h-10 px-6 rounded-lg bg-white shadow-sm border-[#DDB9D7] font-bold text-[#5C2457] hover:bg-[#F9EDF6] hover:border-[#A74A8C]"
           onClick={() => navigate(-1)}
         >
           <div className="flex items-center gap-2">
-            <ArrowLeft className="h-4 w-4" /> Back
+            <ArrowLeft className="h-4 w-4 text-[#A74A8C]" /> Back
           </div>
         </Button>
       </div>
@@ -153,14 +153,14 @@ const TaskDetail = () => {
       {/* Primary Info Strip */}
       <div className="flex flex-wrap items-center justify-between gap-6 px-2">
         <div className="flex items-center gap-2 text-left">
-          <span className="text-[15px] font-black text-slate-900">Type:</span>
+          <span className="text-[15px] font-black text-[#5C2457]">Type:</span>
           <Badge
             className={`label-bold !tracking-wide px-4 py-1.5 rounded-xl border transition-all hover:scale-105 duration-300 ${
               activeItem?.putaway_type === 1 || reqType === "inward"
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200/50 shadow-sm hover:bg-blue-500 hover:text-white shadow-emerald-100/50"
+                ? "bg-[#F9EDF6] text-[#A74A8C] border-[#DDB9D7] shadow-sm hover:bg-[#A74A8C] hover:text-white shadow-[#EBD5E8]/50"
                 : activeItem?.putaway_type === 2 || reqType === "outward"
-                  ? "bg-blue-50 text-blue-700 border-blue-200/50 shadow-sm hover:bg-blue-500 hover:text-white shadow-blue-100/50"
-                  : "bg-slate-50 text-slate-700 hover:bg-blue-500 hover:text-white border-slate-200/50"
+                  ? "bg-[#FDF6FC] text-[#A62E9C] border-[#EBD5E8] shadow-sm hover:bg-[#A62E9C] hover:text-white shadow-[#EBD5E8]/50"
+                  : "bg-[#F9EDF6] text-[#5C2457] hover:bg-[#A74A8C] hover:text-white border-[#DDB9D7]"
             }`}
           >
             {isDispatch
@@ -177,10 +177,10 @@ const TaskDetail = () => {
           </Badge>
         </div>
         <div className="flex items-center gap-2 text-left">
-          <span className="text-[15px] font-black text-slate-900">
+          <span className="text-[15px] font-black text-[#5C2457]">
             {isDispatch ? "Doc Num:" : "Created At:"}
           </span>
-          <span className="text-[15px] font-bold text-slate-500">
+          <span className="text-[15px] font-bold text-[#A74A8C]">
             {activeItem?.docnum ||
               activeItem?.inwardheader?.docnum ||
               activeItem?.outwardheader?.docnum ||
@@ -188,10 +188,10 @@ const TaskDetail = () => {
           </span>
         </div>
         <div className="flex items-center gap-2 text-left">
-          <span className="text-[15px] font-black text-slate-900">
+          <span className="text-[15px] font-black text-[#5C2457]">
             {isDispatch ? "Branch/Warehouse:" : "Facility/User:"}
           </span>
-          <span className="text-[15px] font-bold text-slate-500">
+          <span className="text-[15px] font-bold text-[#A74A8C]">
             {isDispatch
               ? `${activeItem?.branchname} (${activeItem?.whscode})`
               : `${activeItem?.whscode || "Main"} / ${activeItem?.cardname || "Admin"}`}
@@ -200,64 +200,64 @@ const TaskDetail = () => {
       </div>
 
       {/* Tabs Layout */}
-      <Card className="border shadow-sm rounded-3xl overflow-hidden bg-white mt-4">
+      <Card className="border border-[#EBD5E8] shadow-sm rounded-3xl overflow-hidden bg-white mt-4">
         <CardContent className="p-0">
-          <div className="flex border-b border-slate-100">
-            <button className="px-8 py-4 text-sm font-black text-slate-900 border-b-2 border-slate-900 transition-all">
+          <div className="flex border-b border-[#EBD5E8]">
+            <button className="px-8 py-4 text-sm font-black text-[#A62E9C] border-b-2 border-[#A62E9C] transition-all">
               Full Document Values
             </button>
           </div>
 
-          <div className="overflow-x-auto scrollbar-premium scrollbar-thin scrollbar-thumb-slate-200">
+          <div className="overflow-x-auto scrollbar-premium scrollbar-thin scrollbar-thumb-[#DDB9D7]">
             <Table className="min-w-[2400px]">
               <TableHeader>
-                <TableRow className="bg-slate-50/50 hover:bg-slate-50/50 border-b border-slate-100">
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                <TableRow className="bg-[#F9EDF6] hover:bg-[#F9EDF6] border-b border-[#EBD5E8]">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     DocNum
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     DocEntry
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Type
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     CardCode
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     CardName
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     DocDate
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     ItemCode
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Description
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     BatchNum
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Barcode
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Branch
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Warehouse
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     User
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Total Qty
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap text-[#5C2457]">
                     Filled Qty
                   </TableHead>
-                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left pr-6 whitespace-nowrap">
+                  <TableHead className="label-bold px-4 py-5 text-[13px] tracking-tight text-left pr-6 whitespace-nowrap text-[#5C2457]">
                     Remaining
                   </TableHead>
                 </TableRow>
@@ -270,8 +270,8 @@ const TaskDetail = () => {
                       className="h-40 text-center text-left"
                     >
                       <div className="flex flex-col items-center justify-center gap-2 opacity-20">
-                        <Package className="h-10 w-10 text-slate-400" />
-                        <p className="text-sm font-bold text-slate-400 uppercase">
+                        <Package className="h-10 w-10 text-[#A74A8C]" />
+                        <p className="text-sm font-bold text-[#A74A8C] uppercase">
                           No Data Available
                         </p>
                       </div>
@@ -281,56 +281,56 @@ const TaskDetail = () => {
                   displayLines.map((row, idx) => (
                     <TableRow
                       key={idx}
-                      className="hover:bg-slate-50/50 border-b border-slate-50 last:border-0 transition-colors text-left"
+                      className="hover:bg-[#FDF6FC] border-b border-[#F9EDF6] last:border-0 transition-colors text-left"
                     >
-                      <td className="px-4 py-5 text-sm font-bold text-blue-600 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A62E9C] text-left whitespace-nowrap">
                         {row.docNum}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-600 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A74A8C] text-left whitespace-nowrap">
                         {row.docEntry}
                       </td>
                       <td className="px-4 py-5 text-sm font-bold text-left whitespace-nowrap">
                         <Badge
                           className={`label-bold px-3 py-1 rounded-lg border transition-all ${
                             row.putawayType === "Inward"
-                              ? "bg-emerald-50 text-emerald-600 border-emerald-100 shadow-sm hover:bg-blue-500 hover:text-white"
-                              : "bg-blue-50 text-blue-600 border-blue-100 shadow-sm hover:bg-blue-500 hover:text-white"
+                              ? "bg-[#F9EDF6] text-[#A74A8C] border-[#EBD5E8] shadow-sm hover:bg-[#A74A8C] hover:text-white"
+                              : "bg-[#FDF6FC] text-[#A62E9C] border-[#EBD5E8] shadow-sm hover:bg-[#A62E9C] hover:text-white"
                           }`}
                         >
                           {row.putawayType.toUpperCase()}
                         </Badge>
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-500 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A74A8C] text-left whitespace-nowrap">
                         {row.cardCode}
                       </td>
-                      <td className="px-4 py-5 text-sm font-black text-slate-800 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-black text-[#5C2457] text-left whitespace-nowrap">
                         {row.cardName}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-500 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A74A8C] text-left whitespace-nowrap">
                         {row.docDate}
                       </td>
-                      <td className="px-4 py-5 text-sm font-black text-blue-600 tabular-nums uppercase text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-black text-[#A62E9C] tabular-nums uppercase text-left whitespace-nowrap">
                         {row.itemCode}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-700 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#5C2457] text-left whitespace-nowrap">
                         {row.itemDesc}
                       </td>
-                      <td className="px-4 py-5 text-sm font-black text-slate-600 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-black text-[#A74A8C] text-left whitespace-nowrap">
                         {row.batchNum}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-900 font-mono text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#5C2457] font-mono text-left whitespace-nowrap">
                         {row.barcode}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-600 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A74A8C] text-left whitespace-nowrap">
                         {row.branch}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-500 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A74A8C] text-left whitespace-nowrap">
                         {row.whsCode}
                       </td>
-                      <td className="px-4 py-5 text-sm font-bold text-slate-600 text-left whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-bold text-[#A74A8C] text-left whitespace-nowrap">
                         {row.userName}
                       </td>
-                      <td className="px-4 py-5 text-sm font-black text-slate-900 text-left tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-5 text-sm font-black text-[#5C2457] text-left tabular-nums whitespace-nowrap">
                         {row.totalQty}
                       </td>
                       <td className="px-4 py-5 text-sm font-black text-emerald-600 text-left tabular-nums whitespace-nowrap">

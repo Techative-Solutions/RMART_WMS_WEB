@@ -91,9 +91,9 @@ export const WarehousePortalPage: React.FC = () => {
     <div className="space-y-4 pb-4 animate-in fade-in duration-300 w-full">
       {/* If user has multiple assigned warehouses, render a switcher */}
       {warehouseCodes.length > 1 && (
-        <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center gap-2 text-slate-700 font-bold text-sm">
-            <Warehouse className="h-4 w-4 text-blue-600" />
+        <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-[#EBD5E8] shadow-sm">
+          <div className="flex items-center gap-2 text-[#5C2457] font-bold text-sm">
+            <Warehouse className="h-4 w-4 text-[#A62E9C]" />
             <span>Select Warehouse:</span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -103,8 +103,8 @@ export const WarehousePortalPage: React.FC = () => {
                 onClick={() => setSelectedWarehouseCode(code)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                   selectedWarehouseCode === code
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] shadow-sm"
+                    : "bg-[#F9EDF6] text-[#A74A8C] hover:bg-[#EBD5E8]"
                 }`}
               >
                 {code}

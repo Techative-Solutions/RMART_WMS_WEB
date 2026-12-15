@@ -39,7 +39,7 @@ export const handleFetchDispatchHistory =
       }
 
       const response = await api.get(
-        `http://wms.giri.in:8083/api/${API_ENDPOINTS.TRANSACTIONS.DISPATCH.GET_HISTORY}`,
+        `https://firstbluepencil26.conveyor.cloud/api/${API_ENDPOINTS.TRANSACTIONS.DISPATCH.GET_HISTORY}`,
         {
           timeout: 300000, // 5 minutes timeout for large datasets
         },

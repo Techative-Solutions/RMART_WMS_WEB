@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useMemo } from "react";
 import {
   Users,
@@ -167,8 +168,8 @@ export const Dashboard = () => {
   if (!dataReady) {
     return (
       <div className="h-[80vh] flex flex-col items-center justify-center gap-6 animate-in fade-in zoom-in duration-700">
-        <Loader2 className="h-16 w-16 text-blue-600 animate-spin" />
-        <p className="text-sm font-black text-slate-400 uppercase tracking-widest">
+        <Loader2 className="h-16 w-16 text-[#A62E9C] animate-spin" />
+        <p className="text-sm font-black text-slate-500 uppercase tracking-widest">
           Synchronizing Warehouse Intelligence...
         </p>
       </div>
@@ -176,45 +177,46 @@ export const Dashboard = () => {
   }
 
   /* -------- KPI card configs -------- */
-  const kpis = [
-    {
-      title: "Web Users",
-      value: webUserCount,
-      icon: Users,
-      bg: "bg-blue-50",
-      iconBg: "bg-blue-600",
-      textColor: "text-blue-700",
-      sub: "Active web console users",
-    },
-    {
-      title: "Mobile Users",
-      value: mobileUserCount,
-      icon: Smartphone,
-      bg: "bg-violet-50",
-      iconBg: "bg-violet-600",
-      textColor: "text-violet-700",
-      sub: "Active HHT/app users",
-    },
-    {
-      title: "Warehouses",
-      value: warehouseCount,
-      icon: Warehouse,
-      bg: "bg-emerald-50",
-      iconBg: "bg-emerald-600",
-      textColor: "text-emerald-700",
-      sub: "Registered warehouse nodes",
-    },
-    {
-      title: "Dispatch Boxes",
-      value: totalCartons,
-      icon: Truck,
-      bg: "bg-amber-50",
-      iconBg: "bg-amber-500",
-      textColor: "text-amber-700",
-      sub: `Across ${dispatchData.length} warehouse${dispatchData.length !== 1 ? "s" : ""}`,
-      loading: dispatchLoading,
-    },
-  ];
+  /* -------- KPI card configs -------- */
+const kpis = [
+  {
+    title: "Web Users",
+    value: webUserCount,
+    icon: Users,
+    bg: "bg-blue-50",
+    iconBg: "bg-blue-600",
+    textColor: "text-blue-600",
+    sub: "Active web console users",
+  },
+  {
+    title: "Mobile Users",
+    value: mobileUserCount,
+    icon: Smartphone,
+    bg: "bg-emerald-50",
+    iconBg: "bg-emerald-600",
+    textColor: "text-emerald-600",
+    sub: "Active HHT/app users",
+  },
+  {
+    title: "Warehouses",
+    value: warehouseCount,
+    icon: Warehouse,
+    bg: "bg-orange-50",
+    iconBg: "bg-orange-500",
+    textColor: "text-orange-600",
+    sub: "Registered warehouse nodes",
+  },
+  {
+    title: "Dispatch Boxes",
+    value: totalCartons,
+    icon: Truck,
+    bg: "bg-[#A74A8C]/5",
+    iconBg: "bg-[#A74A8C]",
+    textColor: "text-[#A74A8C]",
+    sub: `Across ${dispatchData.length} warehouse${dispatchData.length !== 1 ? "s" : ""}`,
+    loading: dispatchLoading,
+  },
+];
 
   return (
     <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-10">
@@ -225,7 +227,7 @@ export const Dashboard = () => {
           return (
             <Card
               key={idx}
-              className="border border-slate-200 shadow-xl shadow-slate-300 rounded-3xl overflow-hidden bg-white"
+              className="border border-[#A74A8C]/20 shadow-xl shadow-[#A74A8C]/5 rounded-3xl overflow-hidden bg-white"
             >
               <CardContent className="p-5">
                 <div className="flex items-center gap-4">
@@ -233,12 +235,12 @@ export const Dashboard = () => {
                     <Icon className="w-8 h-8 text-white" />
                   </div>
                   <div>
-                    <span className="text-sm font-black text-slate-900 uppercase tracking-widest">
+                    <span className="text-sm font-black !text-black uppercase tracking-widest">
                       {kpi.title}
                     </span>
                     <div className="flex flex-col gap-1">
                       {kpi.loading ? (
-                        <Loader2 className="w-6 h-6 text-slate-300 animate-spin mt-1" />
+                        <Loader2 className="w-6 h-6 text-[#A74A8C] animate-spin mt-1" />
                       ) : (
                         <span
                           className={`text-4xl font-black tabular-nums tracking-tight ${kpi.textColor}`}
@@ -256,14 +258,14 @@ export const Dashboard = () => {
       </div>
 
       {/* ---- Dispatch Warehouse Breakdown ---- */}
-      <div className="bg-white border border-slate-100 shadow-md rounded-3xl overflow-hidden">
+      <div className="bg-white border border-[#A74A8C]/20 shadow-md rounded-3xl overflow-hidden">
         {/* Header Section with Search and Refresh */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-8 py-6 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-8 py-6 border-b border-[#A74A8C]/15">
           <div>
-            <h2 className="text-sm font-black text-slate-800 uppercase tracking-widest">
+            <h2 className="text-sm font-black !text-black uppercase tracking-widest">
               Dispatch Overview
             </h2>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+            <p className="text-[10px] font-bold !text-black uppercase tracking-wider mt-0.5">
               Carton breakdown by warehouse (Alphabetical)
             </p>
           </div>
@@ -271,18 +273,18 @@ export const Dashboard = () => {
           <div className="flex items-center gap-3">
             {/* Search Bar */}
             <div className="relative w-full sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A74A8C]" />
               <Input
                 value={dispatchSearchQuery}
                 onChange={(e) => setDispatchSearchQuery(e.target.value)}
                 placeholder="Search warehouse..."
-                className="pl-9 pr-4 h-10 w-full rounded-xl border-slate-200 focus:border-blue-500 shadow-inner bg-slate-50/50"
+                className="pl-9 pr-4 h-10 w-full rounded-xl border-[#A74A8C]/30 focus:border-[#A62E9C] shadow-inner bg-white !text-black placeholder:text-slate-400"
               />
             </div>
 
             <button
               onClick={handleRefreshDispatch}
-              className="p-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 transition-all active:scale-95 shrink-0"
+              className="p-2.5 rounded-xl bg-[#A62E9C] hover:bg-[#A74A8C] text-white transition-all active:scale-95 shrink-0"
               title="Refresh Data"
             >
               <RefreshCw
@@ -294,15 +296,15 @@ export const Dashboard = () => {
 
         {dispatchLoading ? (
           <div className="py-20 flex flex-col items-center gap-3">
-            <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">
+            <Loader2 className="w-10 h-10 text-[#A62E9C] animate-spin" />
+            <p className="text-xs font-black !text-black uppercase tracking-widest">
               Loading Dispatch Data...
             </p>
           </div>
         ) : filteredAndSortedDispatch.length === 0 ? (
           <div className="py-20 flex flex-col items-center gap-3 opacity-30">
-            <Box className="w-14 h-14 text-slate-300" />
-            <p className="text-sm font-black text-slate-400 uppercase tracking-widest">
+            <Box className="w-14 h-14 text-[#A74A8C]" />
+            <p className="text-sm font-black !text-black uppercase tracking-widest">
               No Dispatch Records Found
             </p>
           </div>
@@ -311,34 +313,34 @@ export const Dashboard = () => {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                  <tr className="bg-[#A74A8C]/5 text-[10px] font-black !text-black uppercase tracking-widest">
                     <th className="px-8 py-4 text-left w-12">SL</th>
                     <th className="px-6 py-4 text-left">Warehouse Name</th>
                     <th className="px-6 py-4 text-left">Warehouse Code</th>
                     <th className="px-6 py-4 text-center">Total Cartons</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+                <tbody className="divide-y divide-[#A74A8C]/10">
                   {paginatedDispatch.map((row: any, idx: number) => (
                     <tr
                       key={idx}
-                      className="hover:bg-blue-50/20 transition-colors"
+                      className="hover:bg-[#A74A8C]/5 transition-colors"
                     >
-                      <td className="px-8 py-4 text-xs font-mono font-bold text-slate-400">
+                      <td className="px-8 py-4 text-xs font-mono font-bold !text-black">
                         {(dispatchPage - 1) * itemsPerPage + idx + 1}
                       </td>
                       <td className="px-6 py-4">
-                        <span className="text-sm font-black text-slate-800 uppercase tracking-tight">
+                        <span className="text-sm font-black !text-black uppercase tracking-tight">
                           {row.WHSNAME ?? row.WHSCODE}
                         </span>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="text-xs font-black bg-blue-50 text-blue-600 border border-blue-100 px-3 py-1.5 rounded-lg font-mono">
+                        <span className="text-xs font-black !text-black bg-white border border-[#A74A8C]/30 px-3 py-1.5 rounded-lg font-mono">
                           {row.WHSCODE}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-center">
-                        <span className="text-sm font-black text-sky-600 bg-sky-50 border border-sky-100 px-3 py-1 rounded-lg">
+                        <span className="text-sm font-black !text-black bg-white border border-[#A74A8C]/30 px-3 py-1 rounded-lg">
                           {row.TOTAL_CARTONS ?? 0}{" "}
                           {(row.TOTAL_CARTONS ?? 0) === 1 ? "Box" : "Boxes"}
                         </span>
@@ -351,14 +353,14 @@ export const Dashboard = () => {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-8 py-5 border-t border-slate-100 bg-slate-50/30">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-8 py-5 border-t border-[#A74A8C]/15 bg-white">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
-                    <Clock className="w-4 h-4 text-blue-600" />
+                  <div className="w-8 h-8 rounded-lg bg-[#A62E9C] flex items-center justify-center">
+                    <Clock className="w-4 h-4 text-white" />
                   </div>
-                  <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest">
-                    Page <span className="text-blue-600">{dispatchPage}</span>{" "}
-                    of <span className="text-blue-600">{totalPages}</span>
+                  <p className="text-[11px] font-black !text-black uppercase tracking-widest">
+                    Page <span className="!text-black">{dispatchPage}</span>{" "}
+                    of <span className="!text-black">{totalPages}</span>
                   </p>
                 </div>
 
@@ -367,33 +369,36 @@ export const Dashboard = () => {
                     variant="outline"
                     disabled={dispatchPage === 1}
                     onClick={() => setDispatchPage(1)}
-                    className="h-10 px-4 rounded-xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-700 font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+                    className="h-10 px-4 rounded-xl border-0 !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
                   >
                     First
                   </Button>
+
                   <Button
                     variant="outline"
                     disabled={dispatchPage === 1}
                     onClick={() => setDispatchPage((p) => p - 1)}
-                    className="h-10 px-5 rounded-xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-700 font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+                    className="h-10 px-5 rounded-xl border-0 !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
                   >
                     <ChevronLeft className="w-4 h-4 mr-1" />
                     Prev
                   </Button>
+
                   <Button
                     variant="outline"
                     disabled={dispatchPage === totalPages}
                     onClick={() => setDispatchPage((p) => p + 1)}
-                    className="h-10 px-5 rounded-xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-700 font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+                    className="h-10 px-5 rounded-xl border-0 !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
                   >
                     Next
                     <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
+
                   <Button
                     variant="outline"
                     disabled={dispatchPage === totalPages}
                     onClick={() => setDispatchPage(totalPages)}
-                    className="h-10 px-4 rounded-xl border-0 bg-slate-200 hover:bg-sky-50 text-sky-700 font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+                    className="h-10 px-4 rounded-xl border-0 !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[11px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
                   >
                     Last
                   </Button>
@@ -408,3 +413,5 @@ export const Dashboard = () => {
 };
 
 export default Dashboard;
+
+

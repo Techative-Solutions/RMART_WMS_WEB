@@ -1,3 +1,4 @@
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,7 +44,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-const SAP_BASE_URL = "http://wms.giri.in:8083/api/v1";
+const SAP_BASE_URL = "https://firstbluepencil26.conveyor.cloud/api/v1";
 const PAGE_SIZE = 10;
 
 interface PackageTypeItem {
@@ -200,18 +201,18 @@ export const PackageTypeMaster = () => {
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-[#FDF6FC]/50 p-4 min-h-screen">
       {/* Header section */}
-      <div className="shrink-0 flex flex-col md:flex-row items-center justify-between px-8 py-6 bg-white border border-slate-200 shadow-lg shadow-slate-300 rounded-2xl gap-4 w-full">
+      <div className="shrink-0 flex flex-col md:flex-row items-center justify-between px-8 py-6 bg-white border border-[#EBD5E8] shadow-lg shadow-slate-300 rounded-2xl gap-4 w-full">
         <div className="flex items-center gap-6">
-          <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-200 ring-4 ring-blue-50">
+          <div className="w-14 h-14 rounded-2xl bg-[#A62E9C] flex items-center justify-center shadow-lg shadow-[#A62E9C]/20 ring-4 ring-[#F9EDF6]">
             <Archive className="w-7 h-7 text-white" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">
-              Package Type <span className="text-blue-600">Master</span>
+            <h1 className="text-2xl font-black text-black tracking-tight uppercase">
+              Package Type <span className="text-[#A62E9C]">Master</span>
             </h1>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">
+            <p className="text-[10px] text-black font-bold uppercase tracking-[0.2em]">
               SAP Master Configuration
             </p>
           </div>
@@ -219,10 +220,10 @@ export const PackageTypeMaster = () => {
 
         <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
           <div className="relative group w-full sm:w-80">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#A62E9C] transition-colors" />
             <Input
               placeholder="Search by name or code..."
-              className="pl-12 h-12 w-full rounded-xl bg-slate-50 border-1 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-50 text-sm font-black shadow-sm"
+              className="pl-12 h-12 w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-[#A62E9C] focus:ring-4 focus:ring-[#F9EDF6] text-sm font-black !text-black shadow-sm"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -233,14 +234,14 @@ export const PackageTypeMaster = () => {
           <div className="flex items-center gap-3 w-full sm:w-auto shrink-0 justify-end">
             <Button
               variant="outline"
-              className="rounded-xl h-12 px-6 font-black uppercase text-[10px] tracking-widest border-slate-200 flex items-center gap-2 hover:bg-slate-50 transition-all bg-white"
+              className="rounded-xl !bg-[#A62E9C] hover:!bg-[#A74A8C] h-12 px-6 font-black uppercase text-[10px] tracking-widest !text-white !border-[#A62E9C] flex items-center gap-2 transition-all"
               onClick={handleExport}
               disabled={filteredItems.length === 0}
             >
-              <Download className="w-4 h-4 text-emerald-500" /> Export
+              <Download className="w-4 h-4 !text-white" /> Export
             </Button>
             <Button
-              className="rounded-xl bg-blue-600 hover:bg-blue-700 h-12 px-6 font-black uppercase text-[10px] tracking-widest text-white flex items-center gap-2 shadow-lg shadow-blue-100 transition-all active:scale-95"
+              className="rounded-xl !bg-[#A62E9C] hover:!bg-[#A74A8C] h-12 px-6 font-black uppercase text-[10px] tracking-widest !text-white !border-[#A62E9C] flex items-center gap-2 shadow-lg shadow-[#A62E9C]/20 transition-all active:scale-95"
               onClick={handleOpenCreate}
             >
               <Plus className="w-4 h-4" /> Add Type
@@ -250,22 +251,22 @@ export const PackageTypeMaster = () => {
       </div>
 
       {/* Table Card */}
-      <Card className="border border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white">
+      <Card className="border border-[#EBD5E8] shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-100 hover:bg-slate-100 border-b border-slate-200">
-                  <TableHead className="px-8 py-5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                <TableRow className="bg-[#F9EDF6] hover:bg-[#F9EDF6] border-b border-[#EBD5E8]">
+                  <TableHead className="px-8 py-5 text-[11px] font-black !text-black uppercase tracking-widest">
                     SL No
                   </TableHead>
-                  <TableHead className="px-6 py-5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                  <TableHead className="px-6 py-5 text-[11px] font-black !text-black uppercase tracking-widest">
                     Package Type Name
                   </TableHead>
-                  <TableHead className="px-6 py-5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                  <TableHead className="px-6 py-5 text-[11px] font-black !text-black uppercase tracking-widest">
                     Package Type Code
                   </TableHead>
-                  <TableHead className="px-10 py-5 text-right text-[11px] font-black text-slate-500 uppercase tracking-widest w-40">
+                  <TableHead className="px-10 py-5 text-right text-[11px] font-black !text-black uppercase tracking-widest w-40">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -275,8 +276,8 @@ export const PackageTypeMaster = () => {
                   <TableRow>
                     <TableCell colSpan={4} className="py-32 text-center">
                       <div className="flex flex-col items-center justify-center gap-4">
-                        <Loader2 className="h-14 w-14 text-blue-600 animate-spin" />
-                        <p className="text-sm font-black text-slate-400 uppercase tracking-[0.3em]">
+                        <Loader2 className="h-14 w-14 text-[#A62E9C] animate-spin" />
+                        <p className="text-sm font-black text-black uppercase tracking-[0.3em]">
                           Loading Package Types...
                         </p>
                       </div>
@@ -286,7 +287,7 @@ export const PackageTypeMaster = () => {
                   <TableRow>
                     <TableCell
                       colSpan={4}
-                      className="py-32 text-center text-slate-400 font-black uppercase tracking-widest text-sm"
+                      className="py-32 text-center text-black font-black uppercase tracking-widest text-sm"
                     >
                       No Package Types Found
                     </TableCell>
@@ -295,18 +296,18 @@ export const PackageTypeMaster = () => {
                   displayItems.map((item, idx) => (
                     <TableRow
                       key={item.id}
-                      className="hover:bg-blue-50/30 transition-all duration-300 border-b border-slate-100 last:border-0 group"
+                      className="hover:bg-[#FDF6FC] transition-all duration-300 border-b border-slate-100 last:border-0 group"
                     >
-                      <TableCell className="px-8 py-5 font-black text-slate-400 text-sm">
+                      <TableCell className="px-8 py-5 font-black text-black text-sm">
                         {(page - 1) * PAGE_SIZE + idx + 1}
                       </TableCell>
-                      <TableCell className="px-6 py-5 font-black text-slate-900 text-sm tracking-tight uppercase">
+                      <TableCell className="px-6 py-5 font-black !text-black text-sm tracking-tight uppercase">
                         {item.packageName || "---"}
                       </TableCell>
                       <TableCell className="px-6 py-5">
                         <Badge
                           variant="outline"
-                          className="bg-slate-50 text-slate-600 border-slate-200 font-black text-xs px-3 py-1 rounded-lg uppercase tracking-wider"
+                          className="bg-[#F9EDF6] !text-black border-[#EBD5E8] font-black text-xs px-3 py-1 rounded-lg uppercase tracking-wider"
                         >
                           {item.packageCode || "---"}
                         </Badge>
@@ -316,19 +317,19 @@ export const PackageTypeMaster = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-10 w-10 rounded-2xl bg-slate-50/80 text-slate-400 shadow-lg shadow-slate-300 hover:bg-blue-600 hover:text-white transition-all duration-300 border border-slate-100/50"
+                            className="h-10 w-10 rounded-2xl !bg-[#A62E9C] !text-white hover:!bg-[#A74A8C] hover:!text-white shadow-lg shadow-[#A62E9C]/20 transition-all duration-300 border border-[#A62E9C]"
                             onClick={() => handleOpenEdit(item)}
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Pencil className="h-4 w-4 !text-white" />
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-10 w-10 rounded-2xl bg-slate-50/80 text-slate-400 shadow-lg shadow-slate-300 hover:bg-red-600 hover:text-white transition-all duration-300 border border-slate-100/50"
+                                className="h-10 w-10 rounded-2xl !bg-[#A62E9C] !text-white hover:!bg-[#A74A8C] hover:!text-white shadow-lg shadow-[#A62E9C]/20 transition-all duration-300 border border-[#A62E9C]"
                               >
-                                <Trash2 className="h-4 w-4" />
+                                <Trash2 className="h-4 w-4 !text-white" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent className="rounded-[2rem] border-0 shadow-2xl p-0 overflow-hidden bg-white max-w-md">
@@ -340,25 +341,29 @@ export const PackageTypeMaster = () => {
                               </div>
                               <div className="p-8 text-center flex flex-col items-center">
                                 <AlertDialogHeader>
-                                  <AlertDialogDescription className="body-strong text-slate-500 pt-2 text-sm leading-relaxed max-w-xs mx-auto">
+                                  <AlertDialogDescription className="body-strong text-black pt-2 text-sm leading-relaxed max-w-xs mx-auto">
                                     Are you sure you want to delete the package
                                     type{" "}
-                                    <strong className="text-slate-900 font-bold">
+                                    <strong className="text-black font-bold">
                                       "{item.packageName}"
                                     </strong>
                                     ?
                                   </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <div className="flex gap-4 w-full mt-8">
-                                  <AlertDialogCancel className="rounded-xl border-slate-200 font-bold flex-1 h-12 text-slate-600 hover:bg-slate-50">
-                                    Cancel
-                                  </AlertDialogCancel>
-                                  <AlertDialogAction
-                                    className="bg-rose-600 hover:bg-rose-700 font-bold rounded-xl px-8 flex-1 h-12 text-white shadow-lg shadow-rose-100 transition-all active:scale-95"
-                                    onClick={() => handleDelete(item.id)}
-                                  >
-                                    Delete
-                                  </AlertDialogAction>
+                                <AlertDialogCancel
+  className="rounded-xl !bg-red-600 hover:!bg-red-700 !text-white !border-red-600 font-bold flex-1 h-12"
+  style={{ backgroundColor: "#DC2626", color: "#FFFFFF" }}
+>
+  Cancel
+</AlertDialogCancel>
+                               <AlertDialogAction
+  className="!bg-green-600 hover:!bg-green-700 font-bold rounded-xl px-8 flex-1 h-12 !text-white !border-green-600 shadow-lg transition-all active:scale-95"
+  style={{ backgroundColor: "#16A34A", color: "#FFFFFF" }}
+  onClick={() => handleDelete(item.id)}
+>
+  Delete
+</AlertDialogAction>
                                 </div>
                               </div>
                             </AlertDialogContent>
@@ -374,14 +379,14 @@ export const PackageTypeMaster = () => {
 
           {/* Pagination Section */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between px-10 py-8 bg-slate-50/50 border-t border-slate-100">
+            <div className="flex items-center justify-between px-10 py-8 bg-[#FDF6FC] border-t border-[#EBD5E8]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center border border-slate-100">
-                  <RefreshCw className="w-5 h-5 text-blue-400" />
+                <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center border border-[#EBD5E8]">
+                  <RefreshCw className="w-5 h-5 text-[#A74A8C]" />
                 </div>
-                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
-                  Showing page <span className="text-blue-600">{page}</span> of{" "}
-                  <span className="text-blue-600">{totalPages}</span>
+                <p className="text-[11px] font-black text-black uppercase tracking-widest">
+                  Showing page <span className="text-[#A62E9C]">{page}</span> of{" "}
+                  <span className="text-[#A62E9C]">{totalPages}</span>
                 </p>
               </div>
 
@@ -390,19 +395,19 @@ export const PackageTypeMaster = () => {
                   variant="outline"
                   disabled={page === 1 || loading}
                   onClick={() => setPage((p) => p - 1)}
-                  className="h-12 px-8 rounded-2xl border-0 bg-white hover:bg-blue-50 text-blue-600 font-black text-[10px] uppercase tracking-widest shadow-lg shadow-slate-100 transition-all active:scale-95 disabled:opacity-30"
+                  className="h-12 px-8 rounded-2xl !border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[10px] uppercase tracking-widest shadow-lg shadow-[#A62E9C]/20 transition-all active:scale-95 disabled:opacity-30"
                 >
-                  <ChevronLeft className="w-4 h-4 mr-2" />
+                  <ChevronLeft className="w-4 h-4 mr-2 !text-white" />
                   Previous
                 </Button>
                 <Button
                   variant="outline"
                   disabled={page === totalPages || loading}
                   onClick={() => setPage((p) => p + 1)}
-                  className="h-12 px-8 rounded-2xl border-0 bg-white hover:bg-blue-50 text-blue-600 font-black text-[10px] uppercase tracking-widest shadow-lg shadow-slate-100 transition-all active:scale-95 disabled:opacity-30"
+                  className="h-12 px-8 rounded-2xl !border-[#A62E9C] !bg-[#A62E9C] hover:!bg-[#A74A8C] !text-white font-black text-[10px] uppercase tracking-widest shadow-lg shadow-[#A62E9C]/20 transition-all active:scale-95 disabled:opacity-30"
                 >
                   Next
-                  <ChevronRight className="w-4 h-4 ml-2" />
+                  <ChevronRight className="w-4 h-4 ml-2 !text-white" />
                 </Button>
               </div>
             </div>
@@ -413,14 +418,14 @@ export const PackageTypeMaster = () => {
       {/* Create/Edit Dialog */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-md p-0 overflow-hidden border-0 shadow-2xl bg-white rounded-[2rem] flex flex-col">
-          <DialogHeader className="px-7 py-6 shrink-0 bg-slate-950 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 to-blue-950" />
+          <DialogHeader className="px-7 py-6 shrink-0 bg-[#A62E9C] text-white relative overflow-hidden">
+            <div className="absolute inset-0 bg-[#A74A8C]" />
             <div className="relative z-10 flex items-center justify-between">
               <div>
                 <DialogTitle className="text-lg font-black tracking-tight text-white uppercase">
                   {editId ? "Edit Package Type" : "Add Package Type"}
                 </DialogTitle>
-                <p className="text-blue-400 text-[10px] mt-0.5 font-bold uppercase tracking-widest opacity-80">
+                <p className="text-white text-[10px] mt-0.5 font-bold uppercase tracking-widest opacity-80">
                   SAP Master Config Item
                 </p>
               </div>
@@ -435,12 +440,12 @@ export const PackageTypeMaster = () => {
           >
             <div className="p-7 space-y-6">
               <div className="space-y-2">
-                <Label className="text-xs font-semibold text-slate-600 uppercase tracking-wider pl-0.5">
+                <Label className="text-xs font-semibold !text-black uppercase tracking-wider pl-0.5">
                   Package Type Name
                 </Label>
                 <Input
                   placeholder="e.g. Standard Carton Box"
-                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold text-sm text-slate-900 transition-all focus:bg-white focus:ring-4 focus:ring-blue-50"
+                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold text-sm !text-black transition-all focus:bg-white focus:ring-4 focus:ring-[#F9EDF6]"
                   value={formData.packageName}
                   onChange={(e) =>
                     setFormData({ ...formData, packageName: e.target.value })
@@ -450,12 +455,12 @@ export const PackageTypeMaster = () => {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-xs font-semibold text-slate-600 uppercase tracking-wider pl-0.5">
+                <Label className="text-xs font-semibold !text-black uppercase tracking-wider pl-0.5">
                   Package Type Code
                 </Label>
                 <Input
                   placeholder="e.g. STD-CTN-BX"
-                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold text-sm text-slate-900 transition-all focus:bg-white focus:ring-4 focus:ring-blue-50 uppercase"
+                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold text-sm !text-black transition-all focus:bg-white focus:ring-4 focus:ring-[#F9EDF6] uppercase"
                   value={formData.packageCode}
                   onChange={(e) =>
                     setFormData({ ...formData, packageCode: e.target.value })
@@ -465,33 +470,35 @@ export const PackageTypeMaster = () => {
               </div>
             </div>
 
-            <div className="px-7 py-5 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-3 shrink-0">
-              <Button
-                type="button"
-                variant="ghost"
-                className="h-12 px-6 rounded-xl text-slate-400 font-black uppercase tracking-widest text-[10px] hover:bg-white"
-                onClick={() => setIsOpen(false)}
-                disabled={submitting}
-              >
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                className="h-12 px-8 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-100 active:scale-95 disabled:opacity-40 transition-all flex items-center gap-2"
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="animate-spin h-4 w-4" />
-                    <span>Saving...</span>
-                  </>
-                ) : (
-                  <>
-                    <Save className="h-4 w-4" />
-                    <span>Save Config</span>
-                  </>
-                )}
-              </Button>
+            <div className="px-7 py-5 border-t border-[#EBD5E8] bg-[#FDF6FC] flex items-center justify-end gap-3 shrink-0">
+             <Button
+  type="button"
+  variant="ghost"
+  className="h-12 px-6 rounded-xl !bg-red-600 hover:!bg-red-700 !text-white !border !border-red-600 font-black uppercase tracking-widest text-[10px]"
+  style={{ backgroundColor: "#DC2626", color: "#FFFFFF", borderColor: "#DC2626" }}
+  onClick={() => setIsOpen(false)}
+  disabled={submitting}
+>
+  Cancel
+</Button>
+             <Button
+  type="submit"
+  className="h-12 px-8 rounded-xl !bg-green-600 hover:!bg-green-700 !text-white !border !border-green-600 font-black uppercase tracking-widest text-[10px] shadow-lg active:scale-95 disabled:opacity-40 transition-all flex items-center gap-2"
+  style={{ backgroundColor: "#16A34A", color: "#FFFFFF", borderColor: "#16A34A" }}
+  disabled={submitting}
+>
+  {submitting ? (
+    <>
+      <Loader2 className="animate-spin h-4 w-4 text-white" />
+      <span>Saving...</span>
+    </>
+  ) : (
+    <>
+      <Save className="h-4 w-4 text-white" />
+      <span>Save Config</span>
+    </>
+  )}
+</Button>
             </div>
           </form>
         </DialogContent>

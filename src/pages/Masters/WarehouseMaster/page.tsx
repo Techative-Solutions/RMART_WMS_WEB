@@ -1,3 +1,4 @@
+
 import { useEffect, useState, useRef } from "react";
 import { Card, CardContent } from "@/components/ui";
 import { Button } from "@/components/ui";
@@ -154,13 +155,13 @@ export const WarehouseMaster = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-700">
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl">
+      <Card className="border-1 border-[#A74A8C]/20 shadow-lg shadow-[#A74A8C]/10 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl">
         <CardContent className="p-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="relative w-full md:flex-1 group">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 icon-sm text-slate-400 group-focus-within:text-blue-600 transition-colors" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 icon-sm text-slate-400 group-focus-within:text-[#A74A8C] transition-colors" />
             <Input
               placeholder="Search by Warehouse Name (min 5 characters)..."
-              className="pl-12 h-12 rounded-xl bg-slate-50/50 border-slate-200 hover:bg-white focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all body-main !text-sm w-3/4"
+              className="pl-12 h-12 rounded-xl bg-slate-50/50 border-slate-200 hover:bg-white focus:bg-white focus:ring-4 focus:ring-[#A74A8C]/10 transition-all body-main !text-sm w-3/4"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -168,7 +169,7 @@ export const WarehouseMaster = () => {
               }}
             />
             {search.length > 0 && search.length < 5 && (
-              <p className="absolute -bottom-6 left-2 text-[10px] font-bold text-blue-500 uppercase tracking-widest animate-pulse">
+              <p className="absolute -bottom-6 left-2 text-[10px] font-bold text-[#A74A8C] uppercase tracking-widest animate-pulse">
                 Type {5 - search.length} more characters to filter...
               </p>
             )}
@@ -194,7 +195,7 @@ export const WarehouseMaster = () => {
             </Button> */}
 
             <Button
-              className="h-12 px-6 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 hover:bg-indigo-100 hover:border-indigo-200 transition-all active:scale-95 flex items-center gap-2 group shadow-sm"
+              className="h-12 px-6 rounded-xl bg-[#A62E9C] text-white border border-[#A62E9C] hover:bg-[#A74A8C] hover:text-white transition-all active:scale-95 flex items-center gap-2 group shadow-sm"
               onClick={handleRefresh}
             >
               <RefreshCw
@@ -208,12 +209,12 @@ export const WarehouseMaster = () => {
         </CardContent>
       </Card>
 
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white relative">
+      <Card className="border-1 border-[#A74A8C]/20 shadow-lg shadow-[#A74A8C]/10 rounded-2xl overflow-hidden bg-white relative">
         <CardContent className="p-0">
           <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200">
             <Table className="min-w-full">
               <TableHeader>
-                <TableRow className="bg-slate-100 border-b border-slate-200 hover:bg-slate-100">
+                <TableRow className="bg-[#A74A8C]/10 border-b border-[#A74A8C]/20 hover:bg-[#A74A8C]/10">
                   <TableHead className="px-6 py-5 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap w-[100px]">
                     SL NO
                   </TableHead>
@@ -236,7 +237,7 @@ export const WarehouseMaster = () => {
                   <TableRow>
                     <TableCell colSpan={5} className="h-60 text-center">
                       <div className="flex flex-col items-center gap-4">
-                        <Loader2 className="icon-xl text-blue-600 animate-spin" />
+                        <Loader2 className="icon-xl text-[#A62E9C] animate-spin" />
                         <p className="body-strong text-slate-400 uppercase tracking-[0.2em]">
                           {isLoading
                             ? "Processing File Data..."
@@ -256,7 +257,7 @@ export const WarehouseMaster = () => {
                         {warehouses.length === 0 && (
                           <Button
                             variant="link"
-                            className="text-blue-600 font-bold uppercase text-[10px]"
+                            className="text-[#A74A8C] font-bold uppercase text-[10px]"
                             onClick={handleRefresh}
                           >
                             Sync from Backend Master
@@ -269,34 +270,34 @@ export const WarehouseMaster = () => {
                   paginatedWarehouses.map((wh: any, index) => (
                     <TableRow
                       key={wh.id}
-                      className="group border-b border-slate-50 even:bg-slate-50/20 hover:bg-blue-50/50 transition-all font-semibold text-slate-700"
+                      className="group border-b border-slate-50 even:bg-slate-50/20 hover:bg-[#A74A8C]/5 transition-all font-semibold text-slate-700"
                     >
                       <TableCell className="px-6 py-5 text-xs font-bold text-slate-900">
                         {(page - 1) * pageSize + index + 1}
                       </TableCell>
                       <TableCell className="px-6 py-5">
                         <div className="flex items-center gap-3">
-                          <div className="h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center">
-                            <Building2 className="icon-sm text-blue-600" />
+                          <div className="h-8 w-8 rounded-lg bg-[#A74A8C]/10 flex items-center justify-center">
+                            <Building2 className="icon-sm text-[#A74A8C]" />
                           </div>
                           <span className="text-sm font-bold text-slate-900">
                             {wh.warehouse_name}
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="px-6 py-5 font-mono text-[12px] font-black text-blue-600 tracking-wider">
+                      <TableCell className="px-6 py-5 font-mono text-[12px] font-black text-[#A62E9C] tracking-wider">
                         {wh.warehouse_code}
                       </TableCell>
                       <TableCell className="px-6 py-5">
                         <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
-                          <MapPin className="h-3 w-3 text-slate-400" />
+                          <MapPin className="h-3 w-3 text-[#A74A8C]" />
                           {wh.city || "—"}
                         </div>
                       </TableCell>
                       <TableCell className="px-6 py-5">
                         <Badge
                           variant="outline"
-                          className="rounded-lg border-slate-200 bg-white font-bold text-[10px] text-slate-600 px-3 py-1 uppercase tracking-widest"
+                          className="rounded-lg border-[#A74A8C]/20 bg-white font-bold text-[10px] text-[#A74A8C] px-3 py-1 uppercase tracking-widest"
                         >
                           {wh.state}
                         </Badge>
@@ -309,12 +310,12 @@ export const WarehouseMaster = () => {
           </div>
 
           {totalFilteredCount > 0 && (
-            <div className="p-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-6 bg-slate-50/30">
-              <div className="flex items-center gap-3 bg-blue-600 px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-100">
+            <div className="p-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-6 bg-[#A74A8C]/5">
+              <div className="flex items-center gap-3 bg-[#A62E9C] px-5 py-2.5 rounded-2xl shadow-lg shadow-[#A74A8C]/20">
                 <span className="text-[10px] font-black text-white uppercase tracking-widest">
                   Total Entries
                 </span>
-                <span className="h-4 w-[1px] bg-white/20" />
+                <span className="h-4 w-[1px] bg-white/50" />
                 <span className="text-sm font-black text-white tabular-nums">
                   {totalFilteredCount}
                 </span>
@@ -323,51 +324,51 @@ export const WarehouseMaster = () => {
               <div className="flex items-center gap-2">
                 <Button
                   variant="outline"
-                  className="h-10 w-10 rounded-xl border border-slate-200 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
+                  className="h-10 w-10 rounded-xl border border-[#A74A8C]/20 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
                   disabled={page === 1}
                   onClick={() => setPage(1)}
                 >
-                  <ChevronsLeft className="h-4 w-4 text-slate-600" />
+                  <ChevronsLeft className="h-4 w-4 text-[#A74A8C]" />
                 </Button>
                 <Button
                   variant="outline"
-                  className="h-10 w-10 rounded-xl border border-slate-200 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
+                  className="h-10 w-10 rounded-xl border border-[#A74A8C]/20 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
                   disabled={page === 1}
                   onClick={() => setPage((p) => p - 1)}
                 >
-                  <ChevronLeft className="h-4 w-4 text-slate-600" />
+                  <ChevronLeft className="h-4 w-4 text-[#A74A8C]" />
                 </Button>
 
                 <div className="flex items-center gap-1.5 px-2">
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mr-2">
                     Page
                   </span>
-                  <span className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-black text-slate-900 shadow-sm">
+                  <span className="h-8 w-8 rounded-lg bg-white border border-[#A74A8C]/20 flex items-center justify-center text-xs font-black text-slate-900 shadow-sm">
                     {page}
                   </span>
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mx-2">
                     of
                   </span>
-                  <span className="h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-black text-slate-400">
+                  <span className="h-8 w-8 rounded-lg bg-[#A74A8C]/10 flex items-center justify-center text-xs font-black text-[#A74A8C]">
                     {totalPages || 1}
                   </span>
                 </div>
 
                 <Button
                   variant="outline"
-                  className="h-10 w-10 rounded-xl border border-slate-200 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
+                  className="h-10 w-10 rounded-xl border border-[#A74A8C]/20 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
                   disabled={page === totalPages || totalPages === 0}
                   onClick={() => setPage((p) => p + 1)}
                 >
-                  <ChevronRight className="h-4 w-4 text-slate-600" />
+                  <ChevronRight className="h-4 w-4 text-[#A74A8C]" />
                 </Button>
                 <Button
                   variant="outline"
-                  className="h-10 w-10 rounded-xl border border-slate-200 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
+                  className="h-10 w-10 rounded-xl border border-[#A74A8C]/20 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 bg-white"
                   disabled={page === totalPages || totalPages === 0}
                   onClick={() => setPage(totalPages)}
                 >
-                  <ChevronsRight className="h-4 w-4 text-slate-600" />
+                  <ChevronsRight className="h-4 w-4 text-[#A74A8C]" />
                 </Button>
               </div>
             </div>

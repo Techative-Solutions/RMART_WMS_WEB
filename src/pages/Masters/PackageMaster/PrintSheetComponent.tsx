@@ -1,3 +1,4 @@
+
 import React from "react";
 import Barcode from "react-barcode";
 
@@ -85,7 +86,7 @@ export const PrintSheetComponent = React.forwardRef<
                 key={`${pkg.id}-${idx}`}
                 className="barcode-label-card"
                 style={{
-                  border: "1.5px solid #222",
+                  border: "1.5px solid #A74A8C",
                   borderRadius: 8,
                   padding: "4mm 3mm",
                   display: "flex",
@@ -101,7 +102,7 @@ export const PrintSheetComponent = React.forwardRef<
                 <p
                   style={{
                     fontSize: "14px",
-                    color: "#111",
+                    color: "#000000",
                     margin: "0 0 3mm 0",
                     textAlign: "center",
                     fontWeight: "900",
@@ -118,7 +119,7 @@ export const PrintSheetComponent = React.forwardRef<
                   <p
                     style={{
                       fontSize: "11px",
-                      color: "#444",
+                      color: "#A74A8C",
                       margin: "0 0 2mm 0",
                       textAlign: "center",
                       fontWeight: "700",
@@ -153,7 +154,7 @@ export const PrintSheetComponent = React.forwardRef<
                 <p
                   style={{
                     fontSize: "12px",
-                    color: "#222",
+                    color: "#000000",
                     margin: "2.5mm 0 0 0",
                     textAlign: "center",
                     fontFamily: "monospace",
@@ -174,3 +175,4 @@ export const PrintSheetComponent = React.forwardRef<
 });
 
 PrintSheetComponent.displayName = "PrintSheetComponent";
+

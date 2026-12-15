@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -261,23 +262,23 @@ export const ItemMaster = () => {
   const endPage = Math.min(totalPages, Math.max(page + 2, 5));
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white/80 backdrop-blur-xl">
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-white">
+      <Card className="border border-gray-200 shadow-lg shadow-black/10 rounded-2xl overflow-hidden bg-white">
         <CardContent className="p-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="relative w-full md:flex-1 group">
             <Search
-              className={`absolute left-5 top-1/2 -translate-y-1/2 icon-sm transition-colors ${search.length > 0 && !isSearchActive ? "text-orange-400" : "text-slate-400"}`}
+              className={`absolute left-5 top-1/2 -translate-y-1/2 icon-sm transition-colors ${search.length > 0 && !isSearchActive ? "text-black" : "text-black"}`}
             />
             <Input
               placeholder={config.strings.searchPlaceholder}
-              className="pl-12 h-12 rounded-xl bg-slate-50/50 border-slate-200 hover:bg-white focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all body-main !text-sm w-full"
+              className="pl-12 h-12 rounded-xl bg-white border-gray-300 hover:bg-gray-50 focus:bg-white focus:ring-4 focus:ring-gray-200 focus-visible:ring-black transition-all body-main !text-sm w-full text-black placeholder:text-gray-500"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             {search.length > 0 && !isSearchActive && (
               <div className="absolute -bottom-6 left-2 flex items-center gap-1 animate-in fade-in slide-in-from-top-1">
-                <div className="h-1 w-1 rounded-full bg-orange-400 animate-pulse" />
-                <span className="text-[9px] font-black uppercase tracking-widest text-orange-500">
+                <div className="h-1 w-1 rounded-full bg-black animate-pulse" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-black">
                   Type atleast 5 characters to search in entire catalog
                 </span>
               </div>
@@ -293,16 +294,17 @@ export const ItemMaster = () => {
               className="hidden"
             />
 
+            {/* Violet Refresh Button */}
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-xl border border-slate-200 body-strong text-slate-600 hover:bg-slate-50 transition-all active:scale-95 group"
+              className="h-12 px-5 rounded-xl border border-[#A74A8C] bg-[#A74A8C] body-strong text-white hover:bg-[#842D70] hover:text-white transition-all active:scale-95 group"
               onClick={handleSync}
               disabled={isRefreshing || isLoading}
             >
               <RefreshCw
-                className={`icon-sm ${isRefreshing ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-500"}`}
+                className={`icon-sm text-white ${isRefreshing ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-500"}`}
               />
-              <span className="ml-2 uppercase tracking-widest text-[10px] font-black">
+              <span className="ml-2 uppercase tracking-widest text-[10px] font-black text-white">
                 {isRefreshing ? "Refreshing..." : "Refresh"}
               </span>
             </Button>
@@ -310,28 +312,28 @@ export const ItemMaster = () => {
         </CardContent>
       </Card>
 
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white relative">
+      <Card className="border border-gray-200 shadow-lg shadow-black/10 rounded-2xl overflow-hidden bg-white relative">
         <CardContent className="p-0">
-          <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-400">
             <Table className="w-full">
               <TableHeader>
-                <TableRow className="bg-slate-100 border-b border-slate-200 hover:bg-slate-100">
-                  <TableHead className="px-5 py-4 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap w-[50px]">
+                <TableRow className="bg-gray-100 border-b border-gray-300 hover:bg-gray-100">
+                  <TableHead className="px-5 py-4 text-[11px] font-black text-black uppercase tracking-wider whitespace-nowrap w-[50px]">
                     SL NO
                   </TableHead>
-                  <TableHead className="px-5 py-4 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap w-[150px]">
+                  <TableHead className="px-5 py-4 text-[11px] font-black text-black uppercase tracking-wider whitespace-nowrap w-[150px]">
                     ITEM CODE
                   </TableHead>
-                  <TableHead className="px-5 py-4 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap w-auto">
+                  <TableHead className="px-5 py-4 text-[11px] font-black text-black uppercase tracking-wider whitespace-nowrap w-auto">
                     DESCRIPTION
                   </TableHead>
-                  <TableHead className="px-5 py-4 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap w-[150px]">
+                  <TableHead className="px-5 py-4 text-[11px] font-black text-black uppercase tracking-wider whitespace-nowrap w-[150px]">
                     EAN BARCODE
                   </TableHead>
-                  <TableHead className="px-5 py-4 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap w-[120px]">
+                  <TableHead className="px-5 py-4 text-[11px] font-black text-black uppercase tracking-wider whitespace-nowrap w-[120px]">
                     OPEN QTY
                   </TableHead>
-                  <TableHead className="px-5 py-4 text-[11px] font-black text-slate-900 uppercase tracking-wider whitespace-nowrap text-right w-[150px]">
+                  <TableHead className="px-5 py-4 text-[11px] font-black text-black uppercase tracking-wider whitespace-nowrap text-right w-[150px]">
                     ACTIONS
                   </TableHead>
                 </TableRow>
@@ -341,8 +343,8 @@ export const ItemMaster = () => {
                   <TableRow>
                     <TableCell colSpan={6} className="h-40 text-center">
                       <div className="flex flex-col items-center gap-4">
-                        <Loader2 className="icon-xl text-blue-600 animate-spin" />
-                        <p className="text-sm font-black text-slate-400 uppercase">
+                        <Loader2 className="icon-xl text-black animate-spin" />
+                        <p className="text-sm font-black text-black uppercase">
                           Loading Item List ...
                         </p>
                       </div>
@@ -352,7 +354,7 @@ export const ItemMaster = () => {
                   <TableRow>
                     <TableCell
                       colSpan={6}
-                      className="h-40 text-center text-slate-400 font-bold uppercase tracking-widest"
+                      className="h-40 text-center text-black font-bold uppercase tracking-widest"
                     >
                       {search
                         ? `No results found for "${search}"`
@@ -362,25 +364,25 @@ export const ItemMaster = () => {
                 ) : (
                   items.map((item, idx) => (
                     <TableRow
-                      key={item.id}
-                      className="group border-b border-slate-50 even:bg-slate-50/30 hover:bg-blue-50/50 transition-all font-bold"
+                      key={item.id || item.item_code || idx}
+                      className="group border-b border-gray-200 even:bg-gray-50 hover:bg-gray-100 transition-all font-bold"
                     >
-                      <TableCell className="px-5 py-4 text-sm font-black text-slate-600 uppercase tracking-tight whitespace-nowrap">
+                      <TableCell className="px-5 py-4 text-sm font-black text-black uppercase tracking-tight whitespace-nowrap">
                         {(page - 1) * PAGE_SIZE + idx + 1}
                       </TableCell>
-                      <TableCell className="px-5 py-4 text-sm font-black text-slate-950 uppercase tracking-tight whitespace-nowrap">
+                      <TableCell className="px-5 py-4 text-sm font-black text-black uppercase tracking-tight whitespace-nowrap">
                         {item.item_code}
                       </TableCell>
-                      <TableCell className="px-5 text-sm font-bold text-slate-800 py-4 leading-relaxed group-hover:text-slate-950 transition-colors">
+                      <TableCell className="px-5 text-sm font-bold text-black py-4 leading-relaxed group-hover:text-black transition-colors">
                         {item.item_description}
                       </TableCell>
-                      <TableCell className="px-5 py-4 text-sm font-bold text-slate-700 whitespace-nowrap">
-                        {item.ean_barcode || "—"}
+                      <TableCell className="px-5 py-4 text-sm font-bold text-black whitespace-nowrap">
+                        {item.item_code || "—"}
                       </TableCell>
                       <TableCell className="px-5 py-4 whitespace-nowrap">
                         <Badge
                           variant="outline"
-                          className="rounded-lg border border-blue-200 bg-blue-50/30 text-sm font-bold px-3 py-1 text-blue-700 shadow-sm whitespace-nowrap"
+                          className="rounded-lg border border-gray-300 bg-gray-100 text-sm font-bold px-3 py-1 text-black shadow-sm whitespace-nowrap"
                         >
                           {item.open_quantity ?? 0}
                         </Badge>
@@ -391,7 +393,7 @@ export const ItemMaster = () => {
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-9 w-9 rounded-xl bg-slate-100 text-slate-800 border-1 border-slate-200 shadow-md shadow-slate-300 hover:bg-blue-600 hover:text-white transition-all"
+                            className="h-9 w-9 rounded-xl bg-white text-black border border-gray-300 shadow-md shadow-black/10 hover:bg-black hover:text-white transition-all"
                             onClick={() => handleView(item)}
                           >
                             <Eye className="h-4 w-4" />
@@ -399,7 +401,7 @@ export const ItemMaster = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-9 w-9 rounded-xl bg-slate-100 text-slate-800 border-1 border-slate-200 shadow-md shadow-slate-300 hover:bg-orange-500 hover:text-white transition-all"
+                            className="h-9 w-9 rounded-xl bg-white text-black border border-gray-300 shadow-md shadow-black/10hover:bg-[#A74A8C] hover:text-white hover:border-[#A74A8C] transition-all"
                             onClick={() => handleOpenDialog(item)}
                           >
                             <Edit2 className="h-4 w-4" />
@@ -409,31 +411,31 @@ export const ItemMaster = () => {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-9 w-9 rounded-xl bg-slate-100 text-slate-800 border-1 border-slate-200 shadow-md shadow-slate-300 hover:bg-red-600 hover:text-white transition-all"
+                                className="h-9 w-9 rounded-xl bg-white text-black border border-gray-300 shadow-md shadow-black/10 hover:bg-black hover:text-white transition-all"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>
-                            <AlertDialogContent className="rounded-[2rem] border-0 shadow-2xl p-0 overflow-hidden bg-white">
-                              <div className="bg-rose-600 py-8 w-full flex items-center justify-center gap-2 relative">
+                            <AlertDialogContent className="rounded-[2rem] border border-gray-300 shadow-2xl p-0 overflow-hidden bg-white">
+                              <div className="bg-black py-8 w-full flex items-center justify-center gap-2 relative">
                                 <Trash2 className="icon-xl text-white relative z-10" />
                                 <AlertDialogTitle className="text-2xl font-black text-white tracking-tight relative z-10">
                                   {config.strings.deleteDialog.title}
                                 </AlertDialogTitle>
                               </div>
                               <div className="p-10 text-center flex flex-col items-center">
-                                <AlertDialogDescription className="body-strong text-slate-500 pt-2 text-[15px] leading-relaxed mx-auto text-center">
+                                <AlertDialogDescription className="body-strong text-black pt-2 text-[15px] leading-relaxed mx-auto text-center">
                                   {config.strings.deleteDialog.descriptionTemplate.replace(
                                     "{itemcode}",
                                     item.item_code,
                                   )}
                                 </AlertDialogDescription>
                                 <div className="flex gap-4 w-full mt-10">
-                                  <AlertDialogCancel className="rounded-xl border-slate-200 body-strong flex-1 h-12 text-slate-600 hover:bg-slate-50">
+                                  <AlertDialogCancel className="rounded-xl border-gray-300 body-strong flex-1 h-12 text-black hover:bg-gray-100">
                                     {config.strings.deleteDialog.cancelBtn}
                                   </AlertDialogCancel>
                                   <AlertDialogAction
-                                    className="bg-rose-600 hover:bg-rose-700 body-strong rounded-xl px-10 flex-1 h-12 text-white transition-all active:scale-95"
+                                    className="bg-black hover:bg-gray-800 body-strong rounded-xl px-10 flex-1 h-12 text-white border border-black transition-all active:scale-95"
                                     onClick={() => handleRemove(item.id)}
                                   >
                                     {config.strings.deleteDialog.confirmBtn}
@@ -451,12 +453,14 @@ export const ItemMaster = () => {
             </Table>
           </div>
 
-          <div className="p-8 border-t border-slate-50 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3 bg-blue-600 px-5 py-2.5 rounded-2xl border border-blue-500/20 shadow-lg shadow-blue-100">
+          <div className="p-8 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-6">
+
+            {/* Violet Total Items Counter */}
+            <div className="flex items-center gap-3 bg-[#A74A8C] px-5 py-2.5 rounded-2xl border border-[#A74A8C] shadow-lg shadow-[#A74A8C]/15">
               <span className="text-[10px] font-black text-white uppercase tracking-[0.2em] whitespace-nowrap">
                 {config.strings.totalCatalog}
               </span>
-              <span className="h-4 w-[2px] bg-blue-400/50 rounded-full mx-1" />
+              <span className="h-4 w-[2px] bg-white/50 rounded-full mx-1" />
               <span className="text-sm font-black text-white tabular-nums">
                 {totalCount}
               </span>
@@ -465,19 +469,19 @@ export const ItemMaster = () => {
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
-                className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+                className="h-12 w-12 rounded-2xl border-2 border-gray-300 bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-black hover:border-black group"
                 disabled={page === 1 || loading}
                 onClick={() => setPage(1)}
               >
-                <ChevronsLeft className="icon-sm text-slate-600" />
+                <ChevronsLeft className="icon-sm text-black group-hover:text-white" />
               </Button>
               <Button
                 variant="outline"
-                className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+                className="h-12 w-12 rounded-2xl border-2 border-gray-300 bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-black hover:border-black group"
                 disabled={page === 1 || loading}
                 onClick={() => setPage((p) => p - 1)}
               >
-                <ChevronLeft className="h-6 w-6 text-slate-600" />
+                <ChevronLeft className="h-6 w-6 text-black group-hover:text-white" />
               </Button>
               <div className="flex items-center gap-2 px-4">
                 {Array.from(
@@ -486,38 +490,45 @@ export const ItemMaster = () => {
                     const p = startPage + i;
                     if (p <= 0) return null;
                     return (
-                      <Button
-                        key={p}
-                        variant={page === p ? "default" : "ghost"}
-                        className={`h-10 w-10 rounded-xl font-black text-xs ${page === p ? "bg-blue-600 text-white shadow-md shadow-blue-100" : "text-slate-400 hover:text-slate-900"}`}
-                        onClick={() => setPage(p)}
-                      >
-                        {p}
-                      </Button>
+                 <Button
+  key={p}
+  variant={page === p ? "default" : "ghost"}
+  className={`!h-10 !w-10 rounded-xl font-black text-xs ${
+    page === p
+      ? "!bg-[#A74A8C] !text-white !border-[#A74A8C] hover:!bg-[#842D70]"
+      : "!bg-white !text-black !border !border-gray-300 hover:!bg-[#A74A8C] hover:!text-white hover:!border-[#A74A8C]"
+  }`}
+  onClick={() => setPage(p)}
+>
+  {p}
+</Button>
                     );
                   },
                 )}
+                
               </div>
               <Button
                 variant="outline"
-                className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+                className="h-12 w-12 rounded-2xl border-2 border-gray-300 bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-black hover:border-black group"
                 disabled={page === totalPages || loading}
                 onClick={() => setPage((p) => p + 1)}
               >
-                <ChevronRight className="h-6 w-6 text-slate-600" />
+                <ChevronRight className="h-6 w-6 text-black group-hover:text-white" />
               </Button>
               <Button
                 variant="outline"
-                className="h-12 w-12 rounded-2xl border-2 border-slate-100 p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95"
+                className="h-12 w-12 rounded-2xl border-2 border-gray-300 bg-white p-0 flex items-center justify-center disabled:opacity-30 transition-all active:scale-95 hover:bg-black hover:border-black group"
                 disabled={page === totalPages || loading}
                 onClick={() => setPage(totalPages)}
               >
-                <ChevronsRight className="icon-sm text-slate-600" />
+                <ChevronsRight className="icon-sm text-black group-hover:text-white" />
               </Button>
             </div>
           </div>
         </CardContent>
       </Card>
+
+
     </div>
   );
 };

@@ -1,3 +1,4 @@
+
 import { handleCreateUser } from "@/app/manager/masterManager";
 import { useAppDispatch } from "@/app/store";
 import {
@@ -137,9 +138,9 @@ const UserCreate = () => {
           variant="ghost"
           size="icon"
           onClick={() => navigate("/masters/users")}
-          className="rounded-full bg-slate-300 border-1 border-slate-400 shadow-lg shadow-slate-300 h-10 w-10 transition-all bg-white"
+          className="rounded-full bg-white border border-[#A74A8C]/40 shadow-lg shadow-[#A74A8C]/10 h-10 w-10 transition-all"
         >
-          <ChevronLeft className="h-5 w-5 text-slate-600" />
+          <ChevronLeft className="h-5 w-5 text-[#A74A8C]" />
         </Button>
         <div>
           <h2 className="heading-section !text-2xl">{strings.title}</h2>
@@ -148,9 +149,9 @@ const UserCreate = () => {
 
       <form onSubmit={handleSubmit} className="space-y-8" autoComplete="off">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl bg-white">
-            <CardHeader className="bg-slate-50/50 border-b border-slate-200 py-3 px-6">
-              <CardTitle className="text-2xl text-slate-500 flex items-center gap-2">
+          <Card className="border border-[#A74A8C]/20 shadow-lg shadow-[#A74A8C]/10 rounded-2xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-white to-[#A74A8C]/10 border-b border-[#A74A8C]/20 py-3 px-6">
+              <CardTitle className="text-2xl text-[#A74A8C] flex items-center gap-2">
                 <UserPlus className="icon-md w-5 h-5" /> USER DATA
               </CardTitle>
             </CardHeader>
@@ -195,7 +196,7 @@ const UserCreate = () => {
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 <Label className="label-bold text-slate-800 uppercase text-sm flex items-center justify-between">
                   <span>Mapped Zones (Select Multiple)</span>
-                  <span className="text-xs text-blue-600 font-semibold">
+                  <span className="text-xs text-[#A74A8C] font-semibold">
                     {selectedZones.length} Selected
                   </span>
                 </Label>
@@ -209,8 +210,8 @@ const UserCreate = () => {
                         onClick={() => toggleZone(z)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                           isSelected
-                            ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                            ? "bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] text-[#D8B667] border-[#A62E9C] shadow-sm"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-[#A74A8C]/10 hover:border-[#A74A8C]/40"
                         }`}
                       >
                         {z}
@@ -277,16 +278,16 @@ const UserCreate = () => {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl bg-white">
-            <CardHeader className="bg-slate-50/50 border-b border-slate-200 py-4 px-8">
-              <CardTitle className="text-2xl text-slate-500 flex items-center justify-between">
+          <Card className="border border-[#A74A8C]/20 shadow-lg shadow-[#A74A8C]/10 rounded-2xl bg-white">
+            <CardHeader className="bg-gradient-to-r from-white to-[#A74A8C]/10 border-b border-[#A74A8C]/20 py-4 px-8">
+              <CardTitle className="text-2xl text-[#A74A8C] flex items-center justify-between">
                 <span>USER PERMISSIONS</span>
                 <div className="flex items-center gap-3">
                   <span className="body-strong text-sm text-slate-500 uppercase tracking-widest">
                     Select All
                   </span>
                   <Checkbox
-                    className="h-7 w-7 border-slate-300 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                    className="h-7 w-7 border-[#A74A8C]/40 data-[state=checked]:bg-[#A62E9C] data-[state=checked]:border-[#A62E9C]"
                     checked={readPages.length === permissionsList.length}
                     onCheckedChange={() => toggleAll("read")}
                   />
@@ -299,14 +300,14 @@ const UserCreate = () => {
                   <label
                     key={p.key}
                     htmlFor={p.key}
-                    className="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/30 transition-colors cursor-pointer"
+                    className="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-[#A74A8C]/10 hover:border-[#A74A8C]/30 transition-colors cursor-pointer"
                   >
                     <span className="body-strong text-sm !text-slate-800 uppercase">
                       {p.label}
                     </span>
                     <Checkbox
                       id={p.key}
-                      className="h-5 w-5 border-slate-300 bg-white data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600 transition-all rounded-md shadow-sm"
+                      className="h-5 w-5 border-[#A74A8C]/40 bg-white data-[state=checked]:bg-[#A62E9C] data-[state=checked]:border-[#A62E9C] transition-all rounded-md shadow-sm"
                       checked={readPages.includes(p.key)}
                       onCheckedChange={() => togglePermission(p.key, "read")}
                     />
@@ -322,13 +323,13 @@ const UserCreate = () => {
             type="button"
             variant="ghost"
             onClick={() => navigate("/masters/users")}
-            className="rounded-xl px-10 shadow-md shadow-slate-400 bg-white hover:bg-red-500 hover:text-white text-black transition-all body-strong uppercase tracking-widest text-xs h-11"
+            className="rounded-xl px-10 shadow-md shadow-[#A74A8C]/10 bg-white hover:bg-[#A74A8C] hover:text-white text-black transition-all body-strong uppercase tracking-widest text-xs h-11"
           >
             {strings.discardBtn}
           </Button>
           <Button
             type="submit"
-            className="px-12 bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-200 body-strong text-white uppercase text-xs h-11 transition-all active:scale-95"
+            className="px-12 bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] hover:from-[#A74A8C] hover:to-[#A62E9C] rounded-xl shadow-lg shadow-[#A74A8C]/20 body-strong text-[#D8B667] uppercase text-xs h-11 transition-all active:scale-95"
             disabled={loading}
           >
             {loading ? (

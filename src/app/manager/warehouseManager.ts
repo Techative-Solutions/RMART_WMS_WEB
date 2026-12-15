@@ -10,7 +10,7 @@ import {
   warehouseLoadSuccess,
 } from "../store/warehouseSlice";
 
-const SAP_BASE_URL = "http://wms.giri.in:8083/";
+const SAP_BASE_URL = "https://firstbluepencil26.conveyor.cloud/";
 
 export const handleFetchAllWarehouses =
   (params?: {

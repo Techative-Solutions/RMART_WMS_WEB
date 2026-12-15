@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -71,7 +72,7 @@ const MasterDetail = () => {
   if (loading) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
         <p className="label-bold !text-slate-400 uppercase tracking-widest">
           Synchronizing Master Audit...
         </p>
@@ -84,26 +85,26 @@ const MasterDetail = () => {
   let title = "Master Audit";
   let subtitle = "Entity Detail View";
   let icon = <ClipboardList className="h-8 w-8 text-white" />;
-  let accentColor = "bg-blue-600";
+  let accentColor = "bg-[#A74A8C]";
 
   if (type === "item") {
     activeData = currentItem || items.find((i: any) => i.item_code === id || String(i.id) === id);
     title = "Item Master Insight";
     subtitle = `${activeData?.item_code || activeData?.ITEM_CODE || id || "Unknown SKU"}`;
     icon = <Package className="h-8 w-8 text-white" />;
-    accentColor = "bg-blue-600";
+    accentColor = "bg-[#A74A8C]";
   } else if (type === "warehouse") {
     activeData = currentWarehouse;
     title = "Facility Architecture";
     subtitle = `${activeData?.warehouse_code || "Main Node"}`;
     icon = <Building2 className="h-8 w-8 text-white" />;
-    accentColor = "bg-emerald-600";
+    accentColor = "bg-[#A74A8C]";
   } else if (type === "hst") {
     activeData = currentHST;
     title = "HST Node Configuration";
     subtitle = `${activeData?.device_id || "Peripheral"}`;
     icon = <Smartphone className="h-8 w-8 text-white" />;
-    accentColor = "bg-indigo-600";
+    accentColor = "bg-[#A74A8C]";
   }
 
   if (!activeData) {
@@ -122,7 +123,7 @@ const MasterDetail = () => {
         <Button
           onClick={() => navigate(-1)}
           variant="outline"
-          className="rounded-xl px-10 h-12 border-2"
+          className="rounded-xl px-10 h-12 border-2 border-[#A74A8C] text-[#A74A8C] hover:bg-[#A74A8C]/5"
         >
           Return to Catalog
         </Button>
@@ -247,7 +248,7 @@ const MasterDetail = () => {
         <Button
           variant="outline"
           size="sm"
-          className="h-10 px-6 rounded-lg bg-white shadow-sm border-slate-200 font-bold text-slate-900 hover:bg-slate-50"
+          className="h-10 px-6 rounded-lg bg-white shadow-sm border-[#A74A8C]/30 font-bold text-slate-900 hover:bg-[#A74A8C]/5"
           onClick={() => navigate(-1)}
         >
           <div className="flex items-center gap-2">
@@ -272,7 +273,7 @@ const MasterDetail = () => {
           <span className="text-[15px] font-black text-slate-900 uppercase tracking-tighter">
             Record ID:
           </span>
-          <span className="text-[12px] px-2 py-1 bg-blue-600 rounded-md text-white font-bold flex items-center justify-center">
+          <span className="text-[12px] px-2 py-1 bg-[#A74A8C] rounded-md text-white font-bold flex items-center justify-center">
             {id}
           </span>
         </div>
@@ -280,29 +281,29 @@ const MasterDetail = () => {
           <span className="text-[15px] font-black text-slate-900 uppercase tracking-tighter">
             Entity Node:
           </span>
-          <span className="text-[15px] font-black text-slate-600 uppercase underline decoration-slate-200 underline-offset-4 decoration-2">
+          <span className="text-[15px] font-black text-slate-600 uppercase underline decoration-[#A74A8C]/30 underline-offset-4 decoration-2">
             {subtitle}
           </span>
         </div>
       </div>
 
       {/* Core Fields Table */}
-      <Card className="border shadow-sm rounded-3xl overflow-hidden bg-white mt-4">
+      <Card className="border border-[#A74A8C]/20 shadow-sm rounded-3xl overflow-hidden bg-white mt-4">
         <CardContent className="p-0">
-          <div className="flex border-b border-slate-100 px-6 py-4 items-center gap-3">
-            <ClipboardList className="h-4 w-4 text-slate-400" />
+          <div className="flex border-b border-[#A74A8C]/10 px-6 py-4 items-center gap-3">
+            <ClipboardList className="h-4 w-4 text-[#A74A8C]" />
             <span className="text-sm font-black text-slate-900 uppercase tracking-widest">
               Full Document Values
             </span>
           </div>
-          <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-[#A74A8C]/30">
             <Table className="min-w-[1200px]">
-              <TableHeader className="bg-slate-50/50">
-                <TableRow className="border-b border-slate-100 divide-x divide-slate-100">
+              <TableHeader className="bg-[#A74A8C]/5">
+                <TableRow className="border-b border-[#A74A8C]/10 divide-x divide-[#A74A8C]/10">
                   {auditEntries.map((entry, idx) => (
                     <TableHead
                       key={idx}
-                      className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap bg-slate-50/50"
+                      className="label-bold px-4 py-5 text-[13px] tracking-tight text-left whitespace-nowrap bg-[#A74A8C]/5"
                     >
                       <span className="tracking-tighter uppercase whitespace-nowrap">
                         {entry.label}
@@ -312,7 +313,7 @@ const MasterDetail = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <TableRow className="hover:bg-slate-50/50 border-b border-slate-50 last:border-0 transition-colors text-left divide-x divide-slate-50">
+                <TableRow className="hover:bg-[#A74A8C]/5 border-b border-[#A74A8C]/10 last:border-0 transition-colors text-left divide-x divide-[#A74A8C]/10">
                   {auditEntries.map((entry, idx) => (
                     <td
                       key={idx}
@@ -326,7 +327,7 @@ const MasterDetail = () => {
                         </span>
                       ) : (
                         <span
-                          className={`${idx === 0 ? "text-blue-600 font-black" : "text-slate-900 font-black"}  tracking-tighter`}
+                          className={`${idx === 0 ? "text-[#A74A8C] font-black" : "text-slate-900 font-black"}  tracking-tighter`}
                         >
                           {entry.value.toString()}
                         </span>
@@ -342,14 +343,14 @@ const MasterDetail = () => {
 
       {/* Location Layers Table — only for item type */}
       {type === "item" && (
-        <Card className="border shadow-sm rounded-3xl overflow-hidden bg-white">
+        <Card className="border border-[#A74A8C]/20 shadow-sm rounded-3xl overflow-hidden bg-white">
           <CardContent className="p-0">
-            <div className="flex border-b border-slate-100 px-6 py-4 items-center gap-3">
-              <Layers className="h-4 w-4 text-blue-600" />
+            <div className="flex border-b border-[#A74A8C]/10 px-6 py-4 items-center gap-3">
+              <Layers className="h-4 w-4 text-[#A74A8C]" />
               <span className="text-sm font-black text-slate-900 uppercase tracking-widest">
                 Assigned Locations &amp; Layer Config
               </span>
-              <Badge className="ml-auto bg-blue-50 text-blue-600 border border-blue-100 text-[10px] font-black uppercase px-3 py-1 rounded-lg">
+              <Badge className="ml-auto bg-[#A74A8C]/10 text-[#A74A8C] border border-[#A74A8C]/20 text-[10px] font-black uppercase px-3 py-1 rounded-lg">
                 {locationRows.length} Location
                 {locationRows.length !== 1 ? "s" : ""}
               </Badge>
@@ -357,16 +358,16 @@ const MasterDetail = () => {
 
             {locationRows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 gap-3 text-slate-400">
-                <MapPin className="h-10 w-10 text-slate-200" />
+                <MapPin className="h-10 w-10 text-[#A74A8C]/30" />
                 <p className="text-xs font-black uppercase tracking-widest">
                   No Locations Assigned
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200">
+              <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-[#A74A8C]/30">
                 <Table>
-                  <TableHeader className="bg-slate-50/80">
-                    <TableRow className="border-b border-slate-100">
+                  <TableHeader className="bg-[#A74A8C]/5">
+                    <TableRow className="border-b border-[#A74A8C]/10">
                       <TableHead className="px-5 py-4 text-[11px] font-black text-slate-700 uppercase tracking-wider whitespace-nowrap">
                         SL NO
                       </TableHead>
@@ -391,10 +392,10 @@ const MasterDetail = () => {
                       {/* <TableHead className="px-5 py-4 text-[11px] font-black text-slate-700 uppercase tracking-wider whitespace-nowrap">
                         Floor (L6)
                       </TableHead> */}
-                      <TableHead className="px-5 py-4 text-[11px] font-black text-blue-700 uppercase tracking-wider whitespace-nowrap text-right">
+                      <TableHead className="px-5 py-4 text-[11px] font-black text-[#A74A8C] uppercase tracking-wider whitespace-nowrap text-right">
                         Total Cap.
                       </TableHead>
-                      <TableHead className="px-5 py-4 text-[11px] font-black text-emerald-700 uppercase tracking-wider whitespace-nowrap text-right">
+                      <TableHead className="px-5 py-4 text-[11px] font-black text-[#A74A8C] uppercase tracking-wider whitespace-nowrap text-right">
                         Avail. Cap.
                       </TableHead>
                     </TableRow>
@@ -412,7 +413,7 @@ const MasterDetail = () => {
                       return (
                         <TableRow
                           key={row.location_id}
-                          className="border-b border-slate-50 even:bg-slate-50/30 hover:bg-blue-50/40 transition-all"
+                          className="border-b border-[#A74A8C]/10 even:bg-[#A74A8C]/[0.02] hover:bg-[#A74A8C]/5 transition-all"
                         >
                           <TableCell className="px-5 py-4 text-[12px] font-black text-slate-700">
                             {idx + 1}
@@ -440,13 +441,13 @@ const MasterDetail = () => {
                             {row.layer6}
                           </TableCell> */}
                           <TableCell className="px-5 py-4 text-right whitespace-nowrap">
-                            <span className="font-black text-blue-700 font-mono text-[13px]">
+                            <span className="font-black text-[#A74A8C] font-mono text-[13px]">
                               {row.total_capacity}
                             </span>
                           </TableCell>
                           <TableCell className="px-5 py-4 text-right whitespace-nowrap">
                             <div className="flex flex-col items-end gap-1">
-                              <span className="font-black text-emerald-600 font-mono text-[13px]">
+                              <span className="font-black text-[#A74A8C] font-mono text-[13px]">
                                 {row.available_capacity}
                               </span>
                               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
@@ -467,14 +468,14 @@ const MasterDetail = () => {
 
       {/* Location Assignments Table — for HST type */}
       {type === "hst" && (
-        <Card className="border shadow-sm rounded-3xl overflow-hidden bg-white">
+        <Card className="border border-[#A74A8C]/20 shadow-sm rounded-3xl overflow-hidden bg-white">
           <CardContent className="p-0">
-            <div className="flex border-b border-slate-100 px-6 py-4 items-center gap-3">
-              <Layers className="h-4 w-4 text-blue-600" />
+            <div className="flex border-b border-[#A74A8C]/10 px-6 py-4 items-center gap-3">
+              <Layers className="h-4 w-4 text-[#A74A8C]" />
               <span className="text-sm font-black text-slate-900 uppercase tracking-widest">
                 Assigned Locations
               </span>
-              <Badge className="ml-auto bg-blue-50 text-blue-600 border border-blue-100 text-[10px] font-black uppercase px-3 py-1 rounded-lg">
+              <Badge className="ml-auto bg-[#A74A8C]/10 text-[#A74A8C] border border-[#A74A8C]/20 text-[10px] font-black uppercase px-3 py-1 rounded-lg">
                 {hstLocationRows.length} Location
                 {hstLocationRows.length !== 1 ? "s" : ""}
               </Badge>
@@ -482,7 +483,7 @@ const MasterDetail = () => {
 
             {hstLocationRows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 gap-3 text-slate-400">
-                <MapPin className="h-10 w-10 text-slate-200" />
+                <MapPin className="h-10 w-10 text-[#A74A8C]/30" />
                 <p className="text-xs font-black uppercase tracking-widest">
                   No Locations Assigned
                 </p>
@@ -490,8 +491,8 @@ const MasterDetail = () => {
             ) : (
               <div className="overflow-x-auto">
                 <Table>
-                  <TableHeader className="bg-slate-50/80">
-                    <TableRow className="border-b border-slate-100">
+                  <TableHeader className="bg-[#A74A8C]/5">
+                    <TableRow className="border-b border-[#A74A8C]/10">
                       <TableHead className="px-5 py-4 text-[11px] font-black text-slate-700 uppercase tracking-wider">
                         SL NO
                       </TableHead>
@@ -517,7 +518,7 @@ const MasterDetail = () => {
                     {hstLocationRows.map((row, idx) => (
                       <TableRow
                         key={row.locationId}
-                        className="border-b border-slate-50 even:bg-slate-50/30 hover:bg-blue-50/40 transition-all"
+                        className="border-b border-[#A74A8C]/10 even:bg-[#A74A8C]/[0.02] hover:bg-[#A74A8C]/5 transition-all"
                       >
                         <TableCell className="px-5 py-4 text-[12px] font-black text-slate-400">
                           {idx + 1}

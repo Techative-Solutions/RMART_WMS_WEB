@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
@@ -51,13 +52,13 @@ const FloorCreate = () => {
           variant="ghost"
           size="icon"
           onClick={() => navigate("/masters/floors")}
-          className="rounded-full hover:bg-slate-100 shadow-lg shadow-slate-400/50 h-10 w-10 transition-all border border-slate-100 bg-white"
+          className="rounded-full hover:bg-[#F9EDF6] shadow-lg shadow-[#A74A8C]/20 h-10 w-10 transition-all border border-[#DDB9D7] bg-white"
         >
-          <ChevronLeft className="h-5 w-5 text-slate-600" />
+          <ChevronLeft className="h-5 w-5 text-[#A74A8C]" />
         </Button>
         <div>
           <h2 className="heading-section !text-2xl">{strings.title}</h2>
-          <p className="label-bold !text-slate-400 italic">
+          <p className="label-bold !text-[#A74A8C] italic">
             {strings.subtitle.toUpperCase()}
           </p>
         </div>
@@ -65,21 +66,21 @@ const FloorCreate = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6" autoComplete="off">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="md:col-span-2 border-0 shadow-lg shadow-slate-500/50 rounded-3xl overflow-hidden bg-white">
-            <CardHeader className="bg-slate-50/50 border-b border-slate-100 py-4 px-8">
-              <CardTitle className="caption-small !text-slate-500 flex items-center gap-2">
-                <Layers className="icon-sm" /> Floor Hierarchy Configuration
+          <Card className="md:col-span-2 border-0 shadow-lg shadow-[#A74A8C]/20 rounded-3xl overflow-hidden bg-white">
+            <CardHeader className="bg-[#F9EDF6] border-b border-[#DDB9D7] py-4 px-8">
+              <CardTitle className="caption-small !text-[#A62E9C] flex items-center gap-2">
+                <Layers className="icon-sm text-[#A74A8C]" /> Floor Hierarchy Configuration
               </CardTitle>
             </CardHeader>
             <CardContent className="p-8 space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label className="label-bold !text-slate-400 uppercase text-[10px]">
+                  <Label className="label-bold !text-[#A74A8C] uppercase text-[10px]">
                     Floor Name / Identifier
                   </Label>
                   <Input
                     placeholder="e.g. Ground Floor Main"
-                    className="rounded-xl h-12 bg-slate-50/50 border-slate-200 body-strong !text-slate-900 transition-all focus:bg-white focus:ring-4 focus:ring-blue-50"
+                    className="rounded-xl h-12 bg-[#FDF6FC] border-[#DDB9D7] body-strong !text-slate-900 transition-all focus:bg-white focus:border-[#A62E9C] focus:ring-4 focus:ring-[#A62E9C]/20"
                     value={formData.floor_Name}
                     onChange={(e) =>
                       setFormData({ ...formData, floor_Name: e.target.value })
@@ -96,13 +97,13 @@ const FloorCreate = () => {
             type="button"
             variant="ghost"
             onClick={() => navigate("/masters/floors")}
-            className="rounded-xl px-10 transition-all body-strong uppercase tracking-widest text-xs h-12 hover:bg-slate-100"
+            className="rounded-xl px-10 transition-all body-strong uppercase tracking-widest text-xs h-12 text-[#A74A8C] hover:bg-[#F9EDF6]"
           >
             {strings.discardBtn}
           </Button>
           <Button
             type="submit"
-            className="px-12 bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xl shadow-blue-200 body-strong text-white uppercase text-xs h-12 transition-all active:scale-95"
+            className="px-12 bg-[#A62E9C] hover:bg-[#A74A8C] text-white rounded-xl shadow-xl shadow-[#A62E9C]/20 body-strong uppercase text-xs h-12 transition-all active:scale-95"
             disabled={formLoading}
           >
             {formLoading ? (

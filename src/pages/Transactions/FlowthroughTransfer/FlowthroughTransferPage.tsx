@@ -1,3 +1,4 @@
+
 import { handleFetchDispatchHistory } from "@/app/manager/dispatchManager";
 import { useAppDispatch, useAppSelector } from "@/app/store";
 import {
@@ -57,12 +58,12 @@ export default function FlowthroughTransferPage() {
     setLoadingPicklist(true);
     try {
       const res = await api.get(
-        "http://wms.giri.in:8083/api/GRNBasedST/GetFlowThrough",
+        "https://firstbluepencil26.conveyor.cloud/api/GRNBasedST/GetFlowThrough",
       );
       if (res.data && res.data.grpo) {
         const mappedData = res.data.grpo.map((g: any) => ({
           ...g,
-          pickListNo: g.grpoEntry, // Map grpoEntry to pickListNo to match UI expectations
+          pickListNo: g.grpoEntry,
         }));
         setPicklistData(mappedData);
       } else {
@@ -82,7 +83,6 @@ export default function FlowthroughTransferPage() {
 
   const isLoading = dispatchLoading || loadingPicklist;
 
-  // Pre-compute a Map for O(1) lookups of dispatch items (filtered for Flowthrough DISPATCH_TYPE === 1)
   const dispatchMap = useMemo(() => {
     const map = new Map<string, any>();
     (dispatchData || []).forEach((d: any) => {
@@ -97,7 +97,6 @@ export default function FlowthroughTransferPage() {
     return map;
   }, [dispatchData]);
 
-  // Process data for main screen (filtered for Flowthrough dispatchType === 1)
   const processedPicklists = useMemo(() => {
     return picklistData
       .map((pl) => {
@@ -105,7 +104,6 @@ export default function FlowthroughTransferPage() {
         let completedLines = 0;
         let hasOngoingLine = false;
 
-        // Extract items from picklist transfers
         const allItems = pl.transfer.flatMap((t: any) =>
           t.line.map((l: any) => ({ ...l, stockEntry: t.stockEntry })),
         );
@@ -113,7 +111,6 @@ export default function FlowthroughTransferPage() {
         totalLines = allItems.length;
 
         allItems.forEach((item: any) => {
-          // Find matching dispatch item via O(1) Map lookup
           const match = dispatchMap.get(`${pl.pickListNo}-${item.itemCode}`);
 
           if (match) {
@@ -155,7 +152,6 @@ export default function FlowthroughTransferPage() {
       .sort((a, b) => Number(b.pickListNo) - Number(a.pickListNo));
   }, [picklistData, dispatchMap, searchQuery]);
 
-  // Process data for detail screen
   const detailItems = useMemo(() => {
     if (!selectedPicklist || !selectedPicklist.items) return [];
 
@@ -194,7 +190,6 @@ export default function FlowthroughTransferPage() {
     });
   }, [selectedPicklist, dispatchMap]);
 
-  // Group items by Item Code to display multi-warehouse allocations in a single row spanned block
   const groupedDetailItems = useMemo(() => {
     const groups: any[] = [];
     detailItems.forEach((item: any) => {
@@ -225,19 +220,19 @@ export default function FlowthroughTransferPage() {
     switch (status) {
       case "Completed":
         return (
-          <Badge className="bg-emerald-500 hover:bg-emerald-600 font-bold uppercase text-[10px] px-3 py-1">
+          <Badge className="!bg-[#A74A8C] hover:!bg-[#842D70] !text-white border-0 font-bold uppercase text-[10px] px-3 py-1">
             Completed
           </Badge>
         );
       case "Ongoing":
         return (
-          <Badge className="bg-amber-500 hover:bg-amber-600 font-bold uppercase text-[10px] px-3 py-1">
+          <Badge className="!bg-[#A74A8C] hover:!bg-[#842D70] !text-white border-0 font-bold uppercase text-[10px] px-3 py-1">
             Ongoing
           </Badge>
         );
       default:
         return (
-          <Badge className="bg-slate-400 hover:bg-slate-500 font-bold uppercase text-[10px] px-3 py-1">
+          <Badge className="!bg-[#A74A8C] hover:!bg-[#842D70] !text-white border-0 font-bold uppercase text-[10px] px-3 py-1">
             Pending
           </Badge>
         );
@@ -413,8 +408,8 @@ export default function FlowthroughTransferPage() {
         head: [columns],
         body: rows,
         startY: 37,
-        styles: { fontSize: 9 },
-        headStyles: { fillColor: [79, 70, 229] }, // indigo-600
+        styles: { fontSize: 9, textColor: [0, 0, 0] },
+        headStyles: { fillColor: [167, 74, 140], textColor: [255, 255, 255] },
       });
 
       doc.save(`Picklist_${selectedPicklist.pickListNo}_Details.pdf`);
@@ -443,8 +438,8 @@ export default function FlowthroughTransferPage() {
         head: [columns],
         body: rows,
         startY: 32,
-        styles: { fontSize: 10 },
-        headStyles: { fillColor: [79, 70, 229] }, // indigo-600
+        styles: { fontSize: 10, textColor: [0, 0, 0] },
+        headStyles: { fillColor: [167, 74, 140], textColor: [255, 255, 255] },
       });
 
       doc.save(`Flowthrough_Picklist_Report.pdf`);
@@ -452,18 +447,20 @@ export default function FlowthroughTransferPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-[#FDF6FC]/50 p-4 min-h-screen">
       {/* HEADER SECTION */}
-      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border-1 border-slate-50 shadow-md shadow-slate-400 rounded-2xl mb-2 w-full">
+      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border border-gray-200 shadow-md rounded-2xl mb-2 w-full">
         <div className="flex items-center gap-6 w-full flex-1">
           <div className="flex items-center gap-4 flex-1">
             {selectedPicklist ? (
               <Button
                 variant="ghost"
-                className="rounded-xl px-4 shrink-0 bg-slate-100 text-slate-800 border border-slate-200 shadow-md shadow-slate-400 animate-in fade-in"
+                className="rounded-xl px-4 shrink-0 !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] shadow-md animate-in fade-in"
+                style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
                 onClick={() => setSelectedPicklist(null)}
               >
-                <ArrowLeft className="w-5 h-5 mr-2" /> Back
+                <ArrowLeft className="w-5 h-5 mr-2 text-white" />
+                Back
               </Button>
             ) : (
               <Tabs
@@ -471,22 +468,22 @@ export default function FlowthroughTransferPage() {
                 onValueChange={setActiveTab}
                 className="w-[320px] shrink-0"
               >
-                <TabsList className="grid w-full grid-cols-3 h-12 bg-slate-50/50 rounded-2xl p-1 shadow-inner shadow-slate-400 border border-slate-100">
+                <TabsList className="grid w-full grid-cols-3 h-12 bg-gray-100 rounded-2xl p-1 shadow-inner border border-gray-200">
                   <TabsTrigger
                     value="Pending"
-                    className="rounded-xl h-8 font-bold data-[state=active]:bg-indigo-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-slate-500 transition-all text-[11px] text-slate-500 uppercase tracking-wider"
+                    className="rounded-xl h-8 font-bold data-[state=active]:!bg-[#A74A8C] data-[state=active]:!text-white data-[state=active]:shadow-md transition-all text-[11px] !text-black uppercase tracking-wider"
                   >
                     Pending
                   </TabsTrigger>
                   <TabsTrigger
                     value="Ongoing"
-                    className="rounded-xl h-8 font-bold data-[state=active]:bg-amber-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-slate-500 transition-all text-[11px] text-slate-500 uppercase tracking-wider"
+                    className="rounded-xl h-8 font-bold data-[state=active]:!bg-[#A74A8C] data-[state=active]:!text-white data-[state=active]:shadow-md transition-all text-[11px] !text-black uppercase tracking-wider"
                   >
                     Ongoing
                   </TabsTrigger>
                   <TabsTrigger
                     value="Completed"
-                    className="rounded-xl h-8 font-bold data-[state=active]:bg-emerald-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-slate-500 transition-all text-[11px] text-slate-500 uppercase tracking-wider"
+                    className="rounded-xl h-8 font-bold data-[state=active]:!bg-[#A74A8C] data-[state=active]:!text-white data-[state=active]:shadow-md transition-all text-[11px] !text-black uppercase tracking-wider"
                   >
                     Completed
                   </TabsTrigger>
@@ -494,17 +491,18 @@ export default function FlowthroughTransferPage() {
               </Tabs>
             )}
 
-            <h2 className="text-xl font-bold text-slate-800 tracking-tight ml-2 shrink-0">
+            <h2 className="text-xl font-bold text-black tracking-tight ml-2 shrink-0">
               {selectedPicklist && `Picklist: ${selectedPicklist.pickListNo}`}
             </h2>
+
             {!selectedPicklist && (
               <div className="relative flex-1 max-w-xl shrink-0">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
                 <input
                   placeholder="Search GRPO Doc No..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-12 w-full pl-11 rounded-2xl bg-slate-100 border-slate-200 text-sm font-bold text-slate-700 shadow-inner shadow-slate-400 focus-visible:ring-indigo-500 focus-visible:outline-none transition-all"
+                  className="h-12 w-full pl-11 rounded-2xl bg-white border border-gray-300 text-sm font-bold text-black placeholder:text-gray-500 shadow-inner focus-visible:ring-[#A74A8C] focus-visible:outline-none transition-all"
                 />
               </div>
             )}
@@ -513,7 +511,8 @@ export default function FlowthroughTransferPage() {
           <div className="flex items-center gap-4 ml-auto shrink-0">
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-2xl bg-white hover:bg-emerald-50 border-1 border-slate-200 shadow-md shadow-slate-400 hover:shadow-lg hover:shadow-slate-400 font-black text-[10px] uppercase tracking-widest text-emerald-650 flex gap-2 active:scale-95 transition-all"
+              className="h-12 px-5 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] shadow-md font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
               onClick={handleExportExcel}
               disabled={
                 isLoading ||
@@ -522,12 +521,14 @@ export default function FlowthroughTransferPage() {
                   : filteredPicklists.length === 0)
               }
             >
-              <FileSpreadsheet className="w-4 h-4" />
+              <FileSpreadsheet className="w-4 h-4 text-white" />
               <span>Excel</span>
             </Button>
+
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-2xl bg-white hover:bg-indigo-50 border-1 border-slate-200 shadow-md shadow-slate-400 hover:shadow-lg hover:shadow-slate-400 font-black text-[10px] uppercase tracking-widest text-indigo-700 flex gap-2 active:scale-95 transition-all"
+              className="h-12 px-5 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] shadow-md font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
               onClick={handleExportPDF}
               disabled={
                 isLoading ||
@@ -536,17 +537,19 @@ export default function FlowthroughTransferPage() {
                   : filteredPicklists.length === 0)
               }
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-4 h-4 text-white" />
               <span>PDF</span>
             </Button>
+
             <Button
               variant="outline"
-              className="h-12 px-5 rounded-2xl bg-white hover:bg-slate-50 border-1 border-slate-200 shadow-md shadow-slate-400 hover:shadow-lg hover:shadow-slate-400 font-black text-[10px] uppercase tracking-widest text-slate-600 flex gap-2 active:scale-95 transition-all"
+              className="h-12 px-5 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] shadow-md font-black text-[10px] uppercase tracking-widest flex gap-2 active:scale-95 transition-all"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
               onClick={fetchData}
               disabled={isLoading}
             >
               <RefreshCw
-                className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`}
+                className={`w-4 h-4 text-white ${isLoading ? "animate-spin" : ""}`}
               />
               <span>Refresh</span>
             </Button>
@@ -555,41 +558,41 @@ export default function FlowthroughTransferPage() {
       </div>
 
       {/* TABLE SECTION */}
-      <Card className="border-1 border-slate-50 shadow-md shadow-slate-400 rounded-2xl overflow-hidden bg-white">
+      <Card className="border border-gray-200 shadow-md rounded-2xl overflow-hidden bg-white">
         <CardContent className="p-0">
-          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200 min-h-[500px]">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#A74A8C] hover:scrollbar-thumb-[#842D70] min-h-[500px]">
             {isLoading ? (
               <div className="flex justify-center items-center py-24">
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-650" />
+                <Loader2 className="w-8 h-8 animate-spin text-[#A74A8C]" />
               </div>
             ) : !selectedPicklist ? (
               <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-100 sticky top-0 z-10">
+                <thead className="bg-gray-100 sticky top-0 z-10">
                   <tr>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap border-b border-gray-200">
                       SL No
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap border-b border-gray-200">
                       GRPO Doc No
                     </th>
-
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap border-b border-gray-200">
                       Zone
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap border-b border-gray-200">
                       Progress
                     </th>
-                    <th className="px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap border-b border-slate-200">
+                    <th className="px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap border-b border-gray-200">
                       Status
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+
+                <tbody className="divide-y divide-gray-200">
                   {paginatedPicklists.length === 0 ? (
                     <tr>
                       <td
                         colSpan={5}
-                        className="py-16 text-center text-slate-400 font-bold"
+                        className="py-16 text-center text-black font-bold"
                       >
                         No Picklists Found
                       </td>
@@ -598,29 +601,29 @@ export default function FlowthroughTransferPage() {
                     paginatedPicklists.map((pl, idx) => (
                       <tr
                         key={pl.pickListNo}
-                        className="hover:bg-slate-50/50 cursor-pointer transition-colors group"
+                        className="hover:bg-gray-50 cursor-pointer transition-colors group"
                         onClick={() => setSelectedPicklist(pl)}
                       >
-                        <td className="px-6 py-4 text-sm font-medium text-slate-500">
+                        <td className="px-6 py-4 text-sm font-medium text-black">
                           {(mainPage - 1) * itemsPerPage + idx + 1}
                         </td>
-                        <td className="px-6 py-4 text-sm font-bold text-slate-800">
+                        <td className="px-6 py-4 text-sm font-bold text-black">
                           {pl.grpoDocNo}
                         </td>
-                        <td className="px-6 py-4 text-sm font-semibold text-slate-600">
+                        <td className="px-6 py-4 text-sm font-semibold text-black">
                           {pl.zone || "---"}
                         </td>
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-2">
-                            <div className="h-2 w-24 bg-slate-100 rounded-full overflow-hidden">
+                            <div className="h-2 w-24 bg-gray-200 rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-indigo-600 rounded-full"
+                                className="h-full bg-[#A74A8C] rounded-full"
                                 style={{
                                   width: `${pl.totalLines > 0 ? (pl.matchedItems / pl.totalLines) * 100 : 0}%`,
                                 }}
                               />
                             </div>
-                            <span className="text-xs font-bold text-slate-500">
+                            <span className="text-xs font-bold text-black">
                               {pl.matchedItems} / {pl.totalLines} Lines
                             </span>
                           </div>
@@ -635,37 +638,38 @@ export default function FlowthroughTransferPage() {
               </table>
             ) : (
               <table className="w-full text-left border-collapse animate-in fade-in">
-                <thead className="bg-slate-100 sticky top-0 z-10">
+                <thead className="bg-gray-100 sticky top-0 z-10">
                   <tr>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       SL No
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       Item Code
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       Item Name
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       Warehouse Code
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       Warehouse Name
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-center text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-center text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       Quantity
                     </th>
-                    <th className="border border-slate-500 px-6 py-4 text-[11px] font-black text-slate-700 uppercase tracking-widest whitespace-nowrap">
+                    <th className="border border-gray-200 px-6 py-4 text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       Status
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+
+                <tbody className="divide-y divide-gray-200">
                   {paginatedDetailItems.length === 0 ? (
                     <tr>
                       <td
                         colSpan={7}
-                        className="border border-slate-500 py-16 text-center text-slate-400 font-bold"
+                        className="border border-gray-200 py-16 text-center text-black font-bold"
                       >
                         No Items Found
                       </td>
@@ -677,13 +681,13 @@ export default function FlowthroughTransferPage() {
                         (alloc: any, allocIdx: number) => (
                           <tr
                             key={`${item.itemCode}-${allocIdx}`}
-                            className="hover:bg-slate-50/30 transition-colors border-b border-slate-100 last:border-0"
+                            className="hover:bg-gray-50 transition-colors border-b border-gray-200 last:border-0"
                           >
                             {allocIdx === 0 && (
                               <>
                                 <td
                                   rowSpan={rowSpan}
-                                  className="border border-slate-500 px-6 py-4 text-sm font-bold text-slate-500 align-middle bg-slate-50/20"
+                                  className="border border-gray-200 px-6 py-4 text-sm font-bold text-black align-middle bg-gray-50"
                                 >
                                   {(detailPage - 1) * itemsPerPage +
                                     itemIdx +
@@ -691,28 +695,28 @@ export default function FlowthroughTransferPage() {
                                 </td>
                                 <td
                                   rowSpan={rowSpan}
-                                  className="border border-slate-500 px-6 py-4 text-sm font-bold text-indigo-650 align-middle bg-slate-50/20"
+                                  className="border border-gray-200 px-6 py-4 text-sm font-bold text-black align-middle bg-gray-50"
                                 >
                                   {item.itemCode}
                                 </td>
                                 <td
                                   rowSpan={rowSpan}
-                                  className="border border-slate-500 px-6 py-4 text-sm font-semibold text-slate-700 align-middle bg-slate-50/20"
+                                  className="border border-gray-200 px-6 py-4 text-sm font-semibold text-black align-middle bg-gray-50"
                                 >
                                   {item.itemName}
                                 </td>
                               </>
                             )}
-                            <td className="border border-slate-500 px-6 py-4 text-sm font-bold text-slate-600">
+                            <td className="border border-gray-200 px-6 py-4 text-sm font-bold text-black">
                               {alloc.whsCode}
                             </td>
-                            <td className="border border-slate-500 px-6 py-4 text-sm font-medium text-slate-600">
+                            <td className="border border-gray-200 px-6 py-4 text-sm font-medium text-black">
                               {alloc.whsName}
                             </td>
-                            <td className="border border-slate-500 px-6 py-4 text-center text-sm font-black text-emerald-650 tabular-nums bg-emerald-50/20">
+                            <td className="border border-gray-200 px-6 py-4 text-center text-sm font-black text-black tabular-nums">
                               {alloc.quantity}
                             </td>
-                            <td className="border border-slate-500 px-6 py-4">
+                            <td className="border border-gray-200 px-6 py-4">
                               {getStatusBadge(alloc.status)}
                             </td>
                           </tr>
@@ -729,14 +733,14 @@ export default function FlowthroughTransferPage() {
 
       {/* Main Table Pagination */}
       {!selectedPicklist && mainTotalPages > 1 && (
-        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md shadow-slate-400 animate-in fade-in">
+        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md border border-gray-200 animate-in fade-in">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100">
+            <div className="w-10 h-10 rounded-xl !bg-[#A74A8C] flex items-center justify-center shadow-lg">
               <Clock className="w-5 h-5 text-white" />
             </div>
-            <p className="text-sm font-black text-slate-800 uppercase tracking-widest">
-              Showing page <span className="text-indigo-650">{mainPage}</span>{" "}
-              of <span className="text-indigo-650">{mainTotalPages}</span>
+            <p className="text-sm font-black text-black uppercase tracking-widest">
+              Showing page <span className="text-black">{mainPage}</span>{" "}
+              of <span className="text-black">{mainTotalPages}</span>
             </p>
           </div>
 
@@ -745,35 +749,42 @@ export default function FlowthroughTransferPage() {
               variant="outline"
               disabled={mainPage === 1}
               onClick={() => setMainPage(1)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
               First
             </Button>
+
             <Button
               variant="outline"
               disabled={mainPage === 1}
               onClick={() => setMainPage((p) => Math.max(1, p - 1))}
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
-              <ChevronLeft className="w-4 h-4 mr-2" />
+              <ChevronLeft className="w-4 h-4 mr-2 text-white" />
               Previous
             </Button>
+
             <Button
               variant="outline"
               disabled={mainPage === mainTotalPages}
               onClick={() =>
                 setMainPage((p) => Math.min(mainTotalPages, p + 1))
               }
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
               Next
-              <ChevronRight className="w-4 h-4 ml-2" />
+              <ChevronRight className="w-4 h-4 ml-2 text-white" />
             </Button>
+
             <Button
               variant="outline"
               disabled={mainPage === mainTotalPages}
               onClick={() => setMainPage(mainTotalPages)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
               Last
             </Button>
@@ -783,14 +794,14 @@ export default function FlowthroughTransferPage() {
 
       {/* Detail Table Pagination */}
       {selectedPicklist && detailTotalPages > 1 && (
-        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md shadow-slate-400 animate-in fade-in">
+        <div className="flex items-center justify-between px-10 py-6 bg-white rounded-2xl shadow-md border border-gray-200 animate-in fade-in">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-100">
+            <div className="w-10 h-10 rounded-xl !bg-[#A74A8C] flex items-center justify-center shadow-lg">
               <Clock className="w-5 h-5 text-white" />
             </div>
-            <p className="text-sm font-black text-slate-800 uppercase tracking-widest">
-              Showing page <span className="text-indigo-650">{detailPage}</span>{" "}
-              of <span className="text-indigo-650">{detailTotalPages}</span>
+            <p className="text-sm font-black text-black uppercase tracking-widest">
+              Showing page <span className="text-black">{detailPage}</span>{" "}
+              of <span className="text-black">{detailTotalPages}</span>
             </p>
           </div>
 
@@ -799,35 +810,42 @@ export default function FlowthroughTransferPage() {
               variant="outline"
               disabled={detailPage === 1}
               onClick={() => setDetailPage(1)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
               First
             </Button>
+
             <Button
               variant="outline"
               disabled={detailPage === 1}
               onClick={() => setDetailPage((p) => Math.max(1, p - 1))}
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
-              <ChevronLeft className="w-4 h-4 mr-2" />
+              <ChevronLeft className="w-4 h-4 mr-2 text-white" />
               Previous
             </Button>
+
             <Button
               variant="outline"
               disabled={detailPage === detailTotalPages}
               onClick={() =>
                 setDetailPage((p) => Math.min(detailTotalPages, p + 1))
               }
-              className="h-12 px-8 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-8 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
               Next
-              <ChevronRight className="w-4 h-4 ml-2" />
+              <ChevronRight className="w-4 h-4 ml-2 text-white" />
             </Button>
+
             <Button
               variant="outline"
               disabled={detailPage === detailTotalPages}
               onClick={() => setDetailPage(detailTotalPages)}
-              className="h-12 px-6 rounded-2xl border-0 bg-slate-200 hover:bg-indigo-50 text-indigo-600 font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              className="h-12 px-6 rounded-2xl !bg-[#A74A8C] hover:!bg-[#842D70] !text-white !border-[#A74A8C] font-black text-[12px] uppercase tracking-widest transition-all active:scale-95 disabled:opacity-30"
+              style={{ backgroundColor: "#A74A8C", color: "#FFFFFF" }}
             >
               Last
             </Button>

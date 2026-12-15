@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/store";
@@ -58,7 +59,7 @@ const GinCreateLine = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-20">
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="rounded-xl">
+        <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="rounded-xl hover:bg-[#A74A8C]/10 hover:text-[#A74A8C]">
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <h1 className="heading-section !text-2xl uppercase tracking-widest">Add Line to Existing GIN</h1>
@@ -66,24 +67,24 @@ const GinCreateLine = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <Card className="border-0 shadow-lg rounded-3xl overflow-hidden">
-          <CardHeader className="bg-slate-50/50 border-b border-slate-100 p-8">
+          <CardHeader className="bg-[#A74A8C]/5 border-b border-[#A74A8C]/15 p-8">
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-blue-600 rounded-2xl shadow-lg shadow-blue-100">
+              <div className="p-3 bg-gradient-to-br from-white to-[#A62E9C] rounded-2xl shadow-lg shadow-[#A74A8C]/20">
                 <ClipboardCheck className="h-6 w-6 text-white" />
               </div>
-              <CardTitle className="text-xl font-black text-slate-800 uppercase tracking-widest">Select Transaction</CardTitle>
+              <CardTitle className="text-xl font-black text-[#A74A8C] uppercase tracking-widest">Select Transaction</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-8 space-y-6">
             <div className="space-y-2">
               <Label className="label-bold uppercase tracking-widest text-[10px] text-slate-400">Transaction / Gate Pass</Label>
               <Select onValueChange={setSelectedHeaderId} value={selectedHeaderId}>
-                <SelectTrigger className="h-14 rounded-xl border-slate-200 font-bold bg-slate-50/50">
+                <SelectTrigger className="h-14 rounded-xl border-[#A74A8C]/20 focus:ring-[#A74A8C]/20 font-bold bg-slate-50/50">
                   <SelectValue placeholder="Select a transaction header..." />
                 </SelectTrigger>
-                <SelectContent className="rounded-2xl border-slate-100 shadow-xl">
+                <SelectContent className="rounded-2xl border-[#A74A8C]/15 shadow-xl">
                   {headers.map((h) => (
-                    <SelectItem key={h?.id} value={h?.id?.toString() || ""} className="font-bold py-3 rounded-xl focus:bg-blue-50">
+                    <SelectItem key={h?.id} value={h?.id?.toString() || ""} className="font-bold py-3 rounded-xl focus:bg-[#A74A8C]/10 focus:text-[#A74A8C]">
                       GP: {h?.gate_pass_number} | {h?.card_name}
                     </SelectItem>
                   ))}
@@ -91,14 +92,14 @@ const GinCreateLine = () => {
               </Select>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-50">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#A74A8C]/10">
               <div className="space-y-2">
                 <Label className="label-bold uppercase tracking-widest text-[10px] text-slate-400">Item Code</Label>
                 <Input
                   placeholder="SKU-001"
                   value={formData.item_code}
                   onChange={(e) => setFormData({ ...formData, item_code: e.target.value })}
-                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold"
+                  className="rounded-xl h-12 bg-slate-50 border-[#A74A8C]/20 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -107,7 +108,7 @@ const GinCreateLine = () => {
                   placeholder="Item Name"
                   value={formData.item_desc}
                   onChange={(e) => setFormData({ ...formData, item_desc: e.target.value })}
-                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold"
+                  className="rounded-xl h-12 bg-slate-50 border-[#A74A8C]/20 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -116,7 +117,7 @@ const GinCreateLine = () => {
                   type="number"
                   value={formData.open_qty}
                   onChange={(e) => setFormData({ ...formData, open_qty: Number(e.target.value) })}
-                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold"
+                  className="rounded-xl h-12 bg-slate-50 border-[#A74A8C]/20 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -125,7 +126,7 @@ const GinCreateLine = () => {
                   type="number"
                   value={formData.received_qty}
                   onChange={(e) => setFormData({ ...formData, received_qty: Number(e.target.value) })}
-                  className="rounded-xl h-12 bg-blue-50 border-blue-100 text-blue-700 font-bold"
+                  className="rounded-xl h-12 bg-[#A74A8C]/5 border-[#A74A8C]/20 text-[#A74A8C] focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 font-bold"
                 />
               </div>
               <div className="space-y-2">
@@ -134,14 +135,14 @@ const GinCreateLine = () => {
                   type="number"
                   value={formData.mrp}
                   onChange={(e) => setFormData({ ...formData, mrp: Number(e.target.value) })}
-                  className="rounded-xl h-12 bg-slate-50 border-slate-200 font-bold"
+                  className="rounded-xl h-12 bg-slate-50 border-[#A74A8C]/20 focus:border-[#A74A8C] focus:ring-[#A74A8C]/20 font-bold"
                 />
               </div>
             </div>
 
             <div className="flex justify-end gap-3 pt-8">
-              <Button type="button" variant="ghost" onClick={() => navigate(-1)} className="rounded-xl h-12 px-8 font-bold text-slate-400">Cancel</Button>
-              <Button type="submit" disabled={!selectedHeaderId} className="bg-blue-600 hover:bg-blue-700 rounded-xl h-12 px-10 font-bold shadow-xl shadow-blue-200 gap-2 uppercase tracking-widest">
+              <Button type="button" variant="ghost" onClick={() => navigate(-1)} className="rounded-xl h-12 px-8 font-bold text-slate-400 hover:bg-[#A74A8C]/10 hover:text-[#A74A8C]">Cancel</Button>
+              <Button type="submit" disabled={!selectedHeaderId} className="bg-gradient-to-r from-white to-[#A62E9C] hover:to-[#A74A8C] text-[#D8B667] rounded-xl h-12 px-10 font-bold shadow-xl shadow-[#A74A8C]/20 gap-2 uppercase tracking-widest">
                 <Save className="h-4 w-4" /> Add Line Item
               </Button>
             </div>

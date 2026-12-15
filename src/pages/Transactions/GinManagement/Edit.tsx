@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/store";
@@ -117,7 +118,7 @@ const GinEdit = () => {
   if (loading && !currentHeader) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
         <p className="label-bold uppercase tracking-widest text-slate-400">
           Loading Edit Interface...
         </p>
@@ -133,9 +134,9 @@ const GinEdit = () => {
             variant="ghost"
             size="icon"
             onClick={() => navigate(-1)}
-            className="rounded-full bg-white border border-slate-200 h-10 w-10 shadow-md hover:shadow-lg active:scale-95 transition-all"
+            className="rounded-full bg-white border border-[#A74A8C]/30 h-10 w-10 shadow-md hover:shadow-lg active:scale-95 transition-all hover:bg-[#A74A8C]/10"
           >
-            <ChevronLeft className="h-5 w-5 text-slate-600" />
+            <ChevronLeft className="h-5 w-5 text-[#A74A8C]" />
           </Button>
           <div>
             <h1 className="heading-section !text-2xl uppercase tracking-widest">
@@ -152,14 +153,14 @@ const GinEdit = () => {
 
       {!isLineEdit ? (
         /* HEADER EDIT MODE */
-        <Card className="border-0 shadow-2xl shadow-slate-200/50 rounded-[40px] overflow-hidden bg-white mx-4">
-          <CardHeader className="bg-slate-50 p-10 border-b border-slate-100 flex flex-row items-center justify-between">
+        <Card className="border-0 shadow-2xl shadow-[#A74A8C]/10 rounded-[40px] overflow-hidden bg-white mx-4">
+          <CardHeader className="bg-[#A74A8C]/5 p-10 border-b border-[#A74A8C]/15 flex flex-row items-center justify-between">
             <div className="flex items-center gap-5">
-              <div className="w-14 h-14 rounded-3xl bg-blue-600 flex items-center justify-center shadow-xl shadow-blue-100">
+              <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-white to-[#A62E9C] flex items-center justify-center shadow-xl shadow-[#A74A8C]/20">
                 <ClipboardCheck className="w-7 h-7 text-white" />
               </div>
               <div>
-                <CardTitle className="text-2xl font-black uppercase tracking-tight text-slate-800">
+                <CardTitle className="text-2xl font-black uppercase tracking-tight text-[#A74A8C]">
                   Master Info
                 </CardTitle>
                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">
@@ -169,7 +170,7 @@ const GinEdit = () => {
             </div>
             <Button
               onClick={handleSaveHeader}
-              className="bg-blue-600 hover:bg-blue-700 h-12 px-8 rounded-2xl shadow-lg shadow-blue-100 font-bold gap-2 active:scale-95 transition-all"
+              className="bg-gradient-to-r from-white to-[#A62E9C] hover:to-[#A74A8C] text-[#D8B667] h-12 px-8 rounded-2xl shadow-lg shadow-[#A74A8C]/20 font-bold gap-2 active:scale-95 transition-all"
             >
               <Save className="w-4 h-4" /> Save Changes
             </Button>
@@ -185,7 +186,7 @@ const GinEdit = () => {
                   onChange={(e) =>
                     setHeaderForm({ ...headerForm, card_code: e.target.value })
                   }
-                  className="h-14 rounded-2xl bg-slate-50/50 border-slate-200 font-black focus:bg-white transition-all text-slate-700"
+                  className="h-14 rounded-2xl bg-slate-50/50 border-[#A74A8C]/20 font-black focus:bg-white focus-visible:ring-[#A74A8C] transition-all text-slate-700"
                 />
               </div>
               <div className="space-y-2">
@@ -197,7 +198,7 @@ const GinEdit = () => {
                   onChange={(e) =>
                     setHeaderForm({ ...headerForm, card_name: e.target.value })
                   }
-                  className="h-14 rounded-2xl bg-slate-50/50 border-slate-200 font-black focus:bg-white transition-all text-slate-700"
+                  className="h-14 rounded-2xl bg-slate-50/50 border-[#A74A8C]/20 font-black focus:bg-white focus-visible:ring-[#A74A8C] transition-all text-slate-700"
                 />
               </div>
               <div className="space-y-2">
@@ -212,7 +213,7 @@ const GinEdit = () => {
                       gate_pass_number: e.target.value,
                     })
                   }
-                  className="h-14 rounded-2xl bg-slate-50/50 border-slate-200 font-black focus:bg-white transition-all text-slate-700"
+                  className="h-14 rounded-2xl bg-slate-50/50 border-[#A74A8C]/20 font-black focus:bg-white focus-visible:ring-[#A74A8C] transition-all text-slate-700"
                 />
               </div>
               <div className="space-y-2">
@@ -227,7 +228,7 @@ const GinEdit = () => {
                       grpo_docentry: e.target.value,
                     })
                   }
-                  className="h-14 rounded-2xl bg-slate-50/50 border-slate-200 font-black focus:bg-white transition-all text-slate-700"
+                  className="h-14 rounded-2xl bg-slate-50/50 border-[#A74A8C]/20 font-black focus:bg-white focus-visible:ring-[#A74A8C] transition-all text-slate-700"
                 />
               </div>
             </div>
@@ -235,8 +236,8 @@ const GinEdit = () => {
         </Card>
       ) : (
         /* LINE EDIT MODE */
-        <Card className="border-1 shadow-2xl shadow-blue-100 rounded-[40px] overflow-hidden bg-white mx-4">
-          <CardHeader className="bg-blue-600 p-6 text-white flex flex-row items-center justify-between">
+        <Card className="border-1 shadow-2xl shadow-[#A74A8C]/10 rounded-[40px] overflow-hidden bg-white mx-4">
+          <CardHeader className="bg-gradient-to-r from-white to-[#A74A8C] p-6 text-white flex flex-row items-center justify-between">
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-3xl bg-white/20 flex items-center justify-center backdrop-blur-md shadow-inner">
                 <Tag className="w-7 h-7 text-white" />
@@ -245,14 +246,14 @@ const GinEdit = () => {
                 <CardTitle className="text-2xl font-black uppercase tracking-tight text-white">
                   Line Details
                 </CardTitle>
-                <p className="text-[10px] font-black text-blue-100 uppercase tracking-widest mt-0.5">
+                <p className="text-[10px] font-black text-white/80 uppercase tracking-widest mt-0.5">
                   Product & Quantities
                 </p>
               </div>
             </div>
             <Button
               onClick={handleSaveLine}
-              className="bg-white text-blue-600 hover:bg-blue-50 h-12 px-8 rounded-2xl shadow-lg font-bold gap-2 active:scale-95 transition-all"
+              className="bg-white text-[#A74A8C] hover:bg-[#A74A8C]/10 h-12 px-8 rounded-2xl shadow-lg font-bold gap-2 active:scale-95 transition-all"
             >
               <Save className="w-4 h-4" /> Save Line
             </Button>
@@ -260,7 +261,7 @@ const GinEdit = () => {
           <CardContent className="p-6 space-y-4">
             <div className="space-y-4">
               {/* READ-ONLY DETAILS */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 bg-slate-50 rounded-3xl border border-slate-100 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 bg-[#A74A8C]/5 rounded-3xl border border-[#A74A8C]/15 items-center">
                 <div className="space-y-1 md:col-span-3">
                   <Label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
                     Item Code
@@ -268,7 +269,7 @@ const GinEdit = () => {
                   <div>
                     <Badge
                       variant="outline"
-                      className="bg-white border-slate-200 text-slate-600 font-black px-3 py-1 text-sm"
+                      className="bg-white border-[#A74A8C]/30 text-[#A74A8C] font-black px-3 py-1 text-sm"
                     >
                       {lineForm.item_code || "N/A"}
                     </Badge>
@@ -307,7 +308,7 @@ const GinEdit = () => {
                         received_qty: Number(e.target.value),
                       })
                     }
-                    className="h-16 rounded-2xl bg-blue-50/50 border-blue-100 text-blue-700 font-black focus:bg-white transition-all text-2xl px-6"
+                    className="h-16 rounded-2xl bg-[#A74A8C]/5 border-[#A74A8C]/20 text-[#A74A8C] font-black focus:bg-white focus-visible:ring-[#A74A8C] transition-all text-2xl px-6"
                   />
                 </div>
                 <div className="space-y-2">
@@ -320,7 +321,7 @@ const GinEdit = () => {
                     onChange={(e) =>
                       setLineForm({ ...lineForm, expiry_date: e.target.value })
                     }
-                    className="h-16 rounded-2xl bg-slate-50/50 border-slate-200 font-black focus:bg-white transition-all text-slate-800 text-xl px-6"
+                    className="h-16 rounded-2xl bg-slate-50/50 border-[#A74A8C]/20 font-black focus:bg-white focus-visible:ring-[#A74A8C] transition-all text-slate-800 text-xl px-6"
                   />
                 </div>
               </div>

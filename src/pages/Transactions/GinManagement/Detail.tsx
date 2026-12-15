@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/store";
@@ -105,7 +106,7 @@ const GinDetail = () => {
   if (loading && !currentHeader) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
         <p className="label-bold !text-slate-400 uppercase ">
           Loading Transaction Details...
         </p>
@@ -116,8 +117,8 @@ const GinDetail = () => {
   if (!currentHeader && !loading) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-6 animate-in fade-in duration-500">
-        <div className="w-20 h-20 rounded-3xl bg-rose-50 flex items-center justify-center">
-          <Package className="w-10 h-10 text-rose-500" />
+        <div className="w-20 h-20 rounded-3xl bg-[#A74A8C]/10 flex items-center justify-center">
+          <Package className="w-10 h-10 text-[#A74A8C]" />
         </div>
         <div className="text-center">
           <h2 className="heading-section !text-2xl text-slate-900 uppercase">
@@ -129,7 +130,7 @@ const GinDetail = () => {
         </div>
         <Button
           variant="outline"
-          className="rounded-xl px-8 h-12 border-slate-200 font-bold"
+          className="rounded-xl px-8 h-12 border-[#A74A8C]/30 text-[#A74A8C] hover:bg-[#A74A8C]/10 font-bold"
           onClick={() => navigate(-1)}
         >
           Go Back
@@ -141,19 +142,19 @@ const GinDetail = () => {
   return (
     <div className="flex flex-col gap-4 animate-in fade-in duration-500 bg-[#f8fafc]/50 p-4 min-h-screen">
       {/* NEW HEADER DESIGN */}
-      <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-white border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl mb-2 w-full">
+      <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-white border-1 border-[#A74A8C]/20 shadow-lg shadow-[#A74A8C]/10 rounded-2xl mb-2 w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => navigate(-1)}
-            className="rounded-full shadow-lg shadow-slate-200 hover:bg-slate-50 h-10 w-10 transition-all bg-white active:scale-95"
+            className="rounded-full shadow-lg shadow-[#A74A8C]/10 hover:bg-[#A74A8C]/10 h-10 w-10 transition-all bg-white active:scale-95"
           >
-            <ChevronLeft className="h-5 w-5 text-slate-600" />
+            <ChevronLeft className="h-5 w-5 text-[#A74A8C]" />
           </Button>
           <h1 className="text-xl font-black text-slate-900 uppercase tracking-tight flex items-center gap-3 leading-none">
             {currentHeader?.card_name}
-            <span className="text-blue-600/30 font-black">|</span>
+            <span className="text-[#A74A8C]/30 font-black">|</span>
             <span className="text-slate-600">
               GRN: {currentHeader?.grpo_docentry || "N/A"}
             </span>
@@ -167,9 +168,9 @@ const GinDetail = () => {
               Created by: {currentHeader?.created_by || "System"}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 bg-indigo-50 px-3 py-1.5 rounded-xl hover:bg-indigo-600 group transition-all cursor-default shadow-sm shadow-indigo-100">
-            <Calendar className="w-3 h-3 text-indigo-500 group-hover:text-white transition-all" />
-            <span className="text-[10px] font-black text-indigo-600 group-hover:text-white uppercase  transition-all">
+          <div className="flex items-center gap-1.5 bg-[#A74A8C]/10 px-3 py-1.5 rounded-xl hover:bg-[#A74A8C] group transition-all cursor-default shadow-sm shadow-[#A74A8C]/10">
+            <Calendar className="w-3 h-3 text-[#A74A8C] group-hover:text-white transition-all" />
+            <span className="text-[10px] font-black text-[#A74A8C] group-hover:text-white uppercase  transition-all">
               SYNCED: {formatDate(currentHeader?.sync_date)} |{" "}
               {formatTime(currentHeader?.sync_date)}
             </span>
@@ -178,11 +179,11 @@ const GinDetail = () => {
       </div>
 
       <div className="flex-1 space-y-6 min-h-0 items-start pb-10">
-        <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white">
+        <Card className="border-1 border-[#A74A8C]/20 shadow-lg shadow-[#A74A8C]/10 rounded-2xl overflow-hidden bg-white">
           <CardHeader className="bg-white p-7">
             <div className="flex items-center gap-5">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center shadow-inner">
-                <Package className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 rounded-2xl bg-[#A74A8C]/10 flex items-center justify-center shadow-inner">
+                <Package className="w-6 h-6 text-[#A74A8C]" />
               </div>
               <div>
                 <CardTitle className="text-xl font-black text-slate-800 uppercase tracking-tight">
@@ -195,10 +196,10 @@ const GinDetail = () => {
             </div>
           </CardHeader>
           <CardContent className="p-0">
-            <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200">
+            <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#A74A8C]/10 hover:scrollbar-thumb-[#A74A8C]/20">
               <table className="w-full border-collapse min-w-[1100px]">
                 <thead>
-                  <tr className="bg-slate-100">
+                  <tr className="bg-[#A74A8C]/10">
                     <th className="px-5 py-5 text-left text-[11px] font-black text-black uppercase tracking-widest whitespace-nowrap">
                       SL NO
                     </th>
@@ -227,7 +228,7 @@ const GinDetail = () => {
                   {paginatedLines.map((line, idx) => (
                     <tr
                       key={line.id}
-                      className={`hover:bg-blue-100/50 transition-all duration-300 group cursor-default border-b border-slate-100 last:border-0 ${Number(lineId) === line.id ? "bg-blue-50" : ""}`}
+                      className={`hover:bg-[#A74A8C]/5 transition-all duration-300 group cursor-default border-b border-[#A74A8C]/10 last:border-0 ${Number(lineId) === line.id ? "bg-[#A74A8C]/10" : ""}`}
                     >
                       <td className="px-5 py-5 text-sm font-black text-black font-mono">
                         {(currentPage - 1) * itemsPerPage + idx + 1}
@@ -249,7 +250,7 @@ const GinDetail = () => {
                           className={`text-[12px] font-black h-6 px-2 border-0 shadow-sm whitespace-nowrap ${
                             Number((line as any).line_type) === 1 ||
                             Number((line as any).header?.gin_type) === 1
-                              ? "bg-purple-100 text-purple-700 shadow-purple-100/50"
+                              ? "bg-[#A74A8C]/10 text-[#A74A8C] shadow-[#A74A8C]/10"
                               : "bg-emerald-100 text-emerald-700 shadow-emerald-100/50"
                           }`}
                         >
@@ -260,7 +261,7 @@ const GinDetail = () => {
                         </Badge>
                       </td>
                       <td className="px-5 py-5 text-center">
-                        <span className="text-sm font-black text-black bg-blue-50 px-4 py-1.5 rounded-xl shadow-sm shadow-blue-100/50">
+                        <span className="text-sm font-black text-black bg-[#A74A8C]/5 px-4 py-1.5 rounded-xl shadow-sm shadow-[#A74A8C]/10">
                           ₹{line.mrp}
                         </span>
                       </td>
@@ -276,10 +277,10 @@ const GinDetail = () => {
                           </div>
                           <div className="w-px h-6 bg-slate-100" />
                           <div className="flex flex-col items-center">
-                            <span className="text-[9px] font-black text-blue-500 uppercase ">
+                            <span className="text-[9px] font-black text-[#A74A8C] uppercase ">
                               Recv
                             </span>
-                            <span className="text-sm font-black text-blue-700">
+                            <span className="text-sm font-black text-[#A74A8C]">
                               {line.received_qty}
                             </span>
                           </div>
@@ -354,7 +355,7 @@ const GinDetail = () => {
 
             {/* Pagination Footer */}
             {totalPages > 1 && (
-              <div className="p-6 border-t border-slate-50 flex items-center justify-between bg-slate-50/30">
+              <div className="p-6 border-t border-[#A74A8C]/10 flex items-center justify-between bg-[#A74A8C]/[0.02]">
                 <p className="text-[10px] font-black text-slate-400 uppercase ">
                   Page {currentPage} of {totalPages}
                 </p>
@@ -364,7 +365,7 @@ const GinDetail = () => {
                     size="sm"
                     disabled={currentPage === 1}
                     onClick={() => setCurrentPage((prev) => prev - 1)}
-                    className="h-9 px-4 rounded-xl border-slate-200 bg-white hover:bg-slate-50 font-black uppercase text-[9px]  gap-2 transition-all active:scale-95 disabled:opacity-30"
+                    className="h-9 px-4 rounded-xl border-[#A74A8C]/20 bg-white hover:bg-[#A74A8C]/10 hover:text-[#A74A8C] font-black uppercase text-[9px]  gap-2 transition-all active:scale-95 disabled:opacity-30"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                     Prev
@@ -375,7 +376,7 @@ const GinDetail = () => {
                         key={i}
                         variant={currentPage === i + 1 ? "default" : "ghost"}
                         size="icon"
-                        className={`w-8 h-8 rounded-lg font-black text-[10px] ${currentPage === i + 1 ? "bg-blue-600 text-white shadow-lg shadow-blue-100" : "text-slate-400 hover:bg-white hover:text-blue-600"}`}
+                        className={`w-8 h-8 rounded-lg font-black text-[10px] ${currentPage === i + 1 ? "bg-[#A74A8C] text-white shadow-lg shadow-[#A74A8C]/20" : "text-slate-400 hover:bg-white hover:text-[#A74A8C]"}`}
                         onClick={() => setCurrentPage(i + 1)}
                       >
                         {i + 1}
@@ -387,7 +388,7 @@ const GinDetail = () => {
                     size="sm"
                     disabled={currentPage === totalPages}
                     onClick={() => setCurrentPage((prev) => prev + 1)}
-                    className="h-9 px-4 rounded-xl border-slate-200 bg-white hover:bg-slate-50 font-black uppercase text-[9px]  gap-2 transition-all active:scale-95 disabled:opacity-30"
+                    className="h-9 px-4 rounded-xl border-[#A74A8C]/20 bg-white hover:bg-[#A74A8C]/10 hover:text-[#A74A8C] font-black uppercase text-[9px]  gap-2 transition-all active:scale-95 disabled:opacity-30"
                   >
                     Next
                     <ChevronRight className="w-3.5 h-3.5" />

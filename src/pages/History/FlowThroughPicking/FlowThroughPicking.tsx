@@ -1,3 +1,4 @@
+
 import { handleFetchGins } from "@/app/manager/ginManager";
 
 import { useAppDispatch } from "@/app/store";
@@ -66,7 +67,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
       };
 
       const response = await axios.post(
-        "http://wms.giri.in:8083/api/v1/users/get_history_details",
+        "https://firstbluepencil26.conveyor.cloud/api/v1/users/get_history_details",
         payload,
         {
           headers: {
@@ -134,11 +135,26 @@ shadow-lg"
               }}
             >
               <TabsList>
-                <TabsTrigger value="Pending">Pending</TabsTrigger>
+                <TabsTrigger
+                  value="Pending"
+                  className="data-[state=active]:bg-[#A62E9C] data-[state=active]:text-[#D8B667]"
+                >
+                  Pending
+                </TabsTrigger>
 
-                <TabsTrigger value="Partial">Partial</TabsTrigger>
+                <TabsTrigger
+                  value="Partial"
+                  className="data-[state=active]:bg-[#A62E9C] data-[state=active]:text-[#D8B667]"
+                >
+                  Partial
+                </TabsTrigger>
 
-                <TabsTrigger value="Completed">Completed</TabsTrigger>
+                <TabsTrigger
+                  value="Completed"
+                  className="data-[state=active]:bg-[#A62E9C] data-[state=active]:text-[#D8B667]"
+                >
+                  Completed
+                </TabsTrigger>
               </TabsList>
             </Tabs>
 
@@ -151,14 +167,14 @@ left-3
 top-3
 h-4
 w-4
-text-gray-400"
+text-[#A74A8C]"
                 />
 
                 <Input
                   placeholder="Search..."
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
-                  className="pl-10"
+                  className="pl-10 border-[#A74A8C]/50 focus-visible:ring-[#A62E9C]"
                 />
               </div>
 
@@ -176,6 +192,7 @@ text-gray-400"
 
                   getHistoryDetails(statusTab, "FlowThroughPicking");
                 }}
+                className="bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] border-[#A62E9C] hover:from-[#A74A8C] hover:to-[#A62E9C] hover:text-[#D8B667]"
               >
                 <RefreshCw
                   className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -189,7 +206,7 @@ text-gray-400"
         <CardContent className="overflow-auto p-0">
           <table className="w-full">
             <thead>
-              <tr className="bg-indigo-50">
+              <tr className="bg-[#F9EDF6] text-[#A62E9C]">
                 <th className="px-5 py-4">SL NO</th>
 
                 {responseData.length > 0 &&
@@ -224,7 +241,8 @@ py-20"
                     <Loader2
                       className="
 animate-spin
-mx-auto"
+mx-auto
+text-[#A62E9C]"
                     />
                   </td>
                 </tr>
@@ -234,7 +252,7 @@ mx-auto"
                     <tr
                       className="
 cursor-pointer
-hover:bg-slate-50
+hover:bg-[#FDF6FC]
 border-b"
                       onClick={() => {
                         setExpandedRow(expandedRow === index ? null : index);
@@ -254,10 +272,10 @@ border-b"
                               <Badge
                                 className={
                                   value === "Completed"
-                                    ? "bg-green-600"
+                                    ? "bg-[#A62E9C] text-white"
                                     : value === "Partial"
-                                      ? "bg-blue-600"
-                                      : "bg-yellow-500"
+                                      ? "bg-[#A74A8C] text-white"
+                                      : "bg-[#D8B667] text-[#5B4210]"
                                 }
                               >
                                 {value}
@@ -277,14 +295,16 @@ border-b"
                               (x) => x.toUpperCase() !== "LINEDATA",
                             ).length + 1
                           }
-                          className="bg-slate-100"
+                          className="bg-[#FDF6FC]"
                         >
                           <div className="p-5">
-                            <div className="font-bold mb-3">Line Details</div>
+                            <div className="font-bold mb-3 text-[#A62E9C]">
+                              Line Details
+                            </div>
 
                             <div
                               className={`
-border
+border border-[#A74A8C]/30
 rounded-lg
 overflow-auto
 ${row.LINEDATA.length > 10 ? "max-h-[400px]" : ""}
@@ -295,7 +315,8 @@ ${row.LINEDATA.length > 10 ? "max-h-[400px]" : ""}
                                   className="
 sticky
 top-0
-bg-slate-200"
+bg-[#F9EDF6]
+text-[#A62E9C]"
                                 >
                                   <tr>
                                     {Object.keys(row.LINEDATA[0])
@@ -316,7 +337,10 @@ text-left"
 
                                 <tbody>
                                   {row.LINEDATA.map((item: any, i: number) => (
-                                    <tr key={i} className="border-b">
+                                    <tr
+                                      key={i}
+                                      className="border-b border-[#A74A8C]/20 hover:bg-[#FDF6FC]"
+                                    >
                                       {Object.values(item)
 
                                         .map((value: any, j: number) => (
@@ -351,7 +375,8 @@ text-center"
                     <ClipboardCheck
                       className="
 mx-auto
-mb-2"
+mb-2
+text-[#A62E9C]"
                     />
                     No Records Found
                   </td>
@@ -363,13 +388,15 @@ mb-2"
           <div className="flex justify-end gap-3 p-5">
             <Button
               size="sm"
+              variant="outline"
               disabled={page === 1}
               onClick={() => setPage((p) => p - 1)}
+              className="border-[#A62E9C] text-[#A62E9C] hover:bg-[#F9EDF6]"
             >
               <ChevronLeft />
             </Button>
 
-            <span>
+            <span className="text-[#A74A8C]">
               {page}/{totalPages || 1}
             </span>
 
@@ -377,6 +404,7 @@ mb-2"
               size="sm"
               disabled={page === totalPages}
               onClick={() => setPage((p) => p + 1)}
+              className="bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] hover:from-[#A74A8C] hover:to-[#A62E9C]"
             >
               <ChevronRight />
             </Button>

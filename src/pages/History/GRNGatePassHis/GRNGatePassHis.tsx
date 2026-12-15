@@ -1,3 +1,4 @@
+
 import { handleFetchGins } from "@/app/manager/ginManager";
 import { useAppDispatch } from "@/app/store";
 
@@ -64,7 +65,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
       };
 
       const response = await axios.post(
-        "http://wms.giri.in:8083/api/v1/users/get_history_details",
+        "https://firstbluepencil26.conveyor.cloud/api/v1/users/get_history_details",
         payload,
       );
 
@@ -126,16 +127,31 @@ const GinListPage = ({ type }: GinListPageProps) => {
                 }}
               >
                 <TabsList>
-                  <TabsTrigger value="Pending">Pending</TabsTrigger>
+                  <TabsTrigger
+                    value="Pending"
+                    className="data-[state=active]:bg-[#A62E9C] data-[state=active]:text-[#D8B667]"
+                  >
+                    Pending
+                  </TabsTrigger>
 
-                  <TabsTrigger value="Partial">Partial</TabsTrigger>
+                  <TabsTrigger
+                    value="Partial"
+                    className="data-[state=active]:bg-[#A62E9C] data-[state=active]:text-[#D8B667]"
+                  >
+                    Partial
+                  </TabsTrigger>
 
-                  <TabsTrigger value="Completed">Completed</TabsTrigger>
+                  <TabsTrigger
+                    value="Completed"
+                    className="data-[state=active]:bg-[#A62E9C] data-[state=active]:text-[#D8B667]"
+                  >
+                    Completed
+                  </TabsTrigger>
                 </TabsList>
               </Tabs>
 
               <div className="relative">
-                <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-3 w-4 h-4 text-[#A74A8C]" />
 
                 <input
                   value={searchTerm}
@@ -145,7 +161,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
                     setPage(1);
                   }}
                   placeholder="Search..."
-                  className="border rounded-lg pl-10 pr-3 py-2"
+                  className="border border-[#A74A8C]/40 rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#A62E9C]/30"
                 />
               </div>
             </div>
@@ -167,6 +183,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
 
                 getHistoryDetails(statusTab, "GRNGatePass");
               }}
+              className="bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] border-[#A62E9C] hover:from-[#A74A8C] hover:to-[#A62E9C] hover:text-[#D8B667]"
             >
               <RefreshCw
                 className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -179,7 +196,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
         <CardContent className="overflow-auto p-0">
           <table className="w-full">
             <thead>
-              <tr className="bg-indigo-50">
+              <tr className="bg-[#F9EDF6] text-[#A62E9C]">
                 <th className="px-6 py-4">SL NO</th>
 
                 {responseData.length > 0 &&
@@ -199,14 +216,14 @@ const GinListPage = ({ type }: GinListPageProps) => {
               {loading ? (
                 <tr>
                   <td colSpan={100} className="text-center py-20">
-                    <Loader2 className="animate-spin mx-auto" />
+                    <Loader2 className="animate-spin mx-auto text-[#A62E9C]" />
                   </td>
                 </tr>
               ) : paginatedData.length > 0 ? (
                 paginatedData.map((row: any, index: number) => (
                   <Fragment key={index}>
                     <tr
-                      className="border-b cursor-pointer hover:bg-slate-50"
+                      className="border-b cursor-pointer hover:bg-[#FDF6FC]"
                       onClick={() => {
                         setExpandedRow(expandedRow === index ? null : index);
                       }}
@@ -222,7 +239,17 @@ const GinListPage = ({ type }: GinListPageProps) => {
                         .map(([key, value]: any, idx) => (
                           <td key={idx} className="px-6 py-5">
                             {key === "STATUS" ? (
-                              <Badge>{value}</Badge>
+                              <Badge
+                                className={
+                                  value === "Completed"
+                                    ? "bg-[#A62E9C] text-white"
+                                    : value === "Partial"
+                                      ? "bg-[#A74A8C] text-white"
+                                      : "bg-[#D8B667] text-[#5B4210]"
+                                }
+                              >
+                                {value}
+                              </Badge>
                             ) : (
                               String(value ?? "---")
                             )}
@@ -234,17 +261,19 @@ const GinListPage = ({ type }: GinListPageProps) => {
                       <tr>
                         <td
                           colSpan={Object.keys(row).length}
-                          className="bg-slate-100"
+                          className="bg-[#FDF6FC]"
                         >
                           <div className="p-5">
-                            <div className="font-bold mb-3">Line Details</div>
+                            <div className="font-bold mb-3 text-[#A62E9C]">
+                              Line Details
+                            </div>
 
                             <div
-                              className={`border rounded-lg overflow-y-auto ${row.LINEDATA.length > 10 ? "max-h-[400px]" : ""
+                              className={`border border-[#A74A8C]/30 rounded-lg overflow-y-auto ${row.LINEDATA.length > 10 ? "max-h-[400px]" : ""
                                 }`}
                             >
                               <table className="w-full">
-                                <thead className="sticky top-0 bg-slate-200 z-10">
+                                <thead className="sticky top-0 bg-[#F9EDF6] text-[#A62E9C] z-10">
                                   <tr>
                                     {Object.keys(row.LINEDATA[0])
 
@@ -259,7 +288,10 @@ const GinListPage = ({ type }: GinListPageProps) => {
                                 <tbody>
                                   {row.LINEDATA.map(
                                     (line: any, lineIndex: number) => (
-                                      <tr key={lineIndex} className="border-b">
+                                      <tr
+                                        key={lineIndex}
+                                        className="border-b border-[#A74A8C]/20 hover:bg-[#FDF6FC]"
+                                      >
                                         {Object.values(line).map(
                                           (value: any, i: number) => (
                                             <td key={i} className="p-3">
@@ -282,7 +314,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
               ) : (
                 <tr>
                   <td colSpan={100} className="text-center py-20">
-                    <ClipboardCheck className="mx-auto mb-3" />
+                    <ClipboardCheck className="mx-auto mb-3 text-[#A62E9C]" />
                     No Records Found
                   </td>
                 </tr>
@@ -293,13 +325,15 @@ const GinListPage = ({ type }: GinListPageProps) => {
           <div className="flex justify-end gap-3 p-5">
             <Button
               size="sm"
+              variant="outline"
               disabled={page === 1}
               onClick={() => setPage((p) => p - 1)}
+              className="border-[#A62E9C] text-[#A62E9C] hover:bg-[#F9EDF6]"
             >
               <ChevronLeft />
             </Button>
 
-            <span>
+            <span className="text-[#A74A8C]">
               {page}/{totalPages || 1}
             </span>
 
@@ -307,6 +341,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
               size="sm"
               disabled={page === totalPages}
               onClick={() => setPage((p) => p + 1)}
+              className="bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] hover:from-[#A74A8C] hover:to-[#A62E9C]"
             >
               <ChevronRight />
             </Button>

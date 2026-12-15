@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   Dialog,
@@ -23,28 +24,28 @@ const DetailPopup: React.FC<DetailPopupProps> = ({
   if (!floor) return null;
 
   const DetailRow = ({ label, value, icon: Icon }: any) => (
-    <div className="flex items-center justify-between p-4 bg-slate-50/50 rounded-2xl border border-slate-100/50 group hover:bg-white hover:shadow-md transition-all duration-300">
+    <div className="flex items-center justify-between p-4 bg-[#F9EDF6]/50 rounded-2xl border border-[#DDB9D7]/50 group hover:bg-white hover:shadow-md transition-all duration-300">
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-white rounded-xl shadow-sm text-slate-400 group-hover:text-blue-600 transition-colors">
+        <div className="p-2 bg-white rounded-xl shadow-sm text-[#A74A8C] group-hover:text-[#A62E9C] transition-colors">
           <Icon className="h-4 w-4" />
         </div>
-        <span className="caption-small !text-slate-400 uppercase tracking-widest">
+        <span className="caption-small !text-[#A74A8C] uppercase tracking-widest">
           {label}
         </span>
       </div>
-      <span className="body-strong !text-slate-900">{value || "-"}</span>
+      <span className="body-strong !text-[#A62E9C]">{value || "-"}</span>
     </div>
   );
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-0 shadow-2xl bg-white">
-        <DialogHeader className="p-10 bg-slate-900 text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
+        <DialogHeader className="p-10 bg-gradient-to-r from-[#A74A8C] to-[#A62E9C] text-white relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
           <div className="relative z-10 flex items-center justify-between">
             <div className="flex items-center gap-5">
-              <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-xl shadow-blue-500/20 ring-4 ring-white/10">
-                <Layers className="h-7 w-7 text-white" />
+              <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-xl shadow-[#A62E9C]/20 ring-4 ring-white/10">
+                <Layers className="h-7 w-7 text-[#A62E9C]" />
               </div>
               <div>
                 <DialogTitle className="text-2xl font-black tracking-tight font-display">
@@ -52,7 +53,7 @@ const DetailPopup: React.FC<DetailPopupProps> = ({
                 </DialogTitle>
                 <Badge
                   variant="secondary"
-                  className="mt-1 bg-white/10 text-blue-300 border-0 hover:bg-white/20 transition-colors label-bold uppercase tracking-widest text-[10px]"
+                  className="mt-1 bg-white/10 text-[#D8B667] border-0 hover:bg-white/20 transition-colors label-bold uppercase tracking-widest text-[10px]"
                 >
                   ID: {floor.id}
                 </Badge>
@@ -75,14 +76,14 @@ const DetailPopup: React.FC<DetailPopupProps> = ({
             />
           </div>
 
-          <div className="p-8 bg-blue-50/30 rounded-[2rem] border border-blue-100/50 flex flex-col items-center gap-6 group hover:bg-blue-50 transition-all duration-500">
+          <div className="p-8 bg-[#F9EDF6]/50 rounded-[2rem] border border-[#DDB9D7]/50 flex flex-col items-center gap-6 group hover:bg-[#F9EDF6] transition-all duration-500">
             <div className="flex items-center gap-3 self-start">
-              <Barcode className="h-5 w-5 text-blue-600" />
-              <span className="caption-small !text-blue-600 uppercase tracking-widest font-black">
+              <Barcode className="h-5 w-5 text-[#A62E9C]" />
+              <span className="caption-small !text-[#A62E9C] uppercase tracking-widest font-black">
                 Generated Barcode
               </span>
             </div>
-            <div className="bg-white p-6 rounded-2xl shadow-xl shadow-blue-100 ring-1 ring-blue-50 group-hover:scale-105 transition-transform duration-500">
+            <div className="bg-white p-6 rounded-2xl shadow-xl shadow-[#A74A8C]/10 ring-1 ring-[#DDB9D7] group-hover:scale-105 transition-transform duration-500">
               <BarcodeDisplay
                 value={floor.barcode}
                 width={2}
@@ -93,9 +94,9 @@ const DetailPopup: React.FC<DetailPopupProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-            <Calendar className="h-4 w-4 text-slate-400" />
-            <span className="body-main !text-sm !text-slate-500 italic">
+          <div className="flex items-center gap-3 p-4 bg-[#F9EDF6] rounded-2xl border border-[#DDB9D7]">
+            <Calendar className="h-4 w-4 text-[#A74A8C]" />
+            <span className="body-main !text-sm !text-[#A74A8C] italic">
               Last updated on{" "}
               {new Date(
                 floor.updated_at || floor.created_at,

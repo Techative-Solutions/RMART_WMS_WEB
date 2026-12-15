@@ -1,3 +1,4 @@
+
 import { handleFetchAllWarehouses } from "@/app/manager/warehouseManager";
 import { useAppDispatch, useAppSelector } from "@/app/store";
 import { API_ENDPOINTS } from "@/core/config/endpoints";
@@ -91,31 +92,31 @@ const SearchableDropdown = ({
           setIsOpen(!isOpen);
           setSearch("");
         }}
-        className="h-11 w-full px-4 rounded-xl border border-slate-200 focus:ring-4 focus:ring-blue-50 transition-all bg-white text-sm font-bold flex items-center justify-between cursor-pointer disabled:opacity-50 text-slate-900 text-left outline-none hover:border-blue-300"
+        className="h-11 w-full px-4 rounded-xl border border-[#DDB9D7] focus:ring-4 focus:ring-[#F9EDF6] transition-all bg-white text-sm font-bold flex items-center justify-between cursor-pointer disabled:opacity-50 text-black text-left outline-none hover:border-[#A62E9C]"
       >
         <span
           className={
             selectedOption
-              ? "text-slate-900 text-ellipsis overflow-hidden whitespace-nowrap"
+              ? "text-black text-ellipsis overflow-hidden whitespace-nowrap"
               : "text-slate-400"
           }
         >
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />
+        <ChevronDown className="h-4 w-4 text-[#A74A8C] shrink-0" />
       </button>
 
       {isOpen && (
-        <div className="absolute z-50 mt-1.5 w-full bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="p-2 border-b border-slate-100 flex items-center gap-2 bg-slate-50">
-            <Search className="h-4 w-4 text-slate-400 shrink-0 ml-1" />
+        <div className="absolute z-50 mt-1.5 w-full bg-white border border-[#DDB9D7] rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="p-2 border-b border-[#F0DDED] flex items-center gap-2 bg-[#FDF6FC]">
+            <Search className="h-4 w-4 text-[#A74A8C] shrink-0 ml-1" />
             <input
               type="text"
               autoFocus
               placeholder="Search warehouse..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-transparent text-sm font-semibold outline-none py-1.5 text-slate-900 placeholder:text-slate-400"
+              className="w-full bg-transparent text-sm font-semibold outline-none py-1.5 text-black placeholder:text-slate-400"
             />
           </div>
           <div className="max-h-48 overflow-y-auto py-1 scrollbar-thin">
@@ -130,22 +131,23 @@ const SearchableDropdown = ({
                       onChange(opt.value);
                       setIsOpen(false);
                     }}
-                    className={`w-full px-4 py-2.5 text-sm font-bold text-left flex items-center justify-between transition-colors ${isSelected
-                      ? "bg-blue-50 text-blue-600"
-                      : "hover:bg-slate-50 text-slate-700"
-                      }`}
+                    className={`w-full px-4 py-2.5 text-sm font-bold text-left flex items-center justify-between transition-colors ${
+                      isSelected
+                        ? "bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] text-[#D8B667]"
+                        : "hover:bg-[#F9EDF6] text-black"
+                    }`}
                   >
                     <span className="text-ellipsis overflow-hidden whitespace-nowrap">
                       {opt.label}
                     </span>
                     {isSelected && (
-                      <Check className="h-4 w-4 text-blue-600 shrink-0" />
+                      <Check className="h-4 w-4 text-[#D8B667] shrink-0" />
                     )}
                   </button>
                 );
               })
             ) : (
-              <div className="px-4 py-3 text-xs text-slate-400 text-center font-semibold">
+              <div className="px-4 py-3 text-xs text-slate-500 text-center font-semibold">
                 No matching warehouses found
               </div>
             )}
@@ -394,7 +396,7 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
         );
       } catch (e) {
         res = await axios.get(
-          "http://wms.giri.in:8083/api/v1/packaging/get_all_packagings",
+          "https://firstbluepencil26.conveyor.cloud/api/v1/packaging/get_all_packagings",
           { params: { is_paginate: false, page: 1, size: 2000 } },
         );
       }
@@ -463,29 +465,29 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md p-0 overflow-hidden border-0 shadow-2xl bg-white rounded-[2rem] flex flex-col">
+      <DialogContent className="max-w-md p-0 overflow-hidden border border-[#DDB9D7] shadow-2xl bg-white rounded-[2rem] flex flex-col">
         {/* Header */}
-        <DialogHeader className="px-7 py-5 shrink-0 bg-slate-950 text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 to-blue-950" />
+        <DialogHeader className="px-7 py-5 shrink-0 bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] text-white relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#A62E9C] to-[#A74A8C] opacity-90" />
           <div className="relative z-10 flex items-center justify-between">
             <div>
               <DialogTitle className="text-lg font-black tracking-tight text-white uppercase">
                 Print Labels
               </DialogTitle>
-              <p className="text-blue-400 text-[10px] mt-0.5 font-bold uppercase tracking-widest opacity-80">
+              <p className="text-[#D8B667] text-[10px] mt-0.5 font-bold uppercase tracking-widest opacity-100">
                 Single column thermal roll format
               </p>
             </div>
-            <Printer className="w-7 h-7 text-white opacity-30" />
+            <Printer className="w-7 h-7 text-[#D8B667] opacity-80" />
           </div>
         </DialogHeader>
 
         {/* Body */}
-        <div className="p-6 space-y-4">
+        <div className="p-6 space-y-4 bg-white">
           {loadingPackages ? (
             <div className="py-12 flex flex-col items-center gap-3">
-              <Loader2 className="h-10 w-10 text-blue-600 animate-spin" />
-              <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
+              <Loader2 className="h-10 w-10 text-[#A62E9C] animate-spin" />
+              <p className="text-[11px] font-black text-black uppercase tracking-widest">
                 Loading packages...
               </p>
             </div>
@@ -493,8 +495,8 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
             <>
               {/* Searchable Warehouse Dropdown */}
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5 pl-0.5">
-                  <Warehouse className="w-3.5 h-3.5 text-blue-500" />
+                <label className="text-[10px] font-black text-black uppercase tracking-widest flex items-center gap-1.5 pl-0.5">
+                  <Warehouse className="w-3.5 h-3.5 text-[#A62E9C]" />
                   Select Warehouse
                 </label>
                 <SearchableDropdown
@@ -507,13 +509,13 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
 
               {/* Summary */}
               {selectedWhscode && packagesForWarehouse.length > 0 && (
-                <div className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-emerald-50 border-2 border-emerald-100">
-                  <Package className="w-5 h-5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-gradient-to-r from-[#FDF6FC] to-[#F9EDF6] border-2 border-[#DDB9D7]">
+                  <Package className="w-5 h-5 text-[#A62E9C] shrink-0" />
                   <div>
-                    <p className="text-sm font-black text-emerald-900">
+                    <p className="text-sm font-black text-black">
                       {packagesForWarehouse.length} label(s) ready to print
                     </p>
-                    <p className="text-[10px] text-emerald-600 font-bold uppercase tracking-widest mt-0.5">
+                    <p className="text-[10px] text-[#A74A8C] font-bold uppercase tracking-widest mt-0.5">
                       Warehouse: {selectedWhscode} · Stacked layout
                     </p>
                   </div>
@@ -521,7 +523,7 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
               )}
 
               {/* Tip */}
-              <p className="text-[10px] text-slate-400 font-bold text-center leading-relaxed pt-1">
+              <p className="text-[10px] text-black font-bold text-center leading-relaxed pt-1">
                 💡 Browser print dialog will open — select your{" "}
                 <strong>TSC</strong> printer
               </p>
@@ -530,10 +532,10 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-5 border-t border-slate-100 bg-slate-50 flex flex-col gap-3 shrink-0">
+        <div className="px-6 py-5 border-t border-[#DDB9D7] bg-[#FDF6FC] flex flex-col gap-3 shrink-0">
           <div className="flex gap-3 w-full">
             <Button
-              className="flex-1 h-12 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-black uppercase tracking-widest text-[10px] shadow-lg shadow-blue-100 active:scale-95 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
+              className="flex-1 h-12 rounded-xl bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] hover:from-[#FDF6FC] hover:to-[#A74A8C] font-black uppercase tracking-widest text-[10px] shadow-lg shadow-[#A74A8C]/20 active:scale-95 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
               disabled={
                 !selectedWhscode ||
                 packagesForWarehouse.length === 0 ||
@@ -552,7 +554,7 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
             </Button>
 
             <Button
-              className="flex-1 h-12 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-black uppercase tracking-widest text-[10px] shadow-lg shadow-emerald-100 active:scale-95 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
+              className="flex-1 h-12 rounded-xl bg-gradient-to-r from-white to-[#A74A8C] text-[#D8B667] hover:from-[#FDF6FC] hover:to-[#A62E9C] font-black uppercase tracking-widest text-[10px] shadow-lg shadow-[#A74A8C]/20 active:scale-95 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
               disabled={
                 !selectedWhscode ||
                 packagesForWarehouse.length === 0 ||
@@ -577,7 +579,7 @@ export const QRPrintPopup: React.FC<QRPrintPopupProps> = ({
 
           <Button
             variant="ghost"
-            className="w-full h-12 rounded-xl text-slate-400 font-black uppercase tracking-widest text-[10px] hover:bg-white"
+            className="w-full h-12 rounded-xl text-black font-black uppercase tracking-widest text-[10px] hover:bg-[#F9EDF6] hover:text-[#A62E9C]"
             onClick={() => onOpenChange(false)}
             disabled={isSavingPDF}
           >

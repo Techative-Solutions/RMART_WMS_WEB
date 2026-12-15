@@ -86,7 +86,7 @@ const PicklistCartonDetailPage = () => {
         );
       case 2:
         return (
-          <span className="bg-sky-100 text-sky-700 border border-sky-300 font-black uppercase text-[10px] px-2.5 py-1 rounded-lg pointer-events-none">
+          <span className="bg-[#F9EDF6] text-[#A74A8C] border border-[#DDB9D7] font-black uppercase text-[10px] px-2.5 py-1 rounded-lg pointer-events-none">
             CHECKED
           </span>
         );
@@ -98,7 +98,7 @@ const PicklistCartonDetailPage = () => {
         );
       default:
         return (
-          <span className="bg-blue-100 text-blue-800 border border-blue-300 font-black uppercase text-[10px] px-2.5 py-1 rounded-lg pointer-events-none">
+          <span className="bg-[#F9EDF6] text-[#5C2457] border border-[#DDB9D7] font-black uppercase text-[10px] px-2.5 py-1 rounded-lg pointer-events-none">
             PENDING
           </span>
         );
@@ -108,7 +108,7 @@ const PicklistCartonDetailPage = () => {
   if (loading && lineItems.length === 0) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#A74A8C] animate-spin" />
         <p className="text-sm font-black text-slate-400 uppercase tracking-widest">
           Loading Carton Details...
         </p>
@@ -117,21 +117,21 @@ const PicklistCartonDetailPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-6 bg-[#f8fafc]/50 p-4 min-h-full">
+    <div className="flex flex-col gap-6 bg-[#FDF6FC]/50 p-4 min-h-full">
       {/* HEADER */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white border border-slate-100 shadow-md shadow-slate-200 rounded-3xl w-full">
+      <div className="flex items-center justify-between px-8 py-5 bg-white border border-[#EBD5E8] shadow-md shadow-[#A74A8C]/10 rounded-3xl w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
-            className="h-12 w-12 rounded-2xl bg-slate-200 text-black shadow-lg shadow-slate-400 hover:bg-blue-600 hover:text-white transition-all active:scale-95"
+            className="h-12 w-12 rounded-2xl bg-[#F9EDF6] text-[#5C2457] shadow-lg shadow-[#A74A8C]/20 hover:bg-gradient-to-r hover:from-white hover:to-[#A62E9C] hover:text-[#D8B667] transition-all active:scale-95"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <Box className="w-5 h-5 text-blue-500" />
+              <Box className="w-5 h-5 text-[#A74A8C]" />
               <h1 className="text-sm font-black text-slate-900 uppercase tracking-tight font-mono">
                 {decodedBarcode}
               </h1>
@@ -148,7 +148,7 @@ const PicklistCartonDetailPage = () => {
               Line Items
             </span>
             <div className="flex items-center gap-2">
-              <ClipboardList className="w-5 h-5 text-indigo-500" />
+              <ClipboardList className="w-5 h-5 text-[#A74A8C]" />
               <span className="text-xl font-black text-slate-900 tabular-nums">
                 {lineItems.length}
               </span>
@@ -174,7 +174,7 @@ const PicklistCartonDetailPage = () => {
       </div>
 
       {/* TABLE */}
-      <div className="bg-white border border-slate-100 shadow-md shadow-slate-200 rounded-3xl overflow-hidden">
+      <div className="bg-white border border-[#EBD5E8] shadow-md shadow-[#A74A8C]/10 rounded-3xl overflow-hidden">
         {lineItems.length === 0 ? (
           <div className="p-16 text-center flex flex-col items-center justify-center gap-4">
             <Package className="w-16 h-16 text-slate-300" />
@@ -186,7 +186,7 @@ const PicklistCartonDetailPage = () => {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-slate-100 text-[10px] font-black text-slate-500 uppercase tracking-wider">
+                <tr className="bg-[#F9EDF6] text-[10px] font-black text-[#5C2457] uppercase tracking-wider">
                   <th className="px-5 py-4 text-left w-10">SL</th>
                   <th className="px-5 py-4 text-left min-w-[220px]">
                     Item Details
@@ -204,7 +204,7 @@ const PicklistCartonDetailPage = () => {
                   <th className="px-5 py-4 text-center w-28">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EBD5E8]">
                 {lineItems.map((item: any, idx: number) => {
                   const itemName =
                     item.ITEM_NAME ?? item.item_name ?? "Unknown";
@@ -235,7 +235,7 @@ const PicklistCartonDetailPage = () => {
                   return (
                     <tr
                       key={idx}
-                      className="hover:bg-slate-50/40 transition-colors"
+                      className="hover:bg-[#FDF6FC] transition-colors"
                     >
                       {/* SL */}
                       <td className="px-5 py-4 text-xs font-mono font-bold text-slate-400">
@@ -253,14 +253,14 @@ const PicklistCartonDetailPage = () => {
 
                       {/* Required Qty */}
                       <td className="px-4 py-4 text-center">
-                        <span className="text-xs font-black text-slate-600 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
+                        <span className="text-xs font-black text-slate-600 bg-[#F9EDF6] px-2.5 py-1.5 rounded-lg border border-[#EBD5E8]">
                           {reqQty}
                         </span>
                       </td>
 
                       {/* Picking Stage */}
                       <td className="px-5 py-4">
-                        <div className="flex flex-col gap-1 bg-emerald-100 border border-emerald-200 p-2.5 rounded-xl">
+                        <div className="flex flex-col gap-1 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-[11px] font-black text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">
                               Qty: {pickedQty}
@@ -280,19 +280,19 @@ const PicklistCartonDetailPage = () => {
 
                       {/* Checking Stage */}
                       <td className="px-5 py-4">
-                        <div className="flex flex-col gap-1 bg-sky-100 border border-sky-200 p-2.5 rounded-xl">
+                        <div className="flex flex-col gap-1 bg-[#F9EDF6] border border-[#EBD5E8] p-2.5 rounded-xl">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[11px] font-black text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded uppercase">
+                            <span className="text-[11px] font-black text-[#5C2457] bg-[#F9EDF6] px-1.5 py-0.5 rounded uppercase">
                               Qty: {checkQty}
                             </span>
                             <span
-                              className="text-[11px] font-bold text-sky-700 truncate max-w-[110px]"
+                              className="text-[11px] font-bold text-[#A74A8C] truncate max-w-[110px]"
                               title={checkSign}
                             >
                               👤 {checkSign.toLocaleUpperCase()}
                             </span>
                           </div>
-                          <span className="text-[10px] font-semibold text-sky-600">
+                          <span className="text-[10px] font-semibold text-[#A74A8C]">
                             🕐 {checkTime}
                           </span>
                         </div>
@@ -300,14 +300,14 @@ const PicklistCartonDetailPage = () => {
 
                       {/* Dispatch Stage */}
                       <td className="px-5 py-4">
-                        <div className="flex flex-col gap-1 bg-purple-100 border border-purple-200 p-2.5 rounded-xl">
+                        <div className="flex flex-col gap-1 bg-[#F9EDF6] border border-[#EBD5E8] p-2.5 rounded-xl">
                           <span
-                            className="text-[10px] font-bold text-purple-700 truncate max-w-[140px]"
+                            className="text-[10px] font-bold text-[#A74A8C] truncate max-w-[140px]"
                             title={dispatchSign}
                           >
                             👤 {dispatchSign.toLocaleUpperCase()}
                           </span>
-                          <span className="text-[10px] font-semibold text-purple-600">
+                          <span className="text-[10px] font-semibold text-[#A74A8C]">
                             🕐 {dispatchTime}
                           </span>
                         </div>

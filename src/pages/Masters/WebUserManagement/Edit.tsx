@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
@@ -109,7 +110,7 @@ const WebUserEdit = () => {
   if (fetchLoading) {
     return (
       <div className="p-20 flex flex-col items-center justify-center gap-4 text-slate-500 font-medium">
-        <Loader2 className="h-10 w-10 text-blue-600 animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#A74A8C] animate-spin" />
         <p className="uppercase text-[10px] font-black">
           Loading Web User data...
         </p>
@@ -120,18 +121,18 @@ const WebUserEdit = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-4 animate-in fade-in duration-500 pb-2">
       <form onSubmit={handleSubmit} className="space-y-8" autoComplete="off">
-        <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl bg-white">
-          <CardHeader className="bg-slate-50/50 border-b border-slate-200 py-3 px-6 flex flex-row items-center gap-4">
+        <Card className="border-1 border-[#A74A8C]/30 shadow-lg shadow-[#A74A8C]/10 rounded-2xl bg-white">
+          <CardHeader className="bg-[#A74A8C]/5 border-b border-[#A74A8C]/20 py-3 px-6 flex flex-row items-center gap-4">
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={() => navigate(-1)}
-              className="rounded-full bg-slate-300 border-1 border-slate-400 shadow-lg shadow-slate-300 h-9 w-9 transition-all bg-white shrink-0"
+              className="rounded-full bg-white border-1 border-[#A74A8C]/30 shadow-lg shadow-[#A74A8C]/10 h-9 w-9 transition-all shrink-0"
             >
-              <ChevronLeft className="h-4 w-4 text-slate-600" />
+              <ChevronLeft className="h-4 w-4 text-[#A74A8C]" />
             </Button>
-            <CardTitle className="text-2xl text-slate-500 flex items-center gap-2">
+            <CardTitle className="text-2xl text-[#A74A8C] flex items-center gap-2">
               <ShieldCheck className="icon-md w-5 h-5" /> WEB USER DATA
             </CardTitle>
           </CardHeader>
@@ -146,7 +147,7 @@ const WebUserEdit = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, username: e.target.value })
                   }
-                  className="rounded-xl h-11 bg-slate-50/50 border-slate-200 body-strong text-sm text-slate-750"
+                  className="rounded-xl h-11 bg-slate-50/50 border-[#A74A8C]/20 body-strong text-sm text-slate-750 focus-visible:ring-[#A74A8C]"
                   required
                 />
               </div>
@@ -160,7 +161,7 @@ const WebUserEdit = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="rounded-xl h-11 bg-slate-50/50 border-slate-200 body-strong text-sm text-slate-750"
+                  className="rounded-xl h-11 bg-slate-50/50 border-[#A74A8C]/20 body-strong text-sm text-slate-750 focus-visible:ring-[#A74A8C]"
                   required
                 />
               </div>
@@ -176,7 +177,7 @@ const WebUserEdit = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, phoneno: e.target.value })
                   }
-                  className="rounded-xl h-11 bg-slate-50/50 border-slate-200 body-strong text-sm text-slate-750"
+                  className="rounded-xl h-11 bg-slate-50/50 border-[#A74A8C]/20 body-strong text-sm text-slate-750 focus-visible:ring-[#A74A8C]"
                   required
                 />
               </div>
@@ -193,14 +194,14 @@ const WebUserEdit = () => {
                     }
                     autoComplete="new-password"
                     placeholder="Leave blank to keep same"
-                    className="rounded-xl h-11 bg-slate-50/50 border-slate-200 body-strong text-sm text-slate-750 pr-10"
+                    className="rounded-xl h-11 bg-slate-50/50 border-[#A74A8C]/20 body-strong text-sm text-slate-750 pr-10 focus-visible:ring-[#A74A8C]"
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 text-slate-650 hover:text-slate-900 hover:bg-slate-100/50 rounded-xl transition-all"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 text-[#A74A8C] hover:text-[#A62E9C] hover:bg-[#A74A8C]/10 rounded-xl transition-all"
                     tabIndex={-1}
                   >
                     {showPassword ? (
@@ -218,7 +219,7 @@ const WebUserEdit = () => {
                 <Label className="label-bold text-slate-800 uppercase text-sm">
                   Status (Active)
                 </Label>
-                <div className="flex bg-slate-100 p-1 rounded-xl h-11 border border-slate-200">
+                <div className="flex bg-slate-100 p-1 rounded-xl h-11 border border-[#A74A8C]/20">
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, isactive: true })}
@@ -249,14 +250,14 @@ const WebUserEdit = () => {
                 <Label className="label-bold text-slate-800 uppercase text-sm">
                   Role (Is Admin)
                 </Label>
-                <div className="flex bg-slate-100 p-1 rounded-xl h-11 border border-slate-200">
+                <div className="flex bg-slate-100 p-1 rounded-xl h-11 border border-[#A74A8C]/20">
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, isadmin: true })}
                     className={`flex-1 rounded-lg body-strong text-sm transition-all ${
                       formData.isadmin
-                        ? "bg-white text-purple-600 shadow-sm border border-slate-200/50"
-                        : "text-slate-500 hover:text-slate-700"
+                        ? "bg-white text-[#A74A8C] shadow-sm border border-[#A74A8C]/20"
+                        : "text-slate-500 hover:text-[#A74A8C]"
                     }`}
                   >
                     Yes
@@ -266,8 +267,8 @@ const WebUserEdit = () => {
                     onClick={() => setFormData({ ...formData, isadmin: false })}
                     className={`flex-1 rounded-lg body-strong text-sm transition-all ${
                       !formData.isadmin
-                        ? "bg-white text-blue-600 shadow-sm border border-slate-200/50"
-                        : "text-slate-500 hover:text-slate-700"
+                        ? "bg-white text-[#A74A8C] shadow-sm border border-[#A74A8C]/20"
+                        : "text-slate-500 hover:text-[#A74A8C]"
                     }`}
                   >
                     No
@@ -276,13 +277,13 @@ const WebUserEdit = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#A74A8C]/15">
               <div className="space-y-2">
                 <Label className="label-bold text-slate-800 uppercase text-sm flex items-center gap-2">
-                  <Warehouse className="h-4 w-4 text-blue-600" />
+                  <Warehouse className="h-4 w-4 text-[#A74A8C]" />
                   Warehouse User
                 </Label>
-                <div className="flex bg-slate-100 p-1 rounded-xl h-11 border border-slate-200">
+                <div className="flex bg-slate-100 p-1 rounded-xl h-11 border border-[#A74A8C]/20">
                   <button
                     type="button"
                     onClick={() => {
@@ -298,8 +299,8 @@ const WebUserEdit = () => {
                     }}
                     className={`flex-1 rounded-lg body-strong text-sm transition-all ${
                       formData.is_warehouse_user
-                        ? "bg-white text-blue-600 shadow-sm border border-slate-200/50"
-                        : "text-slate-500 hover:text-slate-700"
+                        ? "bg-white text-[#A74A8C] shadow-sm border border-[#A74A8C]/20"
+                        : "text-slate-500 hover:text-[#A74A8C]"
                     }`}
                   >
                     Yes
@@ -315,8 +316,8 @@ const WebUserEdit = () => {
                     }
                     className={`flex-1 rounded-lg body-strong text-sm transition-all ${
                       !formData.is_warehouse_user
-                        ? "bg-white text-slate-800 shadow-sm border border-slate-200/50"
-                        : "text-slate-500 hover:text-slate-700"
+                        ? "bg-white text-[#A74A8C] shadow-sm border border-[#A74A8C]/20"
+                        : "text-slate-500 hover:text-[#A74A8C]"
                     }`}
                   >
                     No
@@ -328,7 +329,7 @@ const WebUserEdit = () => {
                 <div className="space-y-2 animate-in fade-in duration-300">
                   <Label className="label-bold text-slate-800 uppercase text-sm flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Warehouse className="h-4 w-4 text-blue-600" />
+                      <Warehouse className="h-4 w-4 text-[#A74A8C]" />
                       <span>Select Warehouse</span>
                     </span>
                     <span className="text-xs text-rose-500 lowercase font-normal">* required</span>
@@ -343,7 +344,7 @@ const WebUserEdit = () => {
                             warehouse_code: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl h-11 bg-slate-50/50 border border-slate-200 px-3 body-strong text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full rounded-xl h-11 bg-slate-50/50 border border-[#A74A8C]/20 px-3 body-strong text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#A74A8C]"
                         required
                       >
                         <option value="" disabled>
@@ -364,7 +365,7 @@ const WebUserEdit = () => {
                     <Input
                       placeholder="Enter Warehouse Code (e.g. DC007TRF)"
                       autoComplete="off"
-                      className="rounded-xl h-11 bg-slate-50/50 border-slate-200 body-strong text-sm text-slate-750"
+                      className="rounded-xl h-11 bg-slate-50/50 border-[#A74A8C]/20 body-strong text-sm text-slate-750 focus-visible:ring-[#A74A8C]"
                       required
                       value={formData.warehouse_code}
                       onChange={(e) =>
@@ -386,13 +387,13 @@ const WebUserEdit = () => {
             type="button"
             variant="ghost"
             onClick={() => navigate(-1)}
-            className="rounded-xl px-10 shadow-md shadow-slate-400 bg-white hover:bg-red-500 hover:text-white text-black transition-all body-strong uppercase tracking-widest text-xs h-11"
+            className="rounded-xl px-10 shadow-md shadow-[#A74A8C]/10 bg-white hover:bg-[#A74A8C] hover:text-white text-[#A74A8C] transition-all body-strong uppercase tracking-widest text-xs h-11 border border-[#A74A8C]/20"
           >
             Cancel
           </Button>
           <Button
             type="submit"
-            className="px-12 bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-200 body-strong text-white uppercase text-xs h-11 transition-all active:scale-95"
+            className="px-12 bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#A74A8C] hover:to-[#A62E9C] rounded-xl shadow-lg shadow-[#A74A8C]/20 body-strong text-[#D8B667] uppercase text-xs h-11 transition-all active:scale-95"
             disabled={loading}
           >
             {loading ? (

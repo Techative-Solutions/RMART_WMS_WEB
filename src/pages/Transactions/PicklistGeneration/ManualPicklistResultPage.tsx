@@ -40,7 +40,7 @@ const ManualPicklistResultPage = () => {
     loading,
     error,
   } = useAppSelector((state) => state.request.manual);
-  
+
   const { data: devices } = useAppSelector((state) => state.hst);
 
   // Form State: { [locKey]: { locationId: string; deviceId: string } }
@@ -91,8 +91,8 @@ const ManualPicklistResultPage = () => {
   if (loading) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-4 animate-pulse">
-        <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
-          <Database className="h-8 w-8 text-blue-600 animate-bounce" />
+        <div className="w-16 h-16 bg-[#F9EDF6] rounded-2xl flex items-center justify-center">
+          <Database className="h-8 w-8 text-[#A74A8C] animate-bounce" />
         </div>
         <p className="text-sm font-black text-slate-400 uppercase tracking-[0.3em]">
           Synthesizing Data...
@@ -118,7 +118,7 @@ const ManualPicklistResultPage = () => {
         <Button
           onClick={() => navigate(-1)}
           variant="outline"
-          className="rounded-2xl px-8 h-12 border-slate-200 font-black text-[10px] uppercase tracking-widest"
+          className="rounded-2xl px-8 h-12 border-[#DDB9D7] font-black text-[10px] uppercase tracking-widest hover:bg-[#F9EDF6] hover:text-[#A74A8C]"
         >
           Return to Details
         </Button>
@@ -127,21 +127,21 @@ const ManualPicklistResultPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-gradient-to-br from-white via-[#FDF6FC] to-[#F9EDF6] p-4 min-h-screen">
       {/* HEADER */}
-      <div className="shrink-0 flex items-center justify-between px-4 py-4 bg-white border-1 border-slate-50 shadow-lg shadow-slate-400 rounded-[32px] w-full">
+      <div className="shrink-0 flex items-center justify-between px-4 py-4 bg-white border-1 border-[#EBD5E8] shadow-lg shadow-[#A74A8C]/10 rounded-[32px] w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
-            className="h-12 w-12 rounded-2xl bg-slate-200 text-slate-700 shadow-lg shadow-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm active:scale-95"
+            className="h-12 w-12 rounded-2xl bg-[#F9EDF6] text-[#A74A8C] shadow-lg shadow-[#A74A8C]/10 hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm active:scale-95"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="space-y-1">
             <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">
-              Finalize <span className="text-blue-600">Picking</span>
+              Finalize <span className="text-[#A74A8C]">Picking</span>
             </h1>
             <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">
               Select Locations and Enter Picked Quantities
@@ -152,7 +152,7 @@ const ManualPicklistResultPage = () => {
         <div className="flex items-center gap-4">
           <Button
             onClick={handleSubmit}
-            className="h-14 px-10 rounded-3xl bg-blue-600 hover:bg-blue-700 text-white shadow-xl shadow-blue-200 font-black text-[12px] uppercase tracking-widest flex gap-3 active:scale-95 transition-all"
+            className="h-14 px-10 rounded-3xl bg-gradient-to-r from-white to-[#A62E9C] hover:from-[#F9EDF6] hover:to-[#A74A8C] text-[#D8B667] shadow-xl shadow-[#A74A8C]/20 font-black text-[12px] uppercase tracking-widest flex gap-3 active:scale-95 transition-all"
           >
             <Send className="w-4 h-4" />
             Submit Picklist
@@ -160,31 +160,31 @@ const ManualPicklistResultPage = () => {
         </div>
       </div>
 
-      <Card className="border-1 border-slate-100 shadow-lg shadow-slate-300 rounded-[40px] overflow-hidden bg-white">
+      <Card className="border-1 border-[#EBD5E8] shadow-lg shadow-[#A74A8C]/10 rounded-[40px] overflow-hidden bg-white">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-slate-200 border-b border-slate-100">
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                <tr className="bg-[#F9EDF6] border-b border-[#EBD5E8]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     SL No
                   </th>
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     Doc No
                   </th>
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     Item name
                   </th>
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     Item Code
                   </th>
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     Location
                   </th>
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     Quantity
                   </th>
-                  <th className="px-4 py-4 text-left text-[12px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                  <th className="px-4 py-4 text-left text-[12px] font-black text-[#A74A8C] uppercase tracking-[0.2em]">
                     Assign Device
                   </th>
                 </tr>
@@ -195,11 +195,11 @@ const ManualPicklistResultPage = () => {
                     line.locations.map((loc: any, locIdx: number) => {
                       const key = `${idx}-${lIdx}-${locIdx}`;
                       const currentPick = formState[key] || { locationId: "", deviceId: "" };
-                      
+
                       return (
                         <tr
                           key={key}
-                          className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50 transition-all duration-200"
+                          className="border-b border-[#F1E3EF] last:border-0 hover:bg-[#FDF6FC] transition-all duration-200"
                         >
                           <td className="px-4 py-4">
                             <span className="text-sm font-black text-slate-400">
@@ -217,7 +217,7 @@ const ManualPicklistResultPage = () => {
                             </span>
                           </td>
                           <td className="px-4 py-4">
-                            <span className="text-sm font-black text-blue-600 uppercase">
+                            <span className="text-sm font-black text-[#A74A8C] uppercase">
                               {line.item_code}
                             </span>
                           </td>
@@ -227,10 +227,10 @@ const ManualPicklistResultPage = () => {
                               value={currentPick.locationId}
                               onValueChange={(val) => handleUpdateForm(key, "locationId", val)}
                             >
-                              <SelectTrigger className="h-12 w-full max-w-[250px] rounded-xl border-slate-200 bg-white shadow-sm font-black text-slate-700 text-[10px] uppercase tracking-widest">
+                              <SelectTrigger className="h-12 w-full max-w-[250px] rounded-xl border-[#DDB9D7] bg-white shadow-sm font-black text-slate-700 text-[10px] uppercase tracking-widest focus:ring-[#A74A8C]">
                                 <SelectValue placeholder="Select Location" />
                               </SelectTrigger>
-                              <SelectContent className="rounded-xl border-slate-100 shadow-xl p-1">
+                              <SelectContent className="rounded-xl border-[#EBD5E8] shadow-xl p-1">
                                 {line.locations.map((lOpt: any, lOptIdx: number) => {
                                   const optPath = [
                                     lOpt.item_location?.layer1,
@@ -245,7 +245,7 @@ const ManualPicklistResultPage = () => {
                                     <SelectItem
                                       key={lOptIdx}
                                       value={lOpt.item_location?.id?.toString() || `fallback-${lOptIdx}`}
-                                      className="rounded-lg py-2 px-3 focus:bg-blue-50 focus:text-blue-700"
+                                      className="rounded-lg py-2 px-3 focus:bg-[#F9EDF6] focus:text-[#A74A8C]"
                                     >
                                       <div className="flex flex-col">
                                         <span className="text-[10px] font-black uppercase">
@@ -258,30 +258,30 @@ const ManualPicklistResultPage = () => {
                               </SelectContent>
                             </Select>
                           </td>
-                          
+
                           <td className="px-4 py-4">
-                            <Badge className="bg-blue-50 text-blue-700 border-0 shadow-sm font-black text-lg px-4 py-2">
+                            <Badge className="bg-[#F9EDF6] text-[#A74A8C] border border-[#EBD5E8] shadow-sm font-black text-lg px-4 py-2">
                               {loc.quantity || line.quantity || "0"}
                             </Badge>
                           </td>
-                          
+
                           <td className="px-4 py-4">
                             <Select
                               value={currentPick.deviceId}
                               onValueChange={(val) => handleUpdateForm(key, "deviceId", val)}
                             >
-                              <SelectTrigger className="h-12 w-full max-w-[200px] rounded-xl border-slate-200 bg-white shadow-sm font-black text-slate-700 text-xs">
+                              <SelectTrigger className="h-12 w-full max-w-[200px] rounded-xl border-[#DDB9D7] bg-white shadow-sm font-black text-slate-700 text-xs focus:ring-[#A74A8C]">
                                 <SelectValue placeholder="Select Device" />
                               </SelectTrigger>
-                              <SelectContent className="rounded-xl border-slate-100 shadow-xl p-1">
+                              <SelectContent className="rounded-xl border-[#EBD5E8] shadow-xl p-1">
                                 {(devices || []).map((device: any) => (
                                   <SelectItem
                                     key={device.id}
                                     value={device.id.toString()}
-                                    className="rounded-lg py-2 px-3 focus:bg-blue-50 focus:text-blue-700"
+                                    className="rounded-lg py-2 px-3 focus:bg-[#F9EDF6] focus:text-[#A74A8C]"
                                   >
                                     <div className="flex items-center gap-2">
-                                      <Smartphone className="w-4 h-4 text-slate-400" />
+                                      <Smartphone className="w-4 h-4 text-[#A74A8C]" />
                                       <span className="text-[12px] font-black uppercase">
                                         {device.device_name || device.device_id}
                                       </span>

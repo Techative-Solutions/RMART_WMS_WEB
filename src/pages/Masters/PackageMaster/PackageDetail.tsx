@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -52,31 +53,31 @@ const PackageDetail = () => {
     "Warehouse Assets";
 
   return (
-    <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-[#f8fafc]/50 p-4 min-h-screen">
+    <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 bg-white p-4 min-h-screen text-black">
       {/* HEADER SECTION */}
-      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl w-full">
+      <div className="shrink-0 flex items-center justify-between px-8 py-6 bg-white border border-[#E8D5E5] shadow-lg shadow-[#A74A8C]/10 rounded-2xl w-full">
         <div className="flex items-center gap-6">
           <Button
             variant="ghost"
             size="icon"
-            className="h-12 w-12 rounded-2xl bg-slate-200 text-slate-700 shadow-lg shadow-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm active:scale-95"
+            className="h-12 w-12 rounded-2xl bg-gradient-to-r from-white to-[#A62E9C] text-black shadow-lg shadow-[#A74A8C]/10 hover:bg-[#A74A8C] hover:text-white transition-all shadow-sm active:scale-95"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex flex-col">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">
+              <h1 className="text-2xl font-black text-black tracking-tight uppercase">
                 {whsCode}
               </h1>
-              <Badge className="bg-blue-600 text-white border-0 font-black text-sm px-3 py-1 rounded-lg shadow-lg shadow-blue-100">
+              <Badge className="bg-gradient-to-r from-white to-[#A62E9C] text-black border-0 font-black text-sm px-3 py-1 rounded-lg shadow-lg shadow-[#A74A8C]/20">
                 {warehouseName}
               </Badge>
             </div>
             <div className="flex items-center gap-4 mt-1.5">
               <div className="flex items-center gap-2">
-                <Warehouse className="w-3.5 h-3.5 text-blue-500" />
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                <Warehouse className="w-3.5 h-3.5 text-[#A74A8C]" />
+                <span className="text-[10px] font-black text-black uppercase tracking-widest">
                   Master Assets
                 </span>
               </div>
@@ -86,12 +87,12 @@ const PackageDetail = () => {
 
         <div className="flex items-center gap-6 pr-4">
           <div className="flex flex-col items-end">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">
+            <span className="text-[10px] font-black text-black uppercase tracking-widest mb-1">
               Total Barcodes
             </span>
             <div className="flex items-center gap-2">
-              <Box className="w-4 h-4 text-blue-500" />
-              <span className="text-2xl font-black text-slate-900 tabular-nums">
+              <Box className="w-4 h-4 text-[#A74A8C]" />
+              <span className="text-2xl font-black text-black tabular-nums">
                 {warehousePackages.length}
               </span>
             </div>
@@ -100,19 +101,19 @@ const PackageDetail = () => {
       </div>
 
       {/* BARCODE TABLE */}
-      <Card className="border-1 border-slate-200 shadow-lg shadow-slate-300 rounded-2xl overflow-hidden bg-white">
+      <Card className="border border-[#E8D5E5] shadow-lg shadow-[#A74A8C]/10 rounded-2xl overflow-hidden bg-white">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-100 border-b border-slate-200 hover:bg-slate-100">
-                  <TableHead className="px-8 py-5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                <TableRow className="bg-gradient-to-r from-white to-[#F5E5F1] border-b border-[#E8D5E5] hover:bg-[#F5E5F1]">
+                  <TableHead className="px-8 py-5 text-[11px] font-black text-black uppercase tracking-widest">
                     SL No
                   </TableHead>
-                  <TableHead className="px-6 py-5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                  <TableHead className="px-6 py-5 text-[11px] font-black text-black uppercase tracking-widest">
                     Barcode
                   </TableHead>
-                  <TableHead className="px-6 py-5 text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                  <TableHead className="px-6 py-5 text-[11px] font-black text-black uppercase tracking-widest">
                     Status
                   </TableHead>
                 </TableRow>
@@ -121,14 +122,14 @@ const PackageDetail = () => {
                 {loading ? (
                   <TableRow>
                     <TableCell colSpan={4} className="py-20 text-center">
-                      <Loader2 className="h-10 w-10 text-blue-600 animate-spin mx-auto" />
+                      <Loader2 className="h-10 w-10 text-[#A62E9C] animate-spin mx-auto" />
                     </TableCell>
                   </TableRow>
                 ) : warehousePackages.length === 0 ? (
                   <TableRow>
                     <TableCell
                       colSpan={4}
-                      className="py-20 text-center text-slate-400 font-black uppercase tracking-widest"
+                      className="py-20 text-center text-black font-black uppercase tracking-widest"
                     >
                       No Barcodes Found
                     </TableCell>
@@ -137,15 +138,15 @@ const PackageDetail = () => {
                   warehousePackages.map((pkg, idx) => (
                     <TableRow
                       key={pkg.id}
-                      className="hover:bg-blue-50/30 border-b border-slate-100 last:border-0 transition-colors"
+                      className="hover:bg-[#F8EDF6] border-b border-[#F0DDED] last:border-0 transition-colors"
                     >
-                      <TableCell className="px-8 py-5 font-black text-slate-400 font-mono text-xs">
+                      <TableCell className="px-8 py-5 font-black text-black font-mono text-xs">
                         {idx + 1}
                       </TableCell>
                       <TableCell className="px-6 py-5">
                         <div className="flex items-center gap-3">
-                          <Tag className="w-4 h-4 text-blue-400" />
-                          <span className="text-sm font-black text-slate-900 font-mono tracking-tight">
+                          <Tag className="w-4 h-4 text-[#A74A8C]" />
+                          <span className="text-sm font-black text-black font-mono tracking-tight">
                             {pkg.package_code}
                           </span>
                         </div>
@@ -155,8 +156,8 @@ const PackageDetail = () => {
                           variant="outline"
                           className={`rounded-lg font-black text-[10px] uppercase tracking-widest px-3 py-1 flex items-center gap-2 w-fit ${
                             pkg.status === "Active"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-100"
-                              : "bg-slate-50 text-slate-500 border-slate-100"
+                              ? "bg-[#F8EDF6] text-black border-[#DDB9D7]"
+                              : "bg-slate-50 text-black border-slate-200"
                           }`}
                         >
                           {pkg.status === "Active" ? (
@@ -193,3 +194,4 @@ const PackageDetail = () => {
 };
 
 export default PackageDetail;
+

@@ -1,3 +1,4 @@
+
 import { handleFetchGins } from "@/app/manager/ginManager";
 import { useAppDispatch } from "@/app/store";
 
@@ -110,7 +111,7 @@ const GinListPage = ({ type }: GinListPageProps) => {
 
   return (
     <div className="space-y-6 pb-10">
-      <Card className="rounded-[32px] overflow-hidden">
+      <Card className="rounded-[32px] overflow-hidden border border-[#A74A8C]/20 bg-white shadow-[0_8px_30px_rgba(166,46,156,0.08)]">
         <CardHeader>
           <div className="flex flex-wrap justify-between gap-4">
             {/* Tabs */}
@@ -123,12 +124,27 @@ const GinListPage = ({ type }: GinListPageProps) => {
                 setPage(1);
               }}
             >
-              <TabsList>
-                <TabsTrigger value="Pending">Pending</TabsTrigger>
+              <TabsList className="rounded-xl border border-[#A74A8C]/20 bg-[#FDF7FC] p-1">
+                <TabsTrigger
+                  value="Pending"
+                  className="rounded-lg transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-white data-[state=active]:to-[#A62E9C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-md"
+                >
+                  Pending
+                </TabsTrigger>
 
-                <TabsTrigger value="Partial">Partial</TabsTrigger>
+                <TabsTrigger
+                  value="Partial"
+                  className="rounded-lg transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-white data-[state=active]:to-[#A62E9C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-md"
+                >
+                  Partial
+                </TabsTrigger>
 
-                <TabsTrigger value="Completed">Completed</TabsTrigger>
+                <TabsTrigger
+                  value="Completed"
+                  className="rounded-lg transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-white data-[state=active]:to-[#A62E9C] data-[state=active]:text-[#D8B667] data-[state=active]:shadow-md"
+                >
+                  Completed
+                </TabsTrigger>
               </TabsList>
             </Tabs>
 
@@ -143,14 +159,14 @@ left-3
 top-3
 h-4
 w-4
-text-gray-400"
+text-[#A74A8C]"
                 />
 
                 <Input
                   placeholder="Search..."
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
-                  className="pl-10"
+                  className="pl-10 rounded-xl border-[#A74A8C]/30 focus-visible:ring-[#A62E9C]"
                 />
               </div>
 
@@ -168,6 +184,7 @@ text-gray-400"
 
                   getHistoryDetails(statusTab, "FlowThroughDispatch");
                 }}
+                className="rounded-xl border-[#A62E9C] bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] shadow-md transition-all duration-300 hover:opacity-90 hover:shadow-lg"
               >
                 <RefreshCw
                   className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -181,7 +198,7 @@ text-gray-400"
         <CardContent className="overflow-auto p-0">
           <table className="w-full">
             <thead>
-              <tr className="bg-indigo-50">
+              <tr className="bg-gradient-to-r from-[#FDF7FC] to-[#F3DDED] text-[#743064]">
                 <th className="px-5 py-4">SL NO</th>
 
                 {responseData.length > 0 &&
@@ -219,6 +236,7 @@ py-20
                       className="
 animate-spin
 mx-auto
+text-[#A62E9C]
 "
                     />
                   </td>
@@ -229,14 +247,16 @@ mx-auto
                     <tr
                       className="
 cursor-pointer
-hover:bg-slate-50
+hover:bg-[#FDF7FC]
 border-b
+border-[#A74A8C]/15
+transition-colors
 "
                       onClick={() => {
                         setExpandedRow(expandedRow === index ? null : index);
                       }}
                     >
-                      <td className="px-5 py-5">
+                      <td className="px-5 py-5 text-gray-700">
                         {(page - 1) * PAGE_SIZE + index + 1}
                       </td>
 
@@ -250,6 +270,7 @@ border-b
                             className="
 px-5
 py-5
+text-gray-700
 "
                           >
                             {key === "STATUS" ? (
@@ -258,8 +279,8 @@ py-5
                                   value === "Completed"
                                     ? "bg-green-600"
                                     : value === "Partial"
-                                      ? "bg-blue-500"
-                                      : "bg-yellow-500"
+                                      ? "bg-[#A74A8C]"
+                                      : "bg-[#D8B667] text-[#493B20]"
                                 }
                               >
                                 {value}
@@ -279,23 +300,27 @@ py-5
                               (x) => x.toUpperCase() !== "LINEDATA",
                             ).length + 1
                           }
-                          className="bg-slate-100"
+                          className="bg-[#FDF7FC]"
                         >
                           <div className="p-5">
-                            <div className="font-bold mb-4">Line Details</div>
+                            <div className="font-bold mb-4 text-[#873B78]">
+                              Line Details
+                            </div>
 
                             {/* Scroll after 10 rows */}
 
                             <div
                               className={`
 border
+border-[#A74A8C]/20
 rounded-lg
 overflow-auto
+bg-white
 ${row.LINEDATA.length > 10 ? "max-h-[400px]" : ""}
 `}
                             >
                               <table className="w-full">
-                                <thead className="sticky top-0 bg-slate-200">
+                                <thead className="sticky top-0 bg-gradient-to-r from-[#FDF7FC] to-[#F3DDED] text-[#743064]">
                                   <tr>
                                     {Object.keys(row.LINEDATA[0]).map(
                                       (col: any) => (
@@ -316,7 +341,10 @@ text-left
 
                                 <tbody>
                                   {row.LINEDATA.map((item: any, i: number) => (
-                                    <tr key={i} className="border-b">
+                                    <tr
+                                      key={i}
+                                      className="border-b border-[#A74A8C]/10 hover:bg-[#FDF7FC]"
+                                    >
                                       {Object.values(item).map(
                                         (value: any, j: number) => (
                                           <td
@@ -324,6 +352,7 @@ text-left
                                             className="
 px-4
 py-3
+text-gray-700
 "
                                           >
                                             {String(value ?? "---")}
@@ -348,12 +377,14 @@ py-3
                     className="
 text-center
 py-20
+text-gray-500
 "
                   >
                     <ClipboardCheck
                       className="
 mx-auto
 mb-2
+text-[#A74A8C]
 "
                     />
                     No Records Found
@@ -370,11 +401,12 @@ mb-2
               size="sm"
               disabled={page === 1}
               onClick={() => setPage((p) => p - 1)}
+              className="rounded-lg border border-[#A62E9C] bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] shadow-md hover:opacity-90 disabled:opacity-40"
             >
               <ChevronLeft />
             </Button>
 
-            <span>
+            <span className="flex items-center font-semibold text-[#873B78]">
               {page}/{totalPages || 1}
             </span>
 
@@ -382,6 +414,7 @@ mb-2
               size="sm"
               disabled={page === totalPages}
               onClick={() => setPage((p) => p + 1)}
+              className="rounded-lg border border-[#A62E9C] bg-gradient-to-r from-white to-[#A62E9C] text-[#D8B667] shadow-md hover:opacity-90 disabled:opacity-40"
             >
               <ChevronRight />
             </Button>
